@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agents in production: what actually works in 2026 · Rizwan Ali</title>
+<meta name="description" content="Most AI agent demos fail in production for the same few reasons. Here is the shape of the agents that keep working once real customers use them.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-ai-agents-in-production-what-works.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="AI agents in production: what actually works in 2026 · Rizwan Ali">
+<meta property="og:description" content="Most AI agent demos fail in production for the same few reasons. Here is the shape of the agents that keep working once real customers use them.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-ai-agents-in-production-what-works.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI agents in production: what actually works in 2026", "description": "Most AI agent demos fail in production for the same few reasons. Here is the shape of the agents that keep working once real customers use them.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-ai-agents-in-production-what-works.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-ai-agents-in-production-what-works.html", "articleSection": "AI", "wordCount": 445, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">AI</span>
+    <h1 class="g">AI agents in production: what actually works in 2026</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 3 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>Every week I see a new AI agent demo that books meetings, answers support tickets and updates the CRM in one smooth run. Then the same agent meets real customers and falls apart. The model is rarely the problem. The problem is everything around it.</p>
+<h2>Start with one job, not a digital employee</h2>
+<p>The agents that survive in production do one job well: qualify a lead, draft a reply, reconcile an invoice, summarise a call. "An AI employee that handles sales" is a product vision, not a first release. Pick the narrowest job that saves someone real time, ship it, and widen it only when you can measure that it works.</p>
+<h2>Tools beat prompts</h2>
+<p>A good agent spends most of its time calling tools, not writing prose. Every tool should:</p>
+<ul>
+<li>do one thing and have a clear name and description</li>
+<li>validate its inputs the same way your API does</li>
+<li>return small, structured results instead of whole records</li>
+<li>fail with a message the model can act on ("customer not found, ask for an email")</li>
+</ul>
+<p>If you find yourself writing a long prompt to stop the model doing something, that rule usually belongs in the tool instead.</p>
+<h2>Give it the customer's access, not yours</h2>
+<p>The fastest way to lose a client's trust is an agent that can see more than the person it is helping. On the Studio98 AI platform my part was remote OAuth credential linking: each customer connects their own accounts, and the agent acts with exactly those permissions. Scoped credentials turn a scary demo into something a business can approve.</p>
+<h2>Keep humans on the irreversible steps</h2>
+<p>Reading data, drafting and suggesting are cheap to get wrong. Sending money, deleting records and emailing customers are not. Put an approval step in front of anything you cannot undo, at least until you have weeks of logs that show the agent gets it right.</p>
+<h2>Log everything and read the logs</h2>
+<p>Store every request, tool call, tool result and final answer. In the first month, read a sample every day. You will find prompts that confuse the model, tools that return too much, and questions customers ask that nobody planned for. That reading is where most of the real improvement comes from.</p>
+<h2>Measure before you scale</h2>
+<p>Before you add a second job, write down how you know the first one works: resolution rate, time saved, how often a human had to step in. An agent you cannot measure is an agent you cannot sell.</p>
+<p>The pattern is boring on purpose: narrow job, sharp tools, scoped access, human approval for risky steps, and logs you actually read. Boring agents are the ones still running six months later.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>AI</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-mcp-for-saas-teams.html" data-cat="AI"><span class="cat">AI</span><h3>MCP for SaaS teams: let AI agents use your product safely</h3><p>The Model Context Protocol lets AI assistants call your product&#x27;s features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.</p><small>3 min read</small></a><a class="card post-card" href="blog-rag-vs-fine-tuning-vs-long-context.html" data-cat="AI"><span class="cat">AI</span><h3>RAG vs fine-tuning vs long context: how to choose in 2026</h3><p>Context windows are now huge, but that has not made RAG obsolete. A practical guide to choosing between retrieval, fine-tuning and just putting everything in the prompt.</p><small>2 min read</small></a><a class="card post-card" href="blog-guardrails-for-ai-agents.html" data-cat="AI"><span class="cat">AI</span><h3>Guardrails for AI agents that touch customer data</h3><p>Practical guardrails for AI agents in SaaS products: scoped credentials, tool-level checks, approval steps, rate limits and audit logs.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usage-based pricing for AI features in a SaaS · Rizwan Ali</title>
+<meta name="description" content="AI features have real per-use costs. How to package them: included credits, metered overage and limits, built on Stripe.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-usage-based-pricing-for-ai-features.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Usage-based pricing for AI features in a SaaS · Rizwan Ali">
+<meta property="og:description" content="AI features have real per-use costs. How to package them: included credits, metered overage and limits, built on Stripe.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-usage-based-pricing-for-ai-features.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Usage-based pricing for AI features in a SaaS", "description": "AI features have real per-use costs. How to package them: included credits, metered overage and limits, built on Stripe.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-usage-based-pricing-for-ai-features.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-usage-based-pricing-for-ai-features.html", "articleSection": "SaaS", "wordCount": 272, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">SaaS</span>
+    <h1 class="g">Usage-based pricing for AI features in a SaaS</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>A flat monthly price worked when your marginal cost per customer was close to zero. AI features change that: a heavy user can cost you more in model fees than they pay. Pricing needs to follow usage, without scaring customers.</p>
+<h2>Pick a unit customers understand</h2>
+<p>Tokens mean nothing to most buyers. Use a unit tied to value: messages answered, documents processed, minutes of voice, reports generated. Internally you still track tokens and cost per unit.</p>
+<h2>The common model: credits plus overage</h2>
+<ul>
+<li>each plan includes a monthly allowance of credits</li>
+<li>usage beyond it is billed per unit, or blocked until upgrade</li>
+<li>larger plans get more credits and a lower overage price</li>
+</ul>
+<p>This keeps the headline price simple and protects your margin.</p>
+<h2>Build it on the same limits service</h2>
+<p>If you already have a plan-limits service for seats and storage, AI credits are another limit:</p>
+<ol>
+<li>check the allowance before running the AI action</li>
+<li>record usage after it succeeds, with tenant, feature and cost</li>
+<li>report metered usage to Stripe on a schedule, idempotently</li>
+</ol>
+<h2>Show usage clearly</h2>
+<p>Put a usage meter in the app, send an email at 80% and 100%, and let admins set their own cap. Surprise invoices cause more churn than high prices.</p>
+<h2>Protect yourself</h2>
+<ul>
+<li>hard limits per tenant per hour to stop runaway loops</li>
+<li>a lower-cost model for free or trial plans</li>
+<li>alerts when one tenant's cost jumps</li>
+</ul>
+<h2>Review the numbers monthly</h2>
+<p>Compare revenue per credit with cost per credit by feature. When model prices drop, you can include more credits; when a feature turns out expensive, you can reprice it with data rather than guesses.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>SaaS</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-multi-tenancy-database-per-tenant-vs-shared.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Multi-tenant SaaS: database per tenant vs shared schema</h3><p>I have built both database-per-tenant and shared-schema SaaS products. Here is when each model makes sense, and what it costs you later.</p><small>2 min read</small></a><a class="card post-card" href="blog-stripe-billing-for-saas-plan-limits-seats-webhooks.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Stripe billing for SaaS: plans, limits, seats and webhooks</h3><p>Lessons from adding self-serve Stripe subscriptions, plan limits and seat-based teams to a live SaaS: who owns what, and how to keep them in sync.</p><small>2 min read</small></a><a class="card post-card" href="blog-adding-team-accounts-to-existing-saas.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Adding team accounts to an existing single-user SaaS</h3><p>Moving a live product from one user per account to organisations with members and roles, without breaking existing customers.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

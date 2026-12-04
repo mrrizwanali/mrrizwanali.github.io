@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A worked example: AI lead qualification with n8n and an LLM · Rizwan Ali</title>
+<meta name="description" content="Step by step: a lead form triggers an n8n workflow that enriches the lead, asks an LLM to qualify it, updates the CRM and books a call.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-n8n-plus-llm-lead-qualification-example.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="A worked example: AI lead qualification with n8n and an LLM · Rizwan Ali">
+<meta property="og:description" content="Step by step: a lead form triggers an n8n workflow that enriches the lead, asks an LLM to qualify it, updates the CRM and books a call.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-n8n-plus-llm-lead-qualification-example.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A worked example: AI lead qualification with n8n and an LLM", "description": "Step by step: a lead form triggers an n8n workflow that enriches the lead, asks an LLM to qualify it, updates the CRM and books a call.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-n8n-plus-llm-lead-qualification-example.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-n8n-plus-llm-lead-qualification-example.html", "articleSection": "Solutions", "wordCount": 336, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">Solutions</span>
+    <h1 class="g">A worked example: AI lead qualification with n8n and an LLM</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>Lead qualification is one of the best first AI automations: high volume, clear rules and easy to measure. Here is how I would build it with n8n and an LLM, using building blocks any small business can afford.</p>
+<h2>The goal</h2>
+<p>When someone fills in the website form, qualify them within minutes, put the result in the CRM, and send qualified leads a booking link.</p>
+<h2>The workflow</h2>
+<p><strong>1. Trigger.</strong> A webhook node receives the form submission (name, email, company, message, budget).</p>
+<p><strong>2. Clean and enrich.</strong> Normalise the fields, check the email domain, and look up the company if you have an enrichment source. Skip obvious spam before spending any AI tokens.</p>
+<p><strong>3. Qualify with the LLM.</strong> Send the lead and your written criteria to the model, and ask for structured JSON only:</p>
+<pre><code class="language-json">{
+  &quot;score&quot;: 0-100,
+  &quot;fit&quot;: &quot;strong | possible | poor&quot;,
+  &quot;reason&quot;: &quot;one sentence&quot;,
+  &quot;missing_info&quot;: [&quot;budget&quot;, &quot;timeline&quot;]
+}
+</code></pre>
+<p>Keep the criteria in a separate, versioned document so sales can update them without touching the workflow.</p>
+<p><strong>4. Validate.</strong> Check the JSON parses and the fields are within range. If not, retry once, then route to a human.</p>
+<p><strong>5. Update the CRM.</strong> Create or update the contact in HubSpot (or your CRM) with the score, fit and reason.</p>
+<p><strong>6. Act on the result.</strong>
+- <strong>strong:</strong> send a personalised email or SMS with the booking link, and notify sales
+- <strong>possible:</strong> ask for the missing information
+- <strong>poor:</strong> add to a nurture list, no sales time spent</p>
+<p><strong>7. Log.</strong> Store the input, the model's answer and the action taken.</p>
+<h2>Guardrails</h2>
+<ul>
+<li>the AI never promises prices or discounts; templates handle the wording</li>
+<li>a daily cap on outgoing messages</li>
+<li>weekly review of a sample of "poor" leads to catch false negatives</li>
+</ul>
+<h2>Measuring it</h2>
+<p>Track time to first response, the share of leads booked, and how often sales disagrees with the score. When the disagreement rate is low and stable, you can trust it with more.</p>
+<p>This pattern (trigger, clean, LLM decision as JSON, validate, act, log) works for support triage, invoice processing and document routing too.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>Solutions</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-scope-an-ai-project-before-writing-code.html" data-cat="Solutions"><span class="cat">Solutions</span><h3>How to scope an AI project before anyone writes code</h3><p>A guide for business owners: the questions to answer before hiring a developer to build an AI agent, chatbot or automation.</p><small>2 min read</small></a><a class="card post-card" href="blog-build-vs-buy-ai-chatbot-platform-or-custom-agent.html" data-cat="Solutions"><span class="cat">Solutions</span><h3>Build vs buy: AI chatbot platform or a custom agent?</h3><p>Off-the-shelf AI platforms are fast to start; custom agents fit your systems. How to decide which one your business needs.</p><small>2 min read</small></a><a class="card post-card" href="blog-what-to-ask-before-hiring-an-ai-developer.html" data-cat="Solutions"><span class="cat">Solutions</span><h3>10 questions to ask before hiring an AI developer</h3><p>Anyone can wire up a chatbot demo. These questions help you find a developer who can ship an AI feature that works with real customers.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

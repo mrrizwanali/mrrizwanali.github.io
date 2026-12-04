@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to cut LLM costs in a SaaS product without hurting quality · Rizwan Ali</title>
+<meta name="description" content="Prompt caching, model routing, batching and smaller outputs: practical ways to keep AI feature costs under control as usage grows.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-cutting-llm-costs-in-saas.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="How to cut LLM costs in a SaaS product without hurting quality · Rizwan Ali">
+<meta property="og:description" content="Prompt caching, model routing, batching and smaller outputs: practical ways to keep AI feature costs under control as usage grows.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-cutting-llm-costs-in-saas.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to cut LLM costs in a SaaS product without hurting quality", "description": "Prompt caching, model routing, batching and smaller outputs: practical ways to keep AI feature costs under control as usage grows.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-cutting-llm-costs-in-saas.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-cutting-llm-costs-in-saas.html", "articleSection": "AI", "wordCount": 369, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">AI</span>
+    <h1 class="g">How to cut LLM costs in a SaaS product without hurting quality</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>AI features are cheap in a demo and expensive at scale. The good news: most of the savings come from a handful of engineering habits, not from switching providers every month.</p>
+<h2>Cache the repeated part of the prompt</h2>
+<p>System prompts, tool definitions and shared documents are often identical across requests. The major providers offer prompt caching that bills repeated prefixes at a fraction of the normal price. Put the stable content first and the changing user input last so the cache can do its job.</p>
+<h2>Route by difficulty</h2>
+<p>Not every request needs your most capable model. A simple router can send classification, extraction and short replies to a small, fast model and keep the large model for reasoning-heavy work. Use your eval set to check that the small model really is good enough for each route.</p>
+<h2>Batch what is not urgent</h2>
+<p>Nightly summaries, bulk tagging and report generation do not need instant answers. Batch APIs usually cost significantly less than real-time calls. Move anything that can wait into a queue.</p>
+<h2>Ask for less output</h2>
+<p>Output tokens usually cost more than input tokens. Ask for JSON with only the fields you need, set sensible maximum lengths, and avoid "explain your reasoning" in production unless you use it.</p>
+<h2>Send less input</h2>
+<ul>
+<li>Retrieve the three best chunks, not twenty.</li>
+<li>Summarise long conversation history instead of resending all of it.</li>
+<li>Have tools return IDs and short summaries rather than full records.</li>
+</ul>
+<h2>Don't call the model at all</h2>
+<p>Plenty of "AI" requests can be answered with ordinary code: a lookup, a regex, a cached answer to a frequent question. Check the cheap path first.</p>
+<h2>Track cost per customer and per feature</h2>
+<p>Log tokens and cost with the tenant and feature on every call. It shows which customers are expensive, which features need work, and gives you the data for usage-based pricing.</p>
+<h2>Price it properly</h2>
+<p>If AI usage grows with customer activity, your pricing should too: included credits per plan, then metered usage. Building on Stripe, this is the same plan-limits pattern used for seats and storage.</p>
+<p>Cost control is mostly visibility. Once you can see cost per request, per feature and per customer, the right optimisations are usually obvious.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>AI</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-ai-agents-in-production-what-works.html" data-cat="AI"><span class="cat">AI</span><h3>AI agents in production: what actually works in 2026</h3><p>Most AI agent demos fail in production for the same few reasons. Here is the shape of the agents that keep working once real customers use them.</p><small>3 min read</small></a><a class="card post-card" href="blog-mcp-for-saas-teams.html" data-cat="AI"><span class="cat">AI</span><h3>MCP for SaaS teams: let AI agents use your product safely</h3><p>The Model Context Protocol lets AI assistants call your product&#x27;s features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.</p><small>3 min read</small></a><a class="card post-card" href="blog-rag-vs-fine-tuning-vs-long-context.html" data-cat="AI"><span class="cat">AI</span><h3>RAG vs fine-tuning vs long context: how to choose in 2026</h3><p>Context windows are now huge, but that has not made RAG obsolete. A practical guide to choosing between retrieval, fine-tuning and just putting everything in the prompt.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

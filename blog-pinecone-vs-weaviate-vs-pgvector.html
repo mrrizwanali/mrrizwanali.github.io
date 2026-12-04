@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinecone vs Weaviate vs pgvector: choosing a vector database · Rizwan Ali</title>
+<meta name="description" content="Vector search is the backbone of RAG. A practical comparison of a managed service, an open-source vector database and a Postgres extension.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-pinecone-vs-weaviate-vs-pgvector.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Pinecone vs Weaviate vs pgvector: choosing a vector database · Rizwan Ali">
+<meta property="og:description" content="Vector search is the backbone of RAG. A practical comparison of a managed service, an open-source vector database and a Postgres extension.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-pinecone-vs-weaviate-vs-pgvector.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Pinecone vs Weaviate vs pgvector: choosing a vector database", "description": "Vector search is the backbone of RAG. A practical comparison of a managed service, an open-source vector database and a Postgres extension.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-pinecone-vs-weaviate-vs-pgvector.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-pinecone-vs-weaviate-vs-pgvector.html", "articleSection": "Comparisons", "wordCount": 283, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">Comparisons</span>
+    <h1 class="g">Pinecone vs Weaviate vs pgvector: choosing a vector database</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>Every RAG system needs somewhere to store and search embeddings. The three options I see most are Pinecone, Weaviate and pgvector. They represent three different approaches.</p>
+<h2>Pinecone: fully managed</h2>
+<ul>
+<li>no servers to run; you create an index and send vectors</li>
+<li>scales without you thinking about shards or memory</li>
+<li>metadata filtering and namespaces for separating tenants</li>
+<li>you pay for the convenience, and your data lives in another service</li>
+</ul>
+<p><strong>Pick it when</strong> you want vector search to be someone else's problem and the budget allows it.</p>
+<h2>Weaviate: open-source vector database</h2>
+<ul>
+<li>self-host or use the managed cloud</li>
+<li>hybrid search (keyword plus vector) built in</li>
+<li>modules for generating embeddings and reranking</li>
+<li>more to operate if you self-host</li>
+</ul>
+<p><strong>Pick it when</strong> you want a dedicated vector database with hybrid search, and the option to run it yourself.</p>
+<h2>pgvector: vectors inside Postgres</h2>
+<ul>
+<li>an extension that adds vector columns and similarity search to PostgreSQL</li>
+<li>your embeddings live next to your relational data, with the same backups, permissions and transactions</li>
+<li>tenant filtering is just a <code>WHERE</code> clause</li>
+<li>excellent for small to medium datasets; very large indexes need tuning</li>
+</ul>
+<p><strong>Pick it when</strong> you already run Postgres and want the simplest architecture.</p>
+<h2>Quick comparison</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pinecone</th>
+<th>Weaviate</th>
+<th>pgvector</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hosting</td>
+<td>Managed only</td>
+<td>Self-host or managed</td>
+<td>Wherever Postgres runs</td>
+</tr>
+<tr>
+<td>Hybrid search</td>
+<td>Supported</td>
+<td>Built in</td>
+<td>With Postgres full-text search</td>
+</tr>
+<tr>
+<td>Operational effort</td>
+<td>Lowest</td>
+<td>Medium</td>
+<td>Low if you know Postgres</td>
+</tr>
+<tr>
+<td>Data location</td>
+<td>Separate service</td>
+<td>Separate service</td>
+<td>Same database</td>
+</tr>
+</tbody>
+</table>
+<h2>My default</h2>
+<p>For most SaaS products, start with pgvector: one database, one backup, simple tenant isolation. Move to Pinecone or Weaviate when the dataset or query volume genuinely outgrows it. Retrieval quality depends far more on chunking and filters than on which database you chose.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>Comparisons</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-n8n-vs-make-vs-zapier-for-ai-workflows.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>n8n vs Make vs Zapier for AI workflows</h3><p>All three automation tools now offer AI agents. How they differ for AI workflows, and which one to pick for your team.</p><small>2 min read</small></a><a class="card post-card" href="blog-laravel-vs-nodejs-for-saas-backends.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>Laravel vs Node.js for a SaaS backend in 2026</h3><p>I build SaaS backends in both Laravel and Node.js. An honest comparison of productivity, ecosystem, performance and hiring.</p><small>2 min read</small></a><a class="card post-card" href="blog-openai-vs-claude-vs-gemini-api-for-saas.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>OpenAI vs Claude vs Gemini APIs for SaaS features</h3><p>How I think about choosing between the major model providers for product features, and why you should design to switch.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code for Laravel developers: a practical workflow · Rizwan Ali</title>
+<meta name="description" content="How I use Claude Code on real Laravel projects: project instructions, plan mode, tests as the safety net, and small reviewable changes.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-claude-code-for-laravel-developers.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Claude Code for Laravel developers: a practical workflow · Rizwan Ali">
+<meta property="og:description" content="How I use Claude Code on real Laravel projects: project instructions, plan mode, tests as the safety net, and small reviewable changes.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-claude-code-for-laravel-developers.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Claude Code for Laravel developers: a practical workflow", "description": "How I use Claude Code on real Laravel projects: project instructions, plan mode, tests as the safety net, and small reviewable changes.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-claude-code-for-laravel-developers.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-claude-code-for-laravel-developers.html", "articleSection": "Claude Code", "wordCount": 405, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">Claude Code</span>
+    <h1 class="g">Claude Code for Laravel developers: a practical workflow</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>Claude Code is Anthropic's agentic coding tool. It reads your repository, runs commands, edits files and works through a task step by step, in the terminal, the desktop app, IDE extensions or the web. On Laravel projects it is most useful when you give it the same structure you would give a new developer on the team.</p>
+<h2>1. Write a CLAUDE.md first</h2>
+<p>Put a <code>CLAUDE.md</code> in the repository root with what a newcomer needs:</p>
+<ul>
+<li>how to run tests (<code>php artisan test</code>, Pest or PHPUnit) and the linter</li>
+<li>folder conventions: services, actions, form requests, policies</li>
+<li>rules: "never edit old migrations", "money is stored in cents", "every query is tenant-scoped"</li>
+<li>what not to touch: generated files, vendor, legacy modules under migration</li>
+</ul>
+<p>Claude Code reads this at the start of every session. Ten good lines here save hours of corrections.</p>
+<h2>2. Plan before editing</h2>
+<p>For anything bigger than a small fix, ask for a plan first (plan mode). Review the files it intends to change and the approach. It is much cheaper to correct a plan than a 400-line diff.</p>
+<h2>3. Make tests the contract</h2>
+<p>Ask it to write or update the feature test first, run it, and then make it pass. Laravel's testing tools (factories, <code>RefreshDatabase</code>, HTTP tests, <code>Http::fake()</code>, <code>Queue::fake()</code>) make this fast. A green test suite is how you know the change works, not the confidence of the explanation.</p>
+<h2>4. Keep changes small</h2>
+<p>One feature, one branch, one reviewable diff. Ask for the migration, model and service first, then the controller and UI. Smaller steps mean better results and easier review.</p>
+<h2>5. Let it run the boring commands</h2>
+<p>Running tests, Pint, static analysis and fixing what they report is where an agent saves the most time. Configure permissions so safe commands run without asking and risky ones (database resets, deploys) always need approval.</p>
+<h2>6. Review like a senior</h2>
+<p>Read every diff. Check authorisation, tenant scoping, N+1 queries, validation and what happens on failure. Claude Code writes good Laravel, but you are still the one shipping it.</p>
+<h2>Where it shines on Laravel projects</h2>
+<ul>
+<li>upgrading framework versions and fixing deprecations</li>
+<li>adding tests to untested legacy code</li>
+<li>building CRUD with policies, requests and resources from a clear spec</li>
+<li>tracing a bug through controllers, jobs and events</li>
+</ul>
+<p>Used this way, it feels less like autocomplete and more like a fast junior developer who never gets tired of running the test suite.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>Claude Code</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-writing-a-good-claude-md.html" data-cat="Claude Code"><span class="cat">Claude Code</span><h3>Writing a CLAUDE.md that actually helps</h3><p>CLAUDE.md is the instruction file Claude Code reads in every session. What to put in it, what to leave out, and a template you can copy.</p><small>2 min read</small></a><a class="card post-card" href="blog-claude-code-mcp-hooks-skills.html" data-cat="Claude Code"><span class="cat">Claude Code</span><h3>Extending Claude Code: MCP servers, hooks, skills and subagents</h3><p>Claude Code can be extended to fit a team&#x27;s workflow. A plain-English guide to MCP servers, hooks, skills, subagents and plugins, and when to use each.</p><small>2 min read</small></a><a class="card post-card" href="blog-reviewing-ai-written-code-checklist.html" data-cat="Claude Code"><span class="cat">Claude Code</span><h3>Reviewing AI-written code: a checklist for SaaS teams</h3><p>AI coding agents write plausible code fast. This is the review checklist I use before AI-written changes reach production.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

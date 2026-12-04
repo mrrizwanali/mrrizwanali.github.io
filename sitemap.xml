@@ -1,4 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mrrizwanali.github.io/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-ai-agents-in-production-what-works.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-mcp-for-saas-teams.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-rag-vs-fine-tuning-vs-long-context.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-guardrails-for-ai-agents.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-building-llm-evals-before-launch.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-cutting-llm-costs-in-saas.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-ai-agent-memory-what-to-store.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-multi-tenancy-database-per-tenant-vs-shared.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-stripe-billing-for-saas-plan-limits-seats-webhooks.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-adding-team-accounts-to-existing-saas.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-usage-based-pricing-for-ai-features.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-safe-database-migrations-on-a-live-saas.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-ai-prototype-to-production.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-claude-code-for-laravel-developers.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-writing-a-good-claude-md.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-claude-code-mcp-hooks-skills.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-reviewing-ai-written-code-checklist.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-claude-code-on-legacy-codebases.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-scope-an-ai-project-before-writing-code.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-build-vs-buy-ai-chatbot-platform-or-custom-agent.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-what-to-ask-before-hiring-an-ai-developer.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-n8n-plus-llm-lead-qualification-example.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-n8n-vs-make-vs-zapier-for-ai-workflows.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-laravel-vs-nodejs-for-saas-backends.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-pinecone-vs-weaviate-vs-pgvector.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-openai-vs-claude-vs-gemini-api-for-saas.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-vapi-vs-retell-vs-custom-voice-agents.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-nextjs-vs-laravel-inertia-for-saas-frontends.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://mrrizwanali.github.io/blog-langchain-vs-langgraph-vs-plain-sdk.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>

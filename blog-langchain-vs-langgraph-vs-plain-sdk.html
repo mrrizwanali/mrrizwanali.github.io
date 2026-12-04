@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangChain vs LangGraph vs the plain SDK for AI agents · Rizwan Ali</title>
+<meta name="description" content="Frameworks can speed up agent development, or bury simple logic under abstractions. When to use LangChain, LangGraph or just the model provider&#x27;s SDK.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-langchain-vs-langgraph-vs-plain-sdk.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="LangChain vs LangGraph vs the plain SDK for AI agents · Rizwan Ali">
+<meta property="og:description" content="Frameworks can speed up agent development, or bury simple logic under abstractions. When to use LangChain, LangGraph or just the model provider&#x27;s SDK.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-langchain-vs-langgraph-vs-plain-sdk.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "LangChain vs LangGraph vs the plain SDK for AI agents", "description": "Frameworks can speed up agent development, or bury simple logic under abstractions. When to use LangChain, LangGraph or just the model provider's SDK.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-langchain-vs-langgraph-vs-plain-sdk.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-langchain-vs-langgraph-vs-plain-sdk.html", "articleSection": "Comparisons", "wordCount": 296, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">Comparisons</span>
+    <h1 class="g">LangChain vs LangGraph vs the plain SDK for AI agents</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>When you build an AI agent, you can use a framework like LangChain or LangGraph, or call the model provider's SDK directly. I have used all three approaches; each has its place.</p>
+<h2>The plain SDK</h2>
+<p>Every major provider has a solid SDK with tool calling, streaming and structured outputs. An agent loop is often just: send messages and tools, run the requested tools, send results back, repeat.</p>
+<p><strong>Use it when</strong>
+- the agent has a handful of tools and a simple loop
+- you want full control and easy debugging
+- you are embedding AI into an existing app with its own patterns</p>
+<h2>LangChain</h2>
+<p>LangChain provides building blocks: model wrappers, prompt templates, document loaders, text splitters, retrievers and integrations with many vector stores and tools.</p>
+<p><strong>Use it when</strong>
+- you need many integrations quickly, especially for RAG pipelines
+- you want to swap models or vector stores with little code change
+- your team already knows it</p>
+<p><strong>Watch out for</strong> abstractions that hide what is actually sent to the model. Make sure you can log the final prompts.</p>
+<h2>LangGraph</h2>
+<p>LangGraph models an agent as a graph of steps with explicit state. It is built for workflows that branch, loop, pause for human approval and resume later.</p>
+<p><strong>Use it when</strong>
+- the agent has several stages or several cooperating agents
+- you need checkpoints, retries and human-in-the-loop steps
+- long-running workflows must survive restarts</p>
+<h2>My rule of thumb</h2>
+<ol>
+<li>Start with the plain SDK. Many "agents" are a single loop with a few tools.</li>
+<li>Add LangChain pieces where they save real integration work, such as document loading and retrieval.</li>
+<li>Move to LangGraph when the control flow itself becomes complicated.</li>
+</ol>
+<p>The framework is never the hard part. Good tools, clear prompts, evals and logs are what make an agent work.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>Comparisons</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-n8n-vs-make-vs-zapier-for-ai-workflows.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>n8n vs Make vs Zapier for AI workflows</h3><p>All three automation tools now offer AI agents. How they differ for AI workflows, and which one to pick for your team.</p><small>2 min read</small></a><a class="card post-card" href="blog-laravel-vs-nodejs-for-saas-backends.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>Laravel vs Node.js for a SaaS backend in 2026</h3><p>I build SaaS backends in both Laravel and Node.js. An honest comparison of productivity, ecosystem, performance and hiring.</p><small>2 min read</small></a><a class="card post-card" href="blog-pinecone-vs-weaviate-vs-pgvector.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>Pinecone vs Weaviate vs pgvector: choosing a vector database</h3><p>Vector search is the backbone of RAG. A practical comparison of a managed service, an open-source vector database and a Postgres extension.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

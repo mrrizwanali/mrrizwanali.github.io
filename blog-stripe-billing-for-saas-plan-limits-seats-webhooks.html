@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe billing for SaaS: plans, limits, seats and webhooks · Rizwan Ali</title>
+<meta name="description" content="Lessons from adding self-serve Stripe subscriptions, plan limits and seat-based teams to a live SaaS: who owns what, and how to keep them in sync.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-stripe-billing-for-saas-plan-limits-seats-webhooks.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Stripe billing for SaaS: plans, limits, seats and webhooks · Rizwan Ali">
+<meta property="og:description" content="Lessons from adding self-serve Stripe subscriptions, plan limits and seat-based teams to a live SaaS: who owns what, and how to keep them in sync.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-stripe-billing-for-saas-plan-limits-seats-webhooks.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Stripe billing for SaaS: plans, limits, seats and webhooks", "description": "Lessons from adding self-serve Stripe subscriptions, plan limits and seat-based teams to a live SaaS: who owns what, and how to keep them in sync.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-stripe-billing-for-saas-plan-limits-seats-webhooks.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-stripe-billing-for-saas-plan-limits-seats-webhooks.html", "articleSection": "SaaS", "wordCount": 366, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">SaaS</span>
+    <h1 class="g">Stripe billing for SaaS: plans, limits, seats and webhooks</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>On Violerts I added self-serve Stripe subscriptions to a live product: five tiers, an SMS add-on, plan limits and seat-based team accounts, with 15 webhook event types handled. The rule that kept it sane fits in one sentence: <strong>Stripe owns money, the app owns access, and webhooks are the only bridge between them.</strong></p>
+<h2>Stripe owns money</h2>
+<p>Prices, subscriptions, invoices, payment methods, proration and dunning all live in Stripe. Do not rebuild them. Your app stores the Stripe IDs and the current status it was told about.</p>
+<h2>The app owns access</h2>
+<p>What a customer is allowed to do (how many buildings, seats or alerts) lives in your app, in one place. I built a single plan-limits service that every feature asks: "can this organisation add another seat?" Controllers never read plan names directly. When pricing changes, you change one map.</p>
+<h2>Webhooks are the bridge</h2>
+<p>Every change to access happens because of a webhook, not because the checkout page said "success". Redirects get closed, networks fail and customers double-click.</p>
+<p>Make every handler <strong>idempotent</strong>:</p>
+<ul>
+<li>store each event ID and skip ones you have already processed</li>
+<li>fetch the latest subscription from Stripe instead of trusting event order</li>
+<li>make "apply this state" the action, not "add one seat"</li>
+</ul>
+<h2>Seats and teams</h2>
+<p>Seat-based billing needs organisations. If your app started with one user per account, migrate carefully: create an organisation for every existing user, move ownership of their data, then turn on invitations. I wrote a runbook with checks before and after each step and a way back. On a live product, the runbook is the feature.</p>
+<h2>Test with the Stripe CLI</h2>
+<p>Forward webhooks to your local app, trigger the events you handle, and test the ugly paths: failed payment, card update, downgrade below current usage, cancellation at period end.</p>
+<h2>Decide your downgrade rules early</h2>
+<p>What happens when a customer on a 50-building plan downgrades to 10? Block the downgrade, keep data read-only, or let them choose what to archive? Customers will hit this in the first month; have an answer ready.</p>
+<p>Billing is where SaaS trust is won or lost. Keeping the responsibilities separate is what lets you change prices later without fear.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>SaaS</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-multi-tenancy-database-per-tenant-vs-shared.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Multi-tenant SaaS: database per tenant vs shared schema</h3><p>I have built both database-per-tenant and shared-schema SaaS products. Here is when each model makes sense, and what it costs you later.</p><small>2 min read</small></a><a class="card post-card" href="blog-adding-team-accounts-to-existing-saas.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Adding team accounts to an existing single-user SaaS</h3><p>Moving a live product from one user per account to organisations with members and roles, without breaking existing customers.</p><small>2 min read</small></a><a class="card post-card" href="blog-usage-based-pricing-for-ai-features.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Usage-based pricing for AI features in a SaaS</h3><p>AI features have real per-use costs. How to package them: included credits, metered overage and limits, built on Stripe.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

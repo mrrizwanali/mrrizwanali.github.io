@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.js vs Laravel with Inertia for a SaaS frontend · Rizwan Ali</title>
+<meta name="description" content="Two productive ways to build a modern SaaS UI with React. How they differ in architecture, SEO, deployment and team fit.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-nextjs-vs-laravel-inertia-for-saas-frontends.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Next.js vs Laravel with Inertia for a SaaS frontend · Rizwan Ali">
+<meta property="og:description" content="Two productive ways to build a modern SaaS UI with React. How they differ in architecture, SEO, deployment and team fit.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-nextjs-vs-laravel-inertia-for-saas-frontends.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Next.js vs Laravel with Inertia for a SaaS frontend", "description": "Two productive ways to build a modern SaaS UI with React. How they differ in architecture, SEO, deployment and team fit.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-nextjs-vs-laravel-inertia-for-saas-frontends.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-nextjs-vs-laravel-inertia-for-saas-frontends.html", "articleSection": "Comparisons", "wordCount": 277, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">Comparisons</span>
+    <h1 class="g">Next.js vs Laravel with Inertia for a SaaS frontend</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>I build SaaS frontends both ways: a Laravel backend with a separate Next.js app (like the next-generation Rave Retailer on Laravel 13 and Next.js 16), and Laravel with Inertia and React in one codebase. Both give you modern React UIs. The difference is where the boundary sits.</p>
+<h2>Laravel + Inertia + React</h2>
+<p>Inertia lets Laravel controllers return React pages directly. No separate API, no client-side routing setup.</p>
+<p><strong>Pros</strong>
+- one codebase, one deployment
+- Laravel handles auth, validation, authorisation and routing
+- very fast for admin-heavy, logged-in SaaS screens
+- no API versioning to manage for your own UI</p>
+<p><strong>Cons</strong>
+- public marketing pages and SEO need extra work (server-side rendering is supported, but it is not the main focus)
+- mobile apps or third parties still need a separate API</p>
+<h2>Laravel API + Next.js</h2>
+<p>The backend exposes a REST API; Next.js renders the UI and talks to it.</p>
+<p><strong>Pros</strong>
+- excellent SEO and performance for public pages, with server rendering and static generation
+- the same API serves the web app, mobile apps (for example React Native), partners and AI agents
+- frontend and backend teams can work and deploy independently</p>
+<p><strong>Cons</strong>
+- two codebases, two deployments, CORS and auth to coordinate
+- more moving parts for a small team</p>
+<h2>How I choose</h2>
+<ul>
+<li><strong>Internal tools and logged-in dashboards, small team:</strong> Inertia.</li>
+<li><strong>Storefronts, content-heavy or SEO-critical pages, plus mobile or partner APIs:</strong> Next.js with an API.</li>
+<li><strong>Growing product:</strong> start with Inertia, keep business logic in service classes, and add an API layer when you need one.</li>
+</ul>
+<p>Both paths keep Laravel's strengths on the backend. Pick based on who uses your UI and who else needs your data.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>Comparisons</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-n8n-vs-make-vs-zapier-for-ai-workflows.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>n8n vs Make vs Zapier for AI workflows</h3><p>All three automation tools now offer AI agents. How they differ for AI workflows, and which one to pick for your team.</p><small>2 min read</small></a><a class="card post-card" href="blog-laravel-vs-nodejs-for-saas-backends.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>Laravel vs Node.js for a SaaS backend in 2026</h3><p>I build SaaS backends in both Laravel and Node.js. An honest comparison of productivity, ecosystem, performance and hiring.</p><small>2 min read</small></a><a class="card post-card" href="blog-pinecone-vs-weaviate-vs-pgvector.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>Pinecone vs Weaviate vs pgvector: choosing a vector database</h3><p>Vector search is the backbone of RAG. A practical comparison of a managed service, an open-source vector database and a Postgres extension.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

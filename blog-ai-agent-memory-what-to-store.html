@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent memory: what to store, what to forget · Rizwan Ali</title>
+<meta name="description" content="Memory makes agents feel personal, but it also creates privacy, accuracy and cost problems. A practical approach to designing agent memory for a business app.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-ai-agent-memory-what-to-store.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="AI agent memory: what to store, what to forget · Rizwan Ali">
+<meta property="og:description" content="Memory makes agents feel personal, but it also creates privacy, accuracy and cost problems. A practical approach to designing agent memory for a business app.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-ai-agent-memory-what-to-store.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI agent memory: what to store, what to forget", "description": "Memory makes agents feel personal, but it also creates privacy, accuracy and cost problems. A practical approach to designing agent memory for a business app.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-ai-agent-memory-what-to-store.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-ai-agent-memory-what-to-store.html", "articleSection": "AI", "wordCount": 335, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">AI</span>
+    <h1 class="g">AI agent memory: what to store, what to forget</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>"Can the agent remember?" is one of the first questions clients ask. The honest answer is yes, but memory is a product decision with real trade-offs, not a checkbox.</p>
+<h2>Three kinds of memory</h2>
+<ol>
+<li><strong>Conversation memory</strong>: what was said in this session. Usually just the message history, summarised when it gets long.</li>
+<li><strong>Working state</strong>: the task in progress, such as the draft order, the selected customer, the step in a workflow. Store this in your database as structured data, not in the prompt.</li>
+<li><strong>Long-term memory</strong>: facts that should carry across sessions, such as preferences, account details or past decisions.</li>
+</ol>
+<p>Most problems come from mixing these up.</p>
+<h2>Store facts, not transcripts</h2>
+<p>Saving whole conversations and stuffing them back into the prompt is expensive and noisy. Extract short, specific facts instead ("prefers email over phone", "billing contact is Sara") and store them with a source and a date.</p>
+<h2>Prefer your own database</h2>
+<p>If a fact already lives in the CRM or the app, the agent should look it up with a tool rather than remember a copy. Copies go stale; the system of record does not.</p>
+<h2>Let users see and delete memory</h2>
+<p>People trust memory they can inspect. Show what the agent remembers, let users correct or remove it, and respect deletion everywhere, including vector indexes and logs where your policy requires it.</p>
+<h2>Decide what never to store</h2>
+<p>Payment details, passwords, health information and anything your compliance rules exclude should be filtered out before storage, not after. Write that list down early.</p>
+<h2>Scope it carefully</h2>
+<p>Memory must be scoped to the right user and tenant. One customer's preferences appearing in another customer's session is a data leak, not a quirky bug.</p>
+<h2>Expire what goes stale</h2>
+<p>Attach a date to every memory and decide how long each type stays valid. "Currently evaluating three vendors" is useful for a month and misleading after a year.</p>
+<p>Good agent memory feels small: a few accurate facts, the current task, and live lookups for everything else.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>AI</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-ai-agents-in-production-what-works.html" data-cat="AI"><span class="cat">AI</span><h3>AI agents in production: what actually works in 2026</h3><p>Most AI agent demos fail in production for the same few reasons. Here is the shape of the agents that keep working once real customers use them.</p><small>3 min read</small></a><a class="card post-card" href="blog-mcp-for-saas-teams.html" data-cat="AI"><span class="cat">AI</span><h3>MCP for SaaS teams: let AI agents use your product safely</h3><p>The Model Context Protocol lets AI assistants call your product&#x27;s features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.</p><small>3 min read</small></a><a class="card post-card" href="blog-rag-vs-fine-tuning-vs-long-context.html" data-cat="AI"><span class="cat">AI</span><h3>RAG vs fine-tuning vs long context: how to choose in 2026</h3><p>Context windows are now huge, but that has not made RAG obsolete. A practical guide to choosing between retrieval, fine-tuning and just putting everything in the prompt.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

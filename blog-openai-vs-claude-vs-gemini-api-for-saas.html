@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI vs Claude vs Gemini APIs for SaaS features · Rizwan Ali</title>
+<meta name="description" content="How I think about choosing between the major model providers for product features, and why you should design to switch.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-openai-vs-claude-vs-gemini-api-for-saas.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="OpenAI vs Claude vs Gemini APIs for SaaS features · Rizwan Ali">
+<meta property="og:description" content="How I think about choosing between the major model providers for product features, and why you should design to switch.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-openai-vs-claude-vs-gemini-api-for-saas.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "OpenAI vs Claude vs Gemini APIs for SaaS features", "description": "How I think about choosing between the major model providers for product features, and why you should design to switch.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-openai-vs-claude-vs-gemini-api-for-saas.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-openai-vs-claude-vs-gemini-api-for-saas.html", "articleSection": "Comparisons", "wordCount": 304, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">Comparisons</span>
+    <h1 class="g">OpenAI vs Claude vs Gemini APIs for SaaS features</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>I have built features on the OpenAI, Anthropic (Claude) and Google (Gemini) APIs. All three are excellent, they leapfrog each other every few months, and benchmark tables go out of date fast. So instead of declaring a winner, here is how I choose.</p>
+<h2>What actually differs</h2>
+<ul>
+<li><strong>Model behaviour on your task.</strong> One may follow your output format better, another may reason better about your domain. Only your own eval set tells you.</li>
+<li><strong>Tool use and agents.</strong> All three support function calling. Reliability on long, multi-step tool use varies by model and changes with each release.</li>
+<li><strong>Context and multimodal input.</strong> Long context windows, images, PDFs and audio are supported across providers, with different limits and pricing.</li>
+<li><strong>Cost and speed.</strong> Each provider has large, medium and small models. The right small model often beats the wrong large one on cost and latency.</li>
+<li><strong>Platform features.</strong> Prompt caching, batch processing, structured outputs, data-retention options and regional hosting all differ, and can matter more than raw quality.</li>
+<li><strong>Where you are allowed to run.</strong> Some customers require a specific cloud (AWS, Google Cloud, Azure), which narrows the options.</li>
+</ul>
+<h2>How I pick for a feature</h2>
+<ol>
+<li>Write the eval set first (50 or more real examples).</li>
+<li>Run the top model from each provider and one smaller model each.</li>
+<li>Compare quality, cost per request and latency.</li>
+<li>Pick the cheapest model that passes, and keep the runner-up as a fallback.</li>
+</ol>
+<h2>Design to switch</h2>
+<ul>
+<li>put all model calls behind one internal interface</li>
+<li>keep prompts in versioned files, not scattered in code</li>
+<li>store each request with the provider and model that served it</li>
+<li>re-run evals when a new model is released</li>
+</ul>
+<p>Providers will keep improving. A product that can switch models in an afternoon gets every improvement for free; one hard-wired to a single API gets stuck.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>Comparisons</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-n8n-vs-make-vs-zapier-for-ai-workflows.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>n8n vs Make vs Zapier for AI workflows</h3><p>All three automation tools now offer AI agents. How they differ for AI workflows, and which one to pick for your team.</p><small>2 min read</small></a><a class="card post-card" href="blog-laravel-vs-nodejs-for-saas-backends.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>Laravel vs Node.js for a SaaS backend in 2026</h3><p>I build SaaS backends in both Laravel and Node.js. An honest comparison of productivity, ecosystem, performance and hiring.</p><small>2 min read</small></a><a class="card post-card" href="blog-pinecone-vs-weaviate-vs-pgvector.html" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>Pinecone vs Weaviate vs pgvector: choosing a vector database</h3><p>Vector search is the backbone of RAG. A practical comparison of a managed service, an open-source vector database and a Postgres extension.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

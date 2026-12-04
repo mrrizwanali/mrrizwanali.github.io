@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build an eval set before you launch an LLM feature · Rizwan Ali</title>
+<meta name="description" content="Without evals, every prompt change is a guess. A lightweight way to build an evaluation set for an LLM feature in a SaaS product.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-building-llm-evals-before-launch.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Build an eval set before you launch an LLM feature · Rizwan Ali">
+<meta property="og:description" content="Without evals, every prompt change is a guess. A lightweight way to build an evaluation set for an LLM feature in a SaaS product.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-building-llm-evals-before-launch.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Build an eval set before you launch an LLM feature", "description": "Without evals, every prompt change is a guess. A lightweight way to build an evaluation set for an LLM feature in a SaaS product.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-building-llm-evals-before-launch.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-building-llm-evals-before-launch.html", "articleSection": "AI", "wordCount": 326, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">AI</span>
+    <h1 class="g">Build an eval set before you launch an LLM feature</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>The most common mistake I see with LLM features is shipping on vibes. Someone tries ten questions, the answers look good, it goes live. Then a prompt tweak or model upgrade quietly breaks the cases nobody re-checked.</p>
+<p>An eval set fixes that. It does not need to be fancy.</p>
+<h2>Step 1: collect 50 real examples</h2>
+<p>Pull real inputs from support tickets, sales emails, search logs or whatever the feature will handle. Include easy ones, hard ones and a few that should be refused. Fifty is enough to start; you will add more every week.</p>
+<h2>Step 2: write down what "good" means</h2>
+<p>For each example, record the expected result in the simplest checkable form:</p>
+<ul>
+<li><strong>Exact checks</strong> where possible: the right category, the right tool called, a number within range.</li>
+<li><strong>Must include / must not include</strong> lists for free text.</li>
+<li><strong>A short rubric</strong> for anything subjective ("mentions the refund policy, under 120 words, no promises about dates").</li>
+</ul>
+<h2>Step 3: automate the boring part</h2>
+<p>Write a script that runs every example through the feature and scores the result. Use code for exact checks, and a model-graded check only for the rubric items. Store results per run so you can compare.</p>
+<h2>Step 4: run it on every change</h2>
+<p>Prompt edits, model switches, new tools, new retrieval settings: run the evals first. A change that improves five cases and breaks three is now visible before customers see it.</p>
+<h2>Step 5: feed production back in</h2>
+<p>Every bad answer a customer reports becomes a new eval case. Within a few months your eval set reflects what your users actually ask, which is worth far more than any public benchmark.</p>
+<h2>What to track</h2>
+<ul>
+<li>pass rate overall and by category</li>
+<li>cost and latency per request</li>
+<li>how often the feature refuses or hands off to a human</li>
+</ul>
+<p>Evals turn "the AI feels worse" into "routing accuracy dropped from 94% to 87% on billing questions after Tuesday's change". That is a bug you can fix.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>AI</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-ai-agents-in-production-what-works.html" data-cat="AI"><span class="cat">AI</span><h3>AI agents in production: what actually works in 2026</h3><p>Most AI agent demos fail in production for the same few reasons. Here is the shape of the agents that keep working once real customers use them.</p><small>3 min read</small></a><a class="card post-card" href="blog-mcp-for-saas-teams.html" data-cat="AI"><span class="cat">AI</span><h3>MCP for SaaS teams: let AI agents use your product safely</h3><p>The Model Context Protocol lets AI assistants call your product&#x27;s features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.</p><small>3 min read</small></a><a class="card post-card" href="blog-rag-vs-fine-tuning-vs-long-context.html" data-cat="AI"><span class="cat">AI</span><h3>RAG vs fine-tuning vs long context: how to choose in 2026</h3><p>Context windows are now huge, but that has not made RAG obsolete. A practical guide to choosing between retrieval, fine-tuning and just putting everything in the prompt.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

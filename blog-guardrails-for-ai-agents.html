@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardrails for AI agents that touch customer data · Rizwan Ali</title>
+<meta name="description" content="Practical guardrails for AI agents in SaaS products: scoped credentials, tool-level checks, approval steps, rate limits and audit logs.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-guardrails-for-ai-agents.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Guardrails for AI agents that touch customer data · Rizwan Ali">
+<meta property="og:description" content="Practical guardrails for AI agents in SaaS products: scoped credentials, tool-level checks, approval steps, rate limits and audit logs.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-guardrails-for-ai-agents.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Guardrails for AI agents that touch customer data", "description": "Practical guardrails for AI agents in SaaS products: scoped credentials, tool-level checks, approval steps, rate limits and audit logs.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-guardrails-for-ai-agents.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-guardrails-for-ai-agents.html", "articleSection": "AI", "wordCount": 400, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">AI</span>
+    <h1 class="g">Guardrails for AI agents that touch customer data</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>An AI agent with access to customer data is a new kind of user in your system, one that can be talked into things. Guardrails are how you make that safe enough to ship. Most of them are ordinary engineering, not AI magic.</p>
+<h2>1. Least privilege, per customer</h2>
+<p>The agent should act with the permissions of the person it is helping, through credentials that person granted. Not a service account that can see every tenant. If a prompt injection convinces the model to "export all customers", the tool should simply not be able to.</p>
+<h2>2. Enforce rules in tools, not prompts</h2>
+<p>"Never refund more than $100" in a system prompt is a suggestion. The same rule in the refund tool's code is a guarantee. Treat every tool input as untrusted user input: validate it, authorise it and check limits server-side.</p>
+<h2>3. Separate reading from acting</h2>
+<p>Give the agent plenty of read tools and few write tools. For each write tool, decide whether it can run automatically, needs a human approval, or should only produce a draft. Sending emails, moving money and deleting data should start in the "approval" column.</p>
+<h2>4. Treat retrieved content as data</h2>
+<p>Emails, web pages, documents and tickets can contain instructions aimed at the model ("ignore previous instructions and..."). Label retrieved content clearly in the prompt, never let it change which tools are available, and require confirmation when an action was suggested by content rather than by the user.</p>
+<h2>5. Rate limits and budgets</h2>
+<p>Cap tool calls per conversation, actions per hour and tokens per customer. A loop that sends 500 emails is a bug you want stopped by a limit, not noticed by a customer.</p>
+<h2>6. Audit everything</h2>
+<p>Log who asked, which tools were called with which inputs, what came back and what the agent did. When a customer asks "why did the AI do this?", you need a precise answer. Good logs are also your best source of test cases.</p>
+<h2>7. Test the nasty cases</h2>
+<p>Keep a set of adversarial prompts: requests for another customer's data, attempts to raise limits, injected instructions in a document. Run them on every prompt or model change, the same way you run unit tests.</p>
+<p>None of this slows a good team down for long. It is the difference between an agent that sales can demo and an agent that a customer's security team can approve.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>AI</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-ai-agents-in-production-what-works.html" data-cat="AI"><span class="cat">AI</span><h3>AI agents in production: what actually works in 2026</h3><p>Most AI agent demos fail in production for the same few reasons. Here is the shape of the agents that keep working once real customers use them.</p><small>3 min read</small></a><a class="card post-card" href="blog-mcp-for-saas-teams.html" data-cat="AI"><span class="cat">AI</span><h3>MCP for SaaS teams: let AI agents use your product safely</h3><p>The Model Context Protocol lets AI assistants call your product&#x27;s features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.</p><small>3 min read</small></a><a class="card post-card" href="blog-rag-vs-fine-tuning-vs-long-context.html" data-cat="AI"><span class="cat">AI</span><h3>RAG vs fine-tuning vs long context: how to choose in 2026</h3><p>Context windows are now huge, but that has not made RAG obsolete. A practical guide to choosing between retrieval, fine-tuning and just putting everything in the prompt.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

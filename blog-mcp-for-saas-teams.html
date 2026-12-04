@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP for SaaS teams: let AI agents use your product safely · Rizwan Ali</title>
+<meta name="description" content="The Model Context Protocol lets AI assistants call your product&#x27;s features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-mcp-for-saas-teams.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="MCP for SaaS teams: let AI agents use your product safely · Rizwan Ali">
+<meta property="og:description" content="The Model Context Protocol lets AI assistants call your product&#x27;s features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-mcp-for-saas-teams.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "MCP for SaaS teams: let AI agents use your product safely", "description": "The Model Context Protocol lets AI assistants call your product's features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-mcp-for-saas-teams.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-mcp-for-saas-teams.html", "articleSection": "AI", "wordCount": 467, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">AI</span>
+    <h1 class="g">MCP for SaaS teams: let AI agents use your product safely</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 3 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>Your customers are starting to work inside AI assistants: Claude, ChatGPT, coding agents and internal copilots. If your product is not reachable from there, someone will build a brittle integration on top of your UI instead. The Model Context Protocol (MCP) is the standard way to make your SaaS usable by those agents.</p>
+<h2>What MCP gives you</h2>
+<p>An MCP server describes a set of <strong>tools</strong> (actions such as "create invoice" or "search contacts"), <strong>resources</strong> (data the assistant can read) and <strong>prompts</strong> (reusable workflows). Any MCP-compatible client can discover and call them. You build the integration once instead of once per AI vendor.</p>
+<h2>What changed in the 2026-07-28 spec</h2>
+<p>The 2026-07-28 release was the biggest revision since launch, and it matters for SaaS teams:</p>
+<ul>
+<li><strong>Stateless core.</strong> The old session handshake is gone. A tool call carries everything it needs, so a remote MCP server can run behind an ordinary load balancer, on serverless or at the edge, like any other HTTP API.</li>
+<li><strong>Proper OAuth.</strong> Authorization now lines up with OAuth 2.1 and OpenID Connect, including Protected Resource Metadata. Your server can plug into the same identity setup your app already uses.</li>
+<li><strong>Long-running work.</strong> The Tasks extension lets a tool return a handle for slow jobs (an export, a report) that the client can check, update or cancel.</li>
+<li><strong>Enterprise-managed authorization</strong> lets a company provision MCP access centrally through its identity provider.</li>
+</ul>
+<p>The practical result: an MCP server is now much closer to "another API endpoint" than "a special stateful service".</p>
+<h2>How I would plan one for a SaaS</h2>
+<ol>
+<li><strong>Start read-only.</strong> Search, look up and summarise first. Customers say yes to read access much faster than write access.</li>
+<li><strong>Reuse your API layer.</strong> The MCP tools should call the same service classes and policies as your REST API, so permissions and validation stay in one place.</li>
+<li><strong>Scope by tenant and user.</strong> Every call must resolve to one tenant and one user, using the token the customer granted. Never a shared admin key.</li>
+<li><strong>Write descriptions for a model, not a human.</strong> Say when to use the tool, what the fields mean and what it returns. Vague descriptions cause most bad tool calls.</li>
+<li><strong>Return less.</strong> Summaries and IDs, not full records. Smaller results mean cheaper, more accurate agents.</li>
+<li><strong>Add write tools one at a time</strong>, each with clear limits and an audit log.</li>
+</ol>
+<h2>Do you need MCP or just a good API?</h2>
+<p>If agents only need your data inside one workflow tool such as n8n, a clean REST API with an OpenAPI spec may be enough; I did exactly that for a 14-year-old Rails CRM. If you want your product to show up inside the AI assistants your customers already use, MCP is the way in.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>AI</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-ai-agents-in-production-what-works.html" data-cat="AI"><span class="cat">AI</span><h3>AI agents in production: what actually works in 2026</h3><p>Most AI agent demos fail in production for the same few reasons. Here is the shape of the agents that keep working once real customers use them.</p><small>3 min read</small></a><a class="card post-card" href="blog-rag-vs-fine-tuning-vs-long-context.html" data-cat="AI"><span class="cat">AI</span><h3>RAG vs fine-tuning vs long context: how to choose in 2026</h3><p>Context windows are now huge, but that has not made RAG obsolete. A practical guide to choosing between retrieval, fine-tuning and just putting everything in the prompt.</p><small>2 min read</small></a><a class="card post-card" href="blog-guardrails-for-ai-agents.html" data-cat="AI"><span class="cat">AI</span><h3>Guardrails for AI agents that touch customer data</h3><p>Practical guardrails for AI agents in SaaS products: scoped credentials, tool-level checks, approval steps, rate limits and audit logs.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>

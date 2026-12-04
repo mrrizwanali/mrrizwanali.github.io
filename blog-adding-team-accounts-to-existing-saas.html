@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adding team accounts to an existing single-user SaaS · Rizwan Ali</title>
+<meta name="description" content="Moving a live product from one user per account to organisations with members and roles, without breaking existing customers.">
+<link rel="canonical" href="https://mrrizwanali.github.io/blog-adding-team-accounts-to-existing-saas.html">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Adding team accounts to an existing single-user SaaS · Rizwan Ali">
+<meta property="og:description" content="Moving a live product from one user per account to organisations with members and roles, without breaking existing customers.">
+<meta property="og:url" content="https://mrrizwanali.github.io/blog-adding-team-accounts-to-existing-saas.html">
+<meta property="og:image" content="https://mrrizwanali.github.io/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Adding team accounts to an existing single-user SaaS", "description": "Moving a live product from one user per account to organisations with members and roles, without breaking existing customers.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://mrrizwanali.github.io/blog-adding-team-accounts-to-existing-saas.html", "mainEntityOfPage": "https://mrrizwanali.github.io/blog-adding-team-accounts-to-existing-saas.html", "articleSection": "SaaS", "wordCount": 298, "image": "https://mrrizwanali.github.io/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://mrrizwanali.github.io/#person", "name": "Rizwan Ali", "url": "https://mrrizwanali.github.io/"}, "publisher": {"@id": "https://mrrizwanali.github.io/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#work">Case Studies</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a class="pill" href="index.html#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">SaaS</span>
+    <h1 class="g">Adding team accounts to an existing single-user SaaS</h1>
+    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>Many SaaS products start with one user per account. Then customers ask to invite colleagues, and pricing moves to seats. Adding teams to a live product is one of the riskiest migrations you can run, because it changes who owns every row of data.</p>
+<h2>Step 1: introduce the organisation quietly</h2>
+<p>Add an <code>organizations</code> table and a membership table with roles. Create one organisation per existing user and make that user its owner. Nothing changes in the UI yet.</p>
+<h2>Step 2: move ownership</h2>
+<p>Add <code>organization_id</code> to the tables that hold customer data and backfill it from the owner's organisation. Keep the old <code>user_id</code> columns for now. Run the backfill in batches, and write checks that count rows before and after.</p>
+<h2>Step 3: switch reads behind a flag</h2>
+<p>Change queries and policies to scope by organisation instead of user, behind a feature flag. Turn it on for internal accounts first, then a few friendly customers, then everyone.</p>
+<h2>Step 4: switch billing</h2>
+<p>Move the Stripe customer and subscription to the organisation. Seats become "number of active members". Update the plan-limits service so it counts members per organisation.</p>
+<h2>Step 5: turn on invitations and roles</h2>
+<p>Only now ship the visible feature: invite by email, accept, roles (owner, admin, member), remove a member, transfer ownership. Decide what happens to data created by someone who leaves; usually it stays with the organisation.</p>
+<h2>Step 6: clean up</h2>
+<p>Once everything has run cleanly for a while, remove the old user-scoped code paths and columns.</p>
+<h2>The runbook</h2>
+<p>For every step, write down:</p>
+<ul>
+<li>what will change</li>
+<li>how to check it worked (row counts, sample accounts, error rates)</li>
+<li>how to roll back</li>
+</ul>
+<p>It feels slow. It is much faster than restoring a production database because one customer's invoices ended up in someone else's organisation.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>SaaS</span></h2>
+    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="blog-multi-tenancy-database-per-tenant-vs-shared.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Multi-tenant SaaS: database per tenant vs shared schema</h3><p>I have built both database-per-tenant and shared-schema SaaS products. Here is when each model makes sense, and what it costs you later.</p><small>2 min read</small></a><a class="card post-card" href="blog-stripe-billing-for-saas-plan-limits-seats-webhooks.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Stripe billing for SaaS: plans, limits, seats and webhooks</h3><p>Lessons from adding self-serve Stripe subscriptions, plan limits and seat-based teams to a live SaaS: who owns what, and how to keep them in sync.</p><small>2 min read</small></a><a class="card post-card" href="blog-usage-based-pricing-for-ai-features.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Usage-based pricing for AI features in a SaaS</h3><p>AI features have real per-use costs. How to package them: included credits, metered overage and limits, built on Stripe.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
+<script src="site.js" defer></script>
+</body>
+</html>
