@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rizwan Ali · SaaS &amp; AI Agent Developer (Laravel, React, Stripe)</title>
-<meta name="description" content="Rizwan Ali is a SaaS and AI agent developer with 10+ years on live production platforms: Laravel, React, Next.js, Stripe billing, payment integrations, multi-tenant SaaS and AI agents. Based in Pakistan, working remotely in US Eastern hours.">
+<meta name="description" content="Rizwan Ali is a SaaS and AI agent developer with 10+ years on live production platforms: AI agents, MCP, RAG, voice agents and workflow automation (n8n, Make, Zapier), plus Laravel, React, Next.js, Stripe billing and multi-tenant SaaS. Working remotely in US Eastern hours.">
 <link rel="canonical" href="https://mrrizwanali.github.io/">
 <meta name="author" content="Rizwan Ali">
 <meta name="robots" content="index, follow">
@@ -40,7 +40,11 @@
       "worksFor": { "@type": "Organization", "name": "Studio98" },
       "homeLocation": { "@type": "Place", "name": "Mian Channu, Punjab, Pakistan" },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "Government College University Faisalabad" },
-      "knowsAbout": ["Laravel", "PHP", "React", "Next.js", "TypeScript", "Stripe", "Subscription billing", "Payment gateway integration", "QuickBooks Online", "HubSpot", "Multi-tenant SaaS", "AI agents", "OpenAI", "Claude", "Gemini", "REST APIs"],
+      "knowsAbout": ["AI agents", "Agentic AI", "Multi-agent systems", "Model Context Protocol (MCP)", "LangChain", "LangGraph", "Retrieval-augmented generation (RAG)", "Vector databases", "Pinecone", "Weaviate", "Semantic search", "AI voice agents", "VAPI", "Retell", "ElevenLabs", "Conversational AI", "Workflow automation", "n8n", "Make.com", "Zapier", "Document AI", "OCR", "Natural language processing", "Sentiment analysis", "Machine learning", "TensorFlow", "PyTorch", "OpenAI API", "Claude API", "Gemini", "Laravel", "PHP", "Node.js", "Express", "React", "Next.js", "React Native", "TypeScript", "MySQL", "PostgreSQL", "ElasticSearch", "Firebase", "Docker", "Stripe", "Subscription billing", "Payment gateway integration", "QuickBooks Online", "HubSpot", "CRM integration", "Multi-tenant SaaS", "REST APIs", "Scrum", "AI strategy consulting", "Software architecture"],
+      "hasCredential": [
+        { "@type": "EducationalOccupationalCredential", "name": "Building with the Claude API", "recognizedBy": { "@type": "Organization", "name": "Anthropic" } },
+        { "@type": "EducationalOccupationalCredential", "name": "API Integration Engineering (REST API & System Integrations)", "recognizedBy": { "@type": "Organization", "name": "Udemy" } }
+      ],
       "sameAs": [
         "https://github.com/mrrizwanali",
         "https://www.linkedin.com/in/mrrizwanali",
@@ -152,6 +156,35 @@
   .stack{display:flex;flex-wrap:wrap;gap:8px}
   .stack span{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.9rem;background:var(--bg-2)}
 
+  .services.four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:1000px){.services.four{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.services.four{grid-template-columns:1fr}}
+
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap}
+  .flow .step{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+  .flow .step b{display:block;font-size:.98rem}
+  .flow .step span{display:block;color:var(--muted);font-size:.82rem;margin-top:4px}
+  .flow .step.hl{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .flow .step.hl span{color:#cbd5e1}
+  .flow .arrow{display:flex;align-items:center;padding:0 6px;color:var(--accent);font-weight:700}
+  @media (max-width:860px){.flow{flex-direction:column}.flow .arrow{justify-content:center;padding:4px 0;transform:rotate(90deg)}}
+  .flow-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  @media (max-width:760px){.flow-notes{grid-template-columns:1fr}}
+  .flow-notes p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+  .techgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){.techgrid{grid-template-columns:1fr}}
+  .techgrid h3{margin:0 0 10px;font-size:1rem}
+
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  .timeline li{position:relative;padding:0 0 26px 22px}
+  .timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid #fff}
+  .timeline .when{font-size:.85rem;color:var(--accent);font-weight:600}
+  .timeline h3{margin:2px 0 4px;font-size:1.05rem}
+  .timeline p{margin:0;color:var(--ink-2);font-size:.95rem}
+  .edu{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:8px}
+  @media (max-width:760px){.edu{grid-template-columns:1fr}}
+
   .contact{background:var(--ink);color:#e2e8f0;border-top:none}
   .contact h2{color:#fff}
   .contact .sub{color:#94a3b8}
@@ -167,8 +200,10 @@
   <div class="wrap">
     <a class="brand" href="#top">Rizwan Ali<span>.</span></a>
     <ul>
-      <li><a href="#work">Work</a></li>
       <li><a href="#services">Services</a></li>
+      <li><a href="#ai">AI Systems</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#writing">Writing</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -180,7 +215,7 @@
     <div>
       <span class="eyebrow">SaaS &amp; AI Agent Developer</span>
       <h1>Rizwan Ali</h1>
-      <p class="lead">I build and extend SaaS products with Laravel and React, and add AI agents that do real work inside them. For 10+ years I've worked on live platforms that businesses run on every day, so I know how to ship changes without breaking what already works.</p>
+      <p class="lead">I build AI agents, voice agents and workflow automations that do real work inside your business, and the Laravel and React SaaS products they run in. For 10+ years I've worked on live platforms that businesses run on every day, so I know how to ship changes without breaking what already works.</p>
       <div class="cta">
         <a class="btn primary" href="https://www.upwork.com/freelancers/~017e7a6874fda18a09" rel="me noopener">Hire me on Upwork</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/mrrizwanali" rel="me noopener">LinkedIn</a>
@@ -206,14 +241,41 @@
 <section id="services">
   <div class="wrap">
     <h2>What I can help with</h2>
-    <p class="sub">Laravel and React SaaS work for teams in the US and Europe.</p>
-    <div class="services">
+    <p class="sub">AI systems and SaaS engineering for teams in the US and Europe.</p>
+    <div class="services four">
       <div class="card">
-        <h3>AI in real products</h3>
+        <h3>AI agents &amp; MCP</h3>
         <ul>
-          <li>AI agents and LLM features (OpenAI, Claude, Gemini)</li>
-          <li>AI-ready APIs and docs, so agents can use your data safely</li>
+          <li>Autonomous and multi-agent systems</li>
+          <li>Function calling, memory and guardrails</li>
+          <li>MCP servers and tools that connect agents to your data</li>
+          <li>LangChain and LangGraph orchestration</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Voice &amp; conversational AI</h3>
+        <ul>
+          <li>AI voice agents with VAPI, Retell and ElevenLabs</li>
+          <li>AI sales agents: lead qualification and appointment booking</li>
+          <li>Customer support bots and chat assistants</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Workflow automation</h3>
+        <ul>
+          <li>n8n, Make.com and Zapier workflows</li>
+          <li>Webhooks, scheduling and data sync</li>
+          <li>Email routing and lead nurturing</li>
           <li>Taking AI-built prototypes (Lovable, Bolt, Replit) to production</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>RAG, documents &amp; ML</h3>
+        <ul>
+          <li>RAG knowledge assistants with Pinecone and Weaviate</li>
+          <li>Embeddings and semantic search</li>
+          <li>Document AI: OCR and data extraction</li>
+          <li>NLP, sentiment analysis, TensorFlow and PyTorch</li>
         </ul>
       </div>
       <div class="card">
@@ -221,17 +283,58 @@
         <ul>
           <li>Stripe subscriptions, plan limits and team seats</li>
           <li>Payment gateways: Stripe, Authorize.Net, CardConnect, Interac</li>
-          <li>Accounting and CRM sync: QuickBooks Online, HubSpot</li>
+          <li>Idempotent webhook handling</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Multi-tenant SaaS</h3>
+        <h3>CRM &amp; integrations</h3>
         <ul>
-          <li>A database or organisation per customer</li>
-          <li>Team accounts on existing products</li>
-          <li>Safe migrations on codebases customers use every day</li>
+          <li>QuickBooks Online and HubSpot sync</li>
+          <li>Secure OAuth multi-credential linking for agents</li>
+          <li>AI-ready REST APIs with OpenAPI specs</li>
         </ul>
       </div>
+      <div class="card">
+        <h3>Multi-tenant SaaS &amp; apps</h3>
+        <ul>
+          <li>A database or organisation per customer</li>
+          <li>Full-stack Laravel, Node.js, React and Next.js</li>
+          <li>React Native mobile apps</li>
+          <li>Safe migrations on live codebases</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>AI strategy &amp; leadership</h3>
+        <ul>
+          <li>AI strategy and architecture consulting</li>
+          <li>Architecture design and reviews</li>
+          <li>Scrum team leadership: sprints and stand-ups</li>
+          <li>From concept to deployed product</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai" style="background:var(--bg-2)">
+  <div class="wrap">
+    <h2>How an AI agent fits into your business</h2>
+    <p class="sub">The pattern I use: the agent does the thinking, your existing systems stay the source of truth.</p>
+    <div class="flow" role="img" aria-label="Customer request flows to an AI agent, which uses a knowledge base and an automation layer to act on your business systems">
+      <div class="step"><b>Request</b><span>chat, SMS, voice or email</span></div>
+      <div class="arrow">→</div>
+      <div class="step hl"><b>AI agent</b><span>OpenAI · Claude · Gemini, with tools and guardrails</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Knowledge</b><span>RAG over your docs and data</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Automation</b><span>MCP tools, n8n, webhooks, queues</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Your systems</b><span>CRM, billing, calendar, email</span></div>
+    </div>
+    <div class="flow-notes">
+      <div class="card"><h3>1. Understand</h3><p>The agent reads the request and pulls the right context from your knowledge base.</p></div>
+      <div class="card"><h3>2. Act safely</h3><p>It calls scoped tools with the customer's own linked credentials, never more access than the task needs.</p></div>
+      <div class="card"><h3>3. Record</h3><p>Results land in the systems you already use, with a log your team can check.</p></div>
     </div>
   </div>
 </section>
@@ -319,6 +422,24 @@
   </div>
 </section>
 
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">10+ years on production systems.</p>
+    <ul class="timeline">
+      <li><span class="when">Jul 2017 – present</span><h3>SaaS &amp; AI Agent Developer · Studio98</h3><p>Multi-tenant CRM, commerce and business-management SaaS; payment and accounting integrations; the Studio98 AI agents platform; currently leading Rave Retailer V1.</p></li>
+      <li><span class="when">2025 – present</span><h3>Freelance SaaS Developer · Violerts and others</h3><p>Stripe billing, plan limits and team accounts for a real-estate compliance SaaS; lead developer on a construction company's Rails CRM.</p></li>
+      <li><span class="when">Oct 2022 – Oct 2024</span><h3>Developer (subcontract via Clecidor) · Infor</h3><p>Open-source web-components library: 52 tickets, 30 listed in its release notes.</p></li>
+      <li><span class="when">Feb 2015 – Mar 2017</span><h3>Senior PHP Developer · Rightway</h3><p>PHP web applications.</p></li>
+    </ul>
+    <h3 style="margin:28px 0 12px">Education &amp; certifications</h3>
+    <div class="edu">
+      <div class="card"><h3>Bachelor's degree</h3><p style="margin:0;color:var(--ink-2)">Government College University Faisalabad · 2012 – 2016</p></div>
+      <div class="card"><h3>Certifications</h3><ul style="margin:0;padding-left:18px;color:var(--ink-2);font-size:.95rem"><li>Building with the Claude API · Anthropic · 2026</li><li>API Integration &amp; Business Automation · 2025</li><li>API Integration Engineering (REST API &amp; System Integrations) · Udemy · 2025</li></ul></div>
+    </div>
+  </div>
+</section>
+
 <section id="writing">
   <div class="wrap">
     <h2>Writing</h2>
@@ -344,9 +465,14 @@
       <div class="card"><h3>Runbook before risk</h3><p style="margin:0;color:var(--ink-2)">Billing changes and data migrations get a written plan, checks and a way back.</p></div>
       <div class="card"><h3>Stripe owns money, the app owns access</h3><p style="margin:0;color:var(--ink-2)">Webhooks are the only bridge between them, and every handler is idempotent.</p></div>
     </div>
-    <h3 style="margin:36px 0 12px">Stack</h3>
-    <div class="stack">
-      <span>Laravel</span><span>PHP</span><span>Node.js</span><span>Ruby on Rails</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>MySQL</span><span>PostgreSQL</span><span>Redis</span><span>Supabase</span><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>AWS</span><span>Google Cloud</span><span>Terraform</span><span>GitHub Actions</span>
+    <h3 style="margin:36px 0 12px">Technologies</h3>
+    <div class="techgrid">
+      <div class="card"><h3>AI &amp; ML</h3><div class="stack"><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>MCP</span><span>LangChain</span><span>LangGraph</span><span>Pinecone</span><span>Weaviate</span><span>TensorFlow</span><span>PyTorch</span><span>Python</span></div></div>
+      <div class="card"><h3>Voice &amp; automation</h3><div class="stack"><span>VAPI</span><span>Retell</span><span>ElevenLabs</span><span>OpenAI Whisper</span><span>n8n</span><span>Make.com</span><span>Zapier</span></div></div>
+      <div class="card"><h3>Backend</h3><div class="stack"><span>Laravel</span><span>PHP</span><span>Node.js</span><span>Express</span><span>Ruby on Rails</span><span>REST APIs</span><span>OpenAPI</span></div></div>
+      <div class="card"><h3>Frontend &amp; mobile</h3><div class="stack"><span>React</span><span>Next.js</span><span>TypeScript</span><span>JavaScript</span><span>React Native</span><span>Redux</span></div></div>
+      <div class="card"><h3>Data</h3><div class="stack"><span>MySQL</span><span>PostgreSQL</span><span>Redis</span><span>ElasticSearch</span><span>Firebase</span><span>Supabase</span></div></div>
+      <div class="card"><h3>Cloud &amp; DevOps</h3><div class="stack"><span>AWS</span><span>Google Cloud</span><span>Docker</span><span>Terraform</span><span>GitHub Actions</span><span>Scrum</span></div></div>
     </div>
   </div>
 </section>
