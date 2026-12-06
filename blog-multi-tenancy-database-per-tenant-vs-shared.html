@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi-tenant SaaS: database per tenant vs shared schema · Rizwan Ali</title>
 <meta name="description" content="I have built both database-per-tenant and shared-schema SaaS products. Here is when each model makes sense, and what it costs you later.">
-<link rel="canonical" href="https://rizwanali.dev/blog-multi-tenancy-database-per-tenant-vs-shared.html">
+<link rel="canonical" href="https://rizwanali.dev/blog-multi-tenancy-database-per-tenant-vs-shared">
 <meta name="author" content="Rizwan Ali">
 <meta property="og:title" content="Multi-tenant SaaS: database per tenant vs shared schema · Rizwan Ali">
 <meta property="og:description" content="I have built both database-per-tenant and shared-schema SaaS products. Here is when each model makes sense, and what it costs you later.">
-<meta property="og:url" content="https://rizwanali.dev/blog-multi-tenancy-database-per-tenant-vs-shared.html">
+<meta property="og:url" content="https://rizwanali.dev/blog-multi-tenancy-database-per-tenant-vs-shared">
 <meta property="og:image" content="https://rizwanali.dev/rizwan-ali-dark.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@mrrizwanalidev">
@@ -18,20 +18,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=7">
 <meta property="og:type" content="article">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Multi-tenant SaaS: database per tenant vs shared schema", "description": "I have built both database-per-tenant and shared-schema SaaS products. Here is when each model makes sense, and what it costs you later.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://rizwanali.dev/blog-multi-tenancy-database-per-tenant-vs-shared.html", "mainEntityOfPage": "https://rizwanali.dev/blog-multi-tenancy-database-per-tenant-vs-shared.html", "articleSection": "SaaS", "wordCount": 383, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Multi-tenant SaaS: database per tenant vs shared schema", "description": "I have built both database-per-tenant and shared-schema SaaS products. Here is when each model makes sense, and what it costs you later.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "url": "https://rizwanali.dev/blog-multi-tenancy-database-per-tenant-vs-shared", "mainEntityOfPage": "https://rizwanali.dev/blog-multi-tenancy-database-per-tenant-vs-shared", "articleSection": "SaaS", "wordCount": 383, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
 </head>
 <body>
 <canvas id="net" aria-hidden="true"></canvas>
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <a class="brand" href="/"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
     <ul>
-      <li><a href="index.html#services">Services</a></li>
-      <li><a href="index.html#work">Case Studies</a></li>
-      <li><a href="index.html#experience">Experience</a></li>
-      <li><a href="blog.html">Blog</a></li>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Case Studies</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/blog">Blog</a></li>
     </ul>
-    <a class="pill" href="index.html#contact">Let's Talk</a>
+    <a class="pill" href="/#contact">Let's Talk</a>
   </div>
 </nav>
 <main class="wrap">
@@ -39,7 +39,7 @@
   <header>
     <span class="badge">SaaS</span>
     <h1 class="g">Multi-tenant SaaS: database per tenant vs shared schema</h1>
-    <p class="meta2">By <a href="index.html">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
+    <p class="meta2">By <a href="/">Rizwan Ali</a> · <time datetime="2026-12-04">December 4, 2026</time> · 2 min read</p>
   </header>
   <div class="prose card" style="padding:34px 38px">
 <p>Every SaaS has to decide how customers' data is separated. I have worked on both main models in production: GrandCentral and MAKH use a database per tenant, and other products use one shared schema with a tenant ID on every row. Neither is "correct". They trade different problems.</p>
@@ -82,18 +82,18 @@
   </div>
   <div class="author card">
     <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
-    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="index.html#contact" style="color:var(--c1)">Work with me →</a></p></div>
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="/#contact" style="color:var(--c1)">Work with me →</a></p></div>
   </div>
 </article>
 </main>
 <section style="padding-top:60px">
   <div class="wrap">
     <h2>More on <span>SaaS</span></h2>
-    <p class="sub"><a href="blog.html" style="color:var(--c1)">See all articles →</a></p>
-    <div class="posts"><a class="card post-card" href="blog-stripe-billing-for-saas-plan-limits-seats-webhooks.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Stripe billing for SaaS: plans, limits, seats and webhooks</h3><p>Lessons from adding self-serve Stripe subscriptions, plan limits and seat-based teams to a live SaaS: who owns what, and how to keep them in sync.</p><small>2 min read</small></a><a class="card post-card" href="blog-adding-team-accounts-to-existing-saas.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Adding team accounts to an existing single-user SaaS</h3><p>Moving a live product from one user per account to organisations with members and roles, without breaking existing customers.</p><small>2 min read</small></a><a class="card post-card" href="blog-usage-based-pricing-for-ai-features.html" data-cat="SaaS"><span class="cat">SaaS</span><h3>Usage-based pricing for AI features in a SaaS</h3><p>AI features have real per-use costs. How to package them: included credits, metered overage and limits, built on Stripe.</p><small>2 min read</small></a></div>
+    <p class="sub"><a href="/blog" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="/blog-stripe-billing-for-saas-plan-limits-seats-webhooks" data-cat="SaaS"><span class="cat">SaaS</span><h3>Stripe billing for SaaS: plans, limits, seats and webhooks</h3><p>Lessons from adding self-serve Stripe subscriptions, plan limits and seat-based teams to a live SaaS: who owns what, and how to keep them in sync.</p><small>2 min read</small></a><a class="card post-card" href="/blog-adding-team-accounts-to-existing-saas" data-cat="SaaS"><span class="cat">SaaS</span><h3>Adding team accounts to an existing single-user SaaS</h3><p>Moving a live product from one user per account to organisations with members and roles, without breaking existing customers.</p><small>2 min read</small></a><a class="card post-card" href="/blog-usage-based-pricing-for-ai-features" data-cat="SaaS"><span class="cat">SaaS</span><h3>Usage-based pricing for AI features in a SaaS</h3><p>AI features have real per-use costs. How to package them: included credits, metered overage and limits, built on Stripe.</p><small>2 min read</small></a></div>
   </div>
 </section>
-<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="index.html">Home</a> · <a href="blog.html">Blog</a></div></footer>
-<script src="site.js?v=8" defer></script>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
+<script src="site.js?v=9" defer></script>
 </body>
 </html>
