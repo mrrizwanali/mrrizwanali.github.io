@@ -16,7 +16,7 @@
 /* ---- Quick-answer assistant (runs in the browser, no AI service) ---- */
 (function(){
   var UP='https://www.upwork.com/freelancers/~017e7a6874fda18a09', LI='https://www.linkedin.com/in/mrrizwanali', FV='https://www.fiverr.com/rizwan_ali';
-  var hire='<a href="'+UP+'" target="_blank" rel="noopener">Upwork</a>, <a href="'+FV+'" target="_blank" rel="noopener">Fiverr</a> or <a href="'+LI+'" target="_blank" rel="noopener">LinkedIn</a>';
+  var hire='<a href="'+UP+'" target="_blank" rel="noopener">Upwork</a>, <a href="'+FV+'" target="_blank" rel="noopener">Fiverr</a>, <a href="'+LI+'" target="_blank" rel="noopener">LinkedIn</a> or email <a href="mailto:contact@rizwanali.dev">contact@rizwanali.dev</a>';
   var K=[
     {k:['hi','hello','hey','salam','assalam','aoa','good morning','good evening'],a:'Hi! 👋 I can tell you what Rizwan builds, show his projects and reviews, or help you get in touch. What are you working on?'},
     {k:['service','services','what do you','what can','help with','offer','build for','do you do'],a:'Rizwan helps teams with:<ul><li><b>AI agents &amp; automation</b>: MCP, RAG, voice agents, n8n / Make / Zapier</li><li><b>Billing &amp; payments</b>: Stripe subscriptions, plan limits, team seats, gateways</li><li><b>CRM &amp; integrations</b>: QuickBooks Online, HubSpot, OAuth</li><li><b>Multi-tenant SaaS</b> on Laravel, Node.js, React and Next.js</li></ul><a href="/#services">See all services →</a>'},
