@@ -55,6 +55,8 @@
 <li>fetch the latest subscription from Stripe instead of trusting event order</li>
 <li>make "apply this state" the action, not "add one seat"</li>
 </ul>
+<h2>Don't lock people out on the first failed payment</h2>
+<p>Stripe does not cancel a subscription on a declined card. It moves it to <code>past_due</code> and keeps retrying. Keep access during that window with a "please update your card" banner, and apply the lower limits only once the retries run out and the subscription becomes <code>canceled</code> or <code>unpaid</code>. If you use Laravel Cashier, check <code>keepPastDueSubscriptionsActive()</code>: by default <code>subscribed()</code> treats <code>past_due</code> as inactive, which locks customers out on the first decline.</p>
 <h2>Seats and teams</h2>
 <p>Seat-based billing needs organisations. If your app started with one user per account, migrate carefully: create an organisation for every existing user, move ownership of their data, then turn on invitations. I wrote a runbook with checks before and after each step and a way back. On a live product, the runbook is the feature.</p>
 <h2>Test with the Stripe CLI</h2>
@@ -77,6 +79,6 @@
   </div>
 </section>
 <footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
-<script src="site.js?v=9" defer></script>
+<script src="site.js?v=10" defer></script>
 </body>
 </html>
