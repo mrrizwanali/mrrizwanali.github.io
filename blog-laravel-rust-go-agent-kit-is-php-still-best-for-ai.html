@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laravel Rust, Laravel Go and Agent Kit: is Laravel PHP still the best choice for AI products? · Rizwan Ali</title>
+<meta name="description" content="Laravel launched Rust and Go betas, Agent Kit and Converse in one week, and the &quot;is PHP dead?&quot; debate is back. What actually shipped, what it means for your app, and why Laravel PHP is now the most complete stack for AI agents.">
+<link rel="canonical" href="https://rizwanali.dev/blog-laravel-rust-go-agent-kit-is-php-still-best-for-ai">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Laravel Rust, Laravel Go and Agent Kit: is Laravel PHP still the best choice for AI products? · Rizwan Ali">
+<meta property="og:description" content="Laravel launched Rust and Go betas, Agent Kit and Converse in one week, and the &quot;is PHP dead?&quot; debate is back. What actually shipped, what it means for your app, and why Laravel PHP is now the most complete stack for AI agents.">
+<meta property="og:url" content="https://rizwanali.dev/blog-laravel-rust-go-agent-kit-is-php-still-best-for-ai">
+<meta property="og:image" content="https://rizwanali.dev/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Laravel Rust, Laravel Go and Agent Kit: is Laravel PHP still the best choice for AI products?", "description": "Laravel launched Rust and Go betas, Agent Kit and Converse in one week, and the \"is PHP dead?\" debate is back. What actually shipped, what it means for your app, and why Laravel PHP is now the most complete stack for AI agents.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "url": "https://rizwanali.dev/blog-laravel-rust-go-agent-kit-is-php-still-best-for-ai", "mainEntityOfPage": "https://rizwanali.dev/blog-laravel-rust-go-agent-kit-is-php-still-best-for-ai", "articleSection": "AI", "wordCount": 1124, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Case Studies</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+    <a class="pill" href="/#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">AI</span>
+    <h1 class="g">Laravel Rust, Laravel Go and Agent Kit: is Laravel PHP still the best choice for AI products?</h1>
+    <p class="meta2">By <a href="/">Rizwan Ali</a> · <time datetime="2026-12-08">December 8, 2026</time> · 5 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>In the first week of December 2026, Laravel had its biggest week in years. On <strong>December 1</strong> it launched eight things in one day, including <strong>Laravel Rust</strong>, two new AI agent tools for PHP and a Laravel Cloud that now runs almost any framework. On <strong>December 2</strong> came <strong>Laravel Go</strong>. Within hours, every Laravel developer I know was asking the same question: <strong>is PHP dead?</strong></p>
+<p>Short answer: no. Longer answer: this week made Laravel PHP a <em>stronger</em> choice for AI products, not a weaker one. I build SaaS products and AI agents with Laravel every day, including a commerce SaaS on Laravel 13 and Next.js 16 that I designed and built on my own. Here is what shipped, what it means for your app, and what I would do next.</p>
+<h2>Everything Laravel launched on December 1</h2>
+<p>According to Laravel's announcements, December 1 brought (<a rel="noopener" target="_blank" href="https://news.sulat.com/2026/12/02/laravel-launch-roundup/">Sulat</a>, <a rel="noopener" target="_blank" href="https://laravel.com/blog/laravel-rust-and-laravel-cloud-for-every-framework">Laravel</a>):</p>
+<ul>
+<li><strong>Laravel Rust (beta):</strong> a Rust web framework with Laravel's conventions.</li>
+<li><strong>Laravel Converse:</strong> puts a Laravel AI agent in Slack, Telegram, GitHub and your own web pages.</li>
+<li><strong>Agent Kit:</strong> a starter app with the AI SDK, Converse, MCP and Boost already wired together.</li>
+<li><strong>Laravel Cloud for every framework:</strong> Cloud now deploys Rails, Django, FastAPI, Express, Next.js, Go, Rust and more (<a rel="noopener" target="_blank" href="https://laravel-news.com/laravel-cloud-rails-django-go-node">Laravel News</a>).</li>
+<li><strong>Cloud MCP:</strong> a remote MCP server so coding agents can deploy and debug your apps.</li>
+<li><strong>Cloud Issues, Domains and Model Gateway:</strong> error tracking, domain registration, and one key for many AI models with a budget per key (early access).</li>
+</ul>
+<p>Then on <strong>December 2</strong>, Laravel released the first beta of <strong>Laravel Go</strong>, a full-stack Go framework with routing, middleware, sessions, auth, models, queues, mail, workflows and testing helpers (<a rel="noopener" target="_blank" href="https://laravel.com/blog/introducing-laravel-for-go">Laravel</a>).</p>
+<h2>Is PHP dead? What Taylor Otwell actually said</h2>
+<p>The headlines wrote themselves: "Laravel moves to Rust." But Taylor Otwell's letter to the community was direct. Laravel PHP <strong>is not entering maintenance mode</strong>, weekly releases will continue, and new features will keep shipping (<a rel="noopener" target="_blank" href="https://laravel-news.com/laravel-reimagined">Laravel News</a>). The same day he announced Rust, Laravel PHP got two new first-party AI tools.</p>
+<p>So why Rust and Go at all? Laravel's reasoning is about <strong>AI-written code</strong>. As coding agents write more of our software, strict compilers and strong conventions catch more mistakes before production. Laravel Rust ships with built-in agent skills, and Rust's type system can catch errors in column names, relationships and validated inputs at compile time (<a rel="noopener" target="_blank" href="https://laravel.com/blog/introducing-laravel-for-rust">Laravel</a>).</p>
+<p>Two honest caveats before you rewrite anything:</p>
+<ul>
+<li><strong>Both are 0.x betas.</strong> APIs can change before 1.0, so they are for experiments and new side projects, not your production SaaS.</li>
+<li><strong>The "18x faster" figure comes from Laravel's own internal benchmarks on Laravel Cloud.</strong> Useful, but measure your own workload before deciding.</li>
+</ul>
+<p>For most business apps, the bottleneck is not raw requests per second. It is shipping features, keeping data safe and running billing, queues and permissions reliably. That is still exactly where Laravel PHP shines.</p>
+<h2>Laravel PHP now has a complete AI agent stack</h2>
+<p>Here is the part of this week that most "PHP is dead" takes missed. With Converse and Agent Kit, Laravel PHP now has <strong>a first-party package for every part of building an AI agent</strong> (<a rel="noopener" target="_blank" href="https://laravel.com/blog/introducing-laravel-converse-and-agent-kit">Laravel</a>):</p>
+<ol>
+<li><strong><a rel="noopener" target="_blank" href="https://laravel.com/docs/ai-sdk">Laravel AI SDK</a>:</strong> one Laravel-native API across OpenAI, Anthropic, Gemini, Groq, xAI and more, for text, images, audio, embeddings and reranking. Agents are plain PHP classes with tools, memory, structured output and streaming, testable with built-in fakes. Version 1.0 added classification, <strong>tool approvals</strong> and stored conversations (<a rel="noopener" target="_blank" href="https://laravel-news.com/laravel-ai-sdk-1-0">Laravel News</a>), and the SDK can switch providers when one goes down or hits rate limits.</li>
+<li><strong><a rel="noopener" target="_blank" href="https://laravel.com/docs/mcp">Laravel MCP</a>:</strong> turn your app into an MCP server so Claude, ChatGPT and Cursor can use it, protected with familiar middleware plus built-in <strong>OAuth 2.1 and Sanctum</strong> (<a rel="noopener" target="_blank" href="https://laravel.com/ai/mcp">Laravel</a>).</li>
+<li><strong><a rel="noopener" target="_blank" href="https://laravel.com/docs/boost">Laravel Boost</a>:</strong> lets coding agents run Tinker, query your database, inspect the schema, read browser logs and search docs matched to your exact package versions (<a rel="noopener" target="_blank" href="https://laravel.com/blog/announcing-laravel-boost">Laravel</a>).</li>
+<li><strong>Laravel Converse (new):</strong> connects an agent to Slack, Telegram, GitHub and your React or Vue frontend, with tool approvals and conversation history in your database.</li>
+<li><strong>Agent Kit (new):</strong> <code>composer create-project laravel/agent-kit my-agent</code> gives you a working agent app with the AI SDK, Converse, MCP and Boost installed, and memory, webhooks and queues configured (<a rel="noopener" target="_blank" href="https://laravel-news.com/laravel-converse-agent-kit">Laravel News</a>).</li>
+</ol>
+<p>No other web framework I know gives you all of that first-party and MIT-licensed. You can build AI agents in PHP without learning Python, and they run on the same queues, auth and database as the rest of your product.</p>
+<h2>Laravel 13: the AI-native foundation</h2>
+<p>All of this sits on <strong>Laravel 13</strong>, released on March 17, 2026 with a focus on AI-native workflows (<a rel="noopener" target="_blank" href="https://laravel.com/docs/13.x/releases">Laravel</a>). The parts that matter for AI products:</p>
+<ul>
+<li><strong>Native vector search</strong> with PostgreSQL and pgvector: <code>whereVectorSimilarTo('embedding', 'Best wineries in Napa Valley')</code>.</li>
+<li><strong>JSON:API resources, queue routing per job class</strong> and PHP attributes such as <code>#[Tries]</code>, <code>#[Backoff]</code> and <code>#[Timeout]</code>.</li>
+<li><strong>An easy upgrade.</strong> The Laravel team says most apps can move to 13 without changing much application code.</li>
+</ul>
+<p>Laravel 13 gets bug fixes until Q3 2027 and security fixes until March 17, 2028.</p>
+<h2>Do this week: patch your Laravel apps</h2>
+<p>One more piece of December news that matters more than any benchmark. In early December, Laravel published a batch of security advisories. One example, CVE-2026-142610, is a high-severity flaw in the <code>multiple_of</code>, <code>gt</code>, <code>gte</code>, <code>lt</code> and <code>lte</code> validation rules that can exhaust server resources (<a rel="noopener" target="_blank" href="https://cve.threatint.com/CVE/CVE-2026-142610">CVE record</a>). It is fixed in <strong>Laravel 13.44.1 and 12.74.0</strong>.</p>
+<p>If you run Laravel 12 or 13, update to the latest patch release now. If you are still on <strong>Laravel 11 or older</strong>, its security support has ended, so plan the upgrade. That is a much better use of this week than rewriting your app in Rust.</p>
+<h2>What I would do now</h2>
+<ul>
+<li><strong>Running a Laravel SaaS?</strong> Patch today, plan the move to Laravel 13, and stay on PHP. Nothing this week changes that.</li>
+<li><strong>Adding AI to an existing app?</strong> Install the AI SDK, start with one agent behind a feature flag, use tool approvals for anything that changes data, and track cost per request from day one.</li>
+<li><strong>Starting a new internal agent?</strong> Try Agent Kit. It is the fastest path from idea to a working agent in Slack or Telegram.</li>
+<li><strong>Want AI clients to use your product?</strong> Ship a small read-only Laravel MCP server first, then add write tools with approvals. My <a href="/blog-mcp-for-saas-teams">MCP for SaaS teams</a> guide covers the security side.</li>
+<li><strong>Using Claude Code or Cursor?</strong> Install Boost. My <a href="/blog-claude-code-for-laravel-developers">Claude Code workflow for Laravel developers</a> shows the setup.</li>
+<li><strong>Curious about Rust or Go?</strong> Build a weekend project with the betas. I wrote about <a rel="noopener" target="_blank" href="https://mrrizwanali.hashnode.dev/laravel-rust-and-laravel-go-are-here-here-s-why-laravel-php-still-belongs-in-your-stack">why Laravel PHP still belongs in your stack</a> when they launched.</li>
+</ul>
+<p>PHP isn't dead. This week, Laravel PHP became the most complete framework for building AI agents. If you are building an AI feature or a SaaS product on Laravel and want a second pair of eyes, <a href="/#contact">get in touch</a>.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="/#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>AI</span></h2>
+    <p class="sub"><a href="/blog" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="/blog-claude-code-for-laravel-developers" data-cat="Claude Code"><span class="cat">Claude Code</span><h3>Claude Code for Laravel developers: a practical workflow</h3><p>How I use Claude Code on real Laravel projects: project instructions, plan mode, tests as the safety net, and small reviewable changes.</p><small>2 min read</small></a><a class="card post-card" href="/blog-mcp-for-saas-teams" data-cat="AI"><span class="cat">AI</span><h3>MCP for SaaS teams: let AI agents use your product safely</h3><p>The Model Context Protocol lets AI assistants call your product&#x27;s features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.</p><small>3 min read</small></a><a class="card post-card" href="/blog-laravel-vs-nodejs-for-saas-backends" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>Laravel vs Node.js for a SaaS backend in 2026</h3><p>I build SaaS backends in both Laravel and Node.js. An honest comparison of productivity, ecosystem, performance and hiring.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
+<script src="site.js?v=12" defer></script>
+</body>
+</html>
