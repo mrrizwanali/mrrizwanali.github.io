@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI features in SaaS that customers actually pay for · Rizwan Ali</title>
+<meta name="description" content="Half of software makers say customers ignore their AI features. What makes AI features in SaaS worth paying for, and how to price them by output or outcome.">
+<link rel="canonical" href="https://rizwanali.dev/blog-ai-features-in-saas-customers-pay-for">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="AI features in SaaS that customers actually pay for · Rizwan Ali">
+<meta property="og:description" content="Half of software makers say customers ignore their AI features. What makes AI features in SaaS worth paying for, and how to price them by output or outcome.">
+<meta property="og:url" content="https://rizwanali.dev/blog-ai-features-in-saas-customers-pay-for">
+<meta property="og:image" content="https://rizwanali.dev/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI features in SaaS that customers actually pay for", "description": "Half of software makers say customers ignore their AI features. What makes AI features in SaaS worth paying for, and how to price them by output or outcome.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "url": "https://rizwanali.dev/blog-ai-features-in-saas-customers-pay-for", "mainEntityOfPage": "https://rizwanali.dev/blog-ai-features-in-saas-customers-pay-for", "articleSection": "SaaS", "wordCount": 1385, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do SaaS products need AI features?", "acceptedAnswer": {"@type": "Answer", "text": "Not as a label. Many SaaS products do benefit from one or two AI features that finish a real task inside the workflow, on the customer's own data, with a result the customer can count. Adding a generic AI chat panel to a product that already works rarely gets used."}}, {"@type": "Question", "name": "Why don't customers use AI features?", "acceptedAnswer": {"@type": "Answer", "text": "The common reasons are that the AI lives outside the normal workflow, doesn't use the customer's data or permissions, has no visible result, or can't be reviewed and reversed. These are product design problems more than model problems."}}, {"@type": "Question", "name": "How should I price AI features in my SaaS?", "acceptedAnswer": {"@type": "Answer", "text": "Most SaaS companies charge on output, such as per draft, record or summary, because customers can connect the price to work they see. Effort-based pricing (tokens or credits) suits broad AI platforms, and outcome-based pricing suits cases like customer support where the result is clear and attributable."}}, {"@type": "Question", "name": "What is AI attach rate?", "acceptedAnswer": {"@type": "Answer", "text": "AI attach rate is the share of active customers or users who actively use one or more AI features in a product. A low attach rate means the AI is shipped but not adopted, which can show up later in renewals."}}]}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Case Studies</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+    <a class="pill" href="/#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">SaaS</span>
+    <h1 class="g">AI features in SaaS that customers actually pay for</h1>
+    <p class="meta2">By <a href="/">Rizwan Ali</a> · <time datetime="2026-12-10">December 10, 2026</time> · 6 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>Almost every SaaS product now has AI features, and a lot of customers don't use them. This week a post on r/SaaS argued that most SaaS products don't need AI at all, and that founders add it because investors and landing pages expect the word. The debate has since reached LinkedIn, where SaaS CEOs are weighing in.</p>
+<p>Both sides have data on their side:</p>
+<ul>
+<li><strong>Customers ignore a lot of AI features.</strong> In a Banyan Software survey, <strong>51% of software makers</strong> that added AI to existing products said <strong>fewer than a quarter of their customers</strong> use those features (<a rel="noopener" target="_blank" href="https://www.cio.com/article/4207518/that-shiny-new-ai-feature-your-customers-wont-use-it.html">CIO</a>). Revenera's survey of 415 product and technology leaders found almost half describe adoption of their AI features as limited or low (<a rel="noopener" target="_blank" href="https://www.infoworld.com/article/4237997/how-ai-is-changing-software-pricing.html">InfoWorld</a>).</li>
+<li><strong>Buyers also say they'll pay more.</strong> IDC's 2026 studies found companies are willing to pay <strong>21% more on average</strong> for applications with embedded AI agents, and 18% would pay a premium of 30% or more (<a rel="noopener" target="_blank" href="https://www.idc.com/resource-center/blog/beyond-the-saaspocalypse-the-pricing-question-most-vendors-arent-answering/">IDC</a>).</li>
+</ul>
+<p>So buyers will pay for AI in SaaS. They just won't pay for most of what's being shipped. I'm a SaaS and AI agent developer, and from the building side the line between the two groups is fairly clear. This guide covers why AI features go unused, the four traits of the ones customers pay for, how to price them, and a quick test to run before you build one.</p>
+<h2>Why AI features in SaaS go unused</h2>
+<p>The CIO piece lists the reasons vendors and analysts gave for the adoption gap (<a rel="noopener" target="_blank" href="https://www.cio.com/article/4207518/that-shiny-new-ai-feature-your-customers-wont-use-it.html">CIO</a>). Four of them match what I see on real projects:</p>
+<ul>
+<li><strong>It lives somewhere else.</strong> The AI sits in a separate panel or needs a new prompting habit. Users want to finish their task, not go and use AI.</li>
+<li><strong>It doesn't know the customer's data or rules.</strong> An answer that ignores the system of record, or the user's permissions, isn't trusted for long.</li>
+<li><strong>Nobody can see what it achieved.</strong> If the customer can't point to a result, the AI surcharge is hard to justify at renewal.</li>
+<li><strong>Customers can't control it.</strong> Teams hesitate to let a tool act when they can't see or reverse what it does.</li>
+</ul>
+<p>None of these is about the model being weak. They're product decisions, which means they can be fixed.</p>
+<h2>4 traits of AI features customers pay for</h2>
+<p>The AI features I've seen customers actually pay for share four traits.</p>
+<p><strong>1. They finish a task someone was already paid to do.</strong> Drafting the reply to a support ticket, turning an inbound email into a CRM record, matching invoices to payments, qualifying a lead. Before the feature existed, a person did this, and the customer knows what that person costs.</p>
+<p><strong>2. They run inside the existing workflow.</strong> The draft appears in the ticket. The record appears in the CRM. The user doesn't open a chat window and describe the problem again. This is also where AI agents beat chatbots: an agent that can use your product's own actions, for example through <a href="/blog-mcp-for-saas-teams">MCP</a>, does the work where the user already is.</p>
+<p><strong>3. They use the customer's own data, inside the customer's permissions.</strong> The agent sees the account history the user is allowed to see, and nothing more. When we built an AI agent tool that works with Microsoft 365 and Outlook, linking each user's own account over OAuth was what made it useful, because the agent works with that person's real mailbox and calendar instead of guessing. The same permissions keep it safe; I covered that side in <a href="/blog-guardrails-for-ai-agents">guardrails for AI agents that touch customer data</a>.</p>
+<p><strong>4. The result can be checked and counted.</strong> Tickets resolved, records created, invoices matched. A customer can look at the number at the end of the month and decide whether it was worth it.</p>
+<p>A chat panel added to a product that already works usually has none of these four. That's the feature stuck at low adoption.</p>
+<h2>How to price AI features: effort, output or outcome</h2>
+<p>Bain splits AI pricing into three models (<a rel="noopener" target="_blank" href="https://www.bain.com/insights/ai-pricing-a-reality-check-on-effort-usage-and-outcomes/">Bain</a>):</p>
+<ul>
+<li><strong>Effort-based:</strong> you charge for what the AI consumes, such as tokens, credits or agent hours.</li>
+<li><strong>Output-based:</strong> you charge for what the AI produces, such as a draft, a summary, an updated record or a recommended lead.</li>
+<li><strong>Outcome-based:</strong> you charge for a business result, such as a resolved customer issue or collected revenue.</li>
+</ul>
+<p>Their example: a recommended lead is an output, a qualified lead is an outcome. Among SaaS companies adding an AI meter, about <strong>55% charge on output</strong>, about <strong>35% on effort</strong> and only about <strong>10% on outcomes</strong>. Outcome pricing works when the result is observable, clearly caused by the AI and easy to agree on in a contract, which is why customer support is where it shows up most.</p>
+<p>For most SaaS products, output-based pricing is the practical middle ground. The customer can connect the charge to work they can see, and you're not betting your margin on results you don't control. If you go the usage route, I walk through meters, credits and limits in <a href="/blog-usage-based-pricing-for-ai-features">usage-based pricing for AI features</a>, and the billing side in <a href="/blog-stripe-billing-for-saas-plan-limits-seats-webhooks">Stripe billing for SaaS</a>.</p>
+<h2>Before you build an AI feature: a 5-question test</h2>
+<p>Before adding AI to a SaaS product, ask these:</p>
+<ol>
+<li><strong>Who does this task today, and what does it cost them?</strong> If nobody does it, nobody will pay for it.</li>
+<li><strong>Can it happen where the user already works?</strong> If it needs its own screen, expect low use.</li>
+<li><strong>Do we have the data and permissions it needs?</strong> If not, that's the first project, not the AI.</li>
+<li><strong>Can the user review it, and undo it if needed?</strong> Anything that sends, changes or pays needs a preview and a log.</li>
+<li><strong>What will we count?</strong> Pick the output or outcome you'd put on an invoice, and measure it from day one.</li>
+</ol>
+<p>If you can't answer the first and last questions, the feature is probably there for the landing page. For a fuller version of this exercise, see <a href="/blog-scope-an-ai-project-before-writing-code">how to scope an AI project before anyone writes code</a>.</p>
+<h2>What investors look for in AI features</h2>
+<p>"AI-powered" on a pitch deck isn't evidence of anything anymore. What holds up is usage and results: how many customers use the AI feature every week, how many tasks it completed, and whether accounts that use it renew or expand. In Futurum's 2026 survey of enterprise software decision makers, productivity dropped sharply as a success metric, while direct financial outcomes such as revenue growth nearly doubled in importance (<a rel="noopener" target="_blank" href="https://futurumgroup.com/press-release/should-saas-vendors-prioritize-ai-for-vertical-or-horizontal-use-cases/">Futurum</a>). Buyers judge software on financial results now, and investors read the same signal.</p>
+<h2>FAQ</h2>
+<p><strong>Do SaaS products need AI features?</strong></p>
+<p>Not as a label. Many SaaS products do benefit from one or two AI features that finish a real task inside the workflow, on the customer's own data, with a result the customer can count. Adding a generic AI chat panel to a product that already works rarely gets used.</p>
+<p><strong>Why don't customers use AI features?</strong></p>
+<p>The common reasons are that the AI lives outside the normal workflow, doesn't use the customer's data or permissions, has no visible result, or can't be reviewed and reversed. These are product design problems more than model problems.</p>
+<p><strong>How should I price AI features in my SaaS?</strong></p>
+<p>Most SaaS companies charge on output, such as per draft, record or summary, because customers can connect the price to work they see. Effort-based pricing (tokens or credits) suits broad AI platforms, and outcome-based pricing suits cases like customer support where the result is clear and attributable.</p>
+<p><strong>What is AI attach rate?</strong></p>
+<p>AI attach rate is the share of active customers or users who actively use one or more AI features in a product. A low attach rate means the AI is shipped but not adopted, which can show up later in renewals.</p>
+<h2>The short version</h2>
+<p>Most SaaS products don't need AI as a label. Many of them do need one or two AI features that finish real work, inside the workflow, on the customer's own data, with a result you can count. Those are the AI features customers pay for.</p>
+<h2>Need help choosing or building one?</h2>
+<p>I build AI agents and SaaS platforms on Laravel, React and Next.js, including the parts that decide adoption: account linking over OAuth, permissions, approval steps, usage metering and billing. If you're deciding which AI feature to build first, or you've shipped one that nobody uses, <a href="/#contact">get in touch</a>.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="/#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>SaaS</span></h2>
+    <p class="sub"><a href="/blog" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="/blog-usage-based-pricing-for-ai-features" data-cat="SaaS"><span class="cat">SaaS</span><h3>Usage-based pricing for AI features in a SaaS</h3><p>AI features have real per-use costs. How to package them: included credits, metered overage and limits, built on Stripe.</p><small>2 min read</small></a><a class="card post-card" href="/blog-guardrails-for-ai-agents" data-cat="AI"><span class="cat">AI</span><h3>Guardrails for AI agents that touch customer data</h3><p>Practical guardrails for AI agents in SaaS products: scoped credentials, tool-level checks, approval steps, rate limits and audit logs.</p><small>2 min read</small></a><a class="card post-card" href="/blog-mcp-for-saas-teams" data-cat="AI"><span class="cat">AI</span><h3>MCP for SaaS teams: let AI agents use your product safely</h3><p>The Model Context Protocol lets AI assistants call your product&#x27;s features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.</p><small>3 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
+<script src="site.js?v=12" defer></script>
+</body>
+</html>
