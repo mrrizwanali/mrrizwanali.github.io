@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple Pay is live in Pakistan: how to add it to your online store · Rizwan Ali</title>
+<meta name="description" content="Apple Pay launched in Pakistan on December 8, 2026. What online stores need to accept it: gateway support, HTTPS, Apple domain verification, the /.well-known/ fix, and what changes for WooCommerce, Shopify and custom Laravel checkouts.">
+<link rel="canonical" href="https://rizwanali.dev/blog-add-apple-pay-to-your-online-store-in-pakistan">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Apple Pay is live in Pakistan: how to add it to your online store · Rizwan Ali">
+<meta property="og:description" content="Apple Pay launched in Pakistan on December 8, 2026. What online stores need to accept it: gateway support, HTTPS, Apple domain verification, the /.well-known/ fix, and what changes for WooCommerce, Shopify and custom Laravel checkouts.">
+<meta property="og:url" content="https://rizwanali.dev/blog-add-apple-pay-to-your-online-store-in-pakistan">
+<meta property="og:image" content="https://rizwanali.dev/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Apple Pay is live in Pakistan: how to add it to your online store", "description": "Apple Pay launched in Pakistan on December 8, 2026. What online stores need to accept it: gateway support, HTTPS, Apple domain verification, the /.well-known/ fix, and what changes for WooCommerce, Shopify and custom Laravel checkouts.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "url": "https://rizwanali.dev/blog-add-apple-pay-to-your-online-store-in-pakistan", "mainEntityOfPage": "https://rizwanali.dev/blog-add-apple-pay-to-your-online-store-in-pakistan", "articleSection": "Solutions", "wordCount": 1150, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Case Studies</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+    <a class="pill" href="/#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">Solutions</span>
+    <h1 class="g">Apple Pay is live in Pakistan: how to add it to your online store</h1>
+    <p class="meta2">By <a href="/">Rizwan Ali</a> · <time datetime="2026-12-10">Dec 10, 2026</time> · 5 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>Apple Pay went live in Pakistan on <strong>December 8, 2026</strong>. The launch was announced by the Federal IT Minister, Shaza Fatima Khawaja, and the first providers were <strong>UBL, Allied Bank, Meezan Bank and JazzCash</strong>, with Faysal Bank and Easypaisa also announcing support (<a rel="noopener" target="_blank" href="https://www.macrumors.com/2026/12/08/apple-pay-in-pakistan/">MacRumors</a>, <a rel="noopener" target="_blank" href="https://www.techjuice.pk/which-banks-cards-support-apple-pay-in-pakistan-in-2026/">TechJuice</a>).</p>
+<p>Most of the coverage is about tapping your iPhone at a shop. That's the easy part. Apple Pay also works <strong>in apps and on websites</strong>, and that's where online stores can win or lose sales. I build payment integrations for SaaS and commerce platforms, so this guide is for store owners and developers who want the Apple Pay button on their own checkout.</p>
+<h2>What actually launched</h2>
+<p>Two different things launched, and it helps to keep them apart:</p>
+<ul>
+<li><strong>Customers can add cards to Apple Wallet.</strong> At launch that means eligible cards from UBL, Allied Bank, Meezan Bank, JazzCash, Faysal Bank and Easypaisa. Which cards work depends on the issuer: for example, JazzCash supports its Mastercard debit cards, while Easypaisa and Allied Bank support Visa (<a rel="noopener" target="_blank" href="https://www.techjuice.pk/which-banks-cards-support-apple-pay-in-pakistan-in-2026/">TechJuice</a>).</li>
+<li><strong>Merchants can accept Apple Pay online.</strong> Bank Alfalah launched Apple Pay on its <strong>Internet Payment Gateway</strong>, so businesses that use it can offer Apple Pay as a checkout option (<a rel="noopener" target="_blank" href="https://propakistani.pk/2026/12/08/apple-pay-officially-launches-in-pakistan/">ProPakistani</a>).</li>
+</ul>
+<p>Two limits to know up front: <strong>PayPak cards and Raast are not supported yet</strong>, and iPhones are still a small share of mobile web traffic in Pakistan, roughly 8 to 9 percent by mid-2026 StatCounter figures (<a rel="noopener" target="_blank" href="https://nexus.pk/blog/apple-pay-in-pakistan/">Nexus</a>). So Apple Pay is an addition to your checkout, not a replacement for cards, wallets, bank transfer or cash on delivery.</p>
+<h2>Why it's still worth adding</h2>
+<ul>
+<li><strong>Faster checkout.</strong> No typing a 16-digit card number on a phone. The customer confirms with Face ID or Touch ID, and Apple Pay can also fill in shipping and contact details.</li>
+<li><strong>Better security for you.</strong> Apple Pay uses a device-specific number, so your store never sees the real card number (<a rel="noopener" target="_blank" href="https://www.techjuice.pk/which-banks-cards-support-apple-pay-in-pakistan-in-2026/">TechJuice</a>).</li>
+</ul>
+<h2>Step 1: Ask your payment gateway</h2>
+<p>This is the step that decides everything. <strong>Apple Pay on your website only works if your payment gateway or acquiring bank supports it for Pakistani merchants.</strong> You don't integrate with Apple directly; your gateway does.</p>
+<p>Ask your gateway three questions:</p>
+<ol>
+<li>Do you support Apple Pay for merchants in Pakistan today, or when?</li>
+<li>Which cards and networks are covered (Visa, Mastercard, PayPak)?</li>
+<li>Is there an extra fee, and do I need a new agreement or just a settings change?</li>
+</ol>
+<p>At the time of writing, Bank Alfalah's gateway is the one publicly confirmed for online checkout. Others are likely to follow, so check with yours before you switch providers.</p>
+<h2>Step 2: HTTPS on every checkout page</h2>
+<p>Apple Pay on the web only runs on pages served over <strong>HTTPS with a valid SSL certificate</strong>. That includes the cart, checkout and any page that shows the button, with no mixed-content warnings (<a rel="noopener" target="_blank" href="https://nexus.pk/blog/apple-pay-in-pakistan/">Nexus</a>).</p>
+<p>One detail most people miss: Apple ties your domain verification to your SSL certificate. <strong>The verification expires when your SSL certificate expires</strong>, and Apple re-checks it as renewal approaches (<a rel="noopener" target="_blank" href="https://developer.apple.com/documentation/applepayontheweb/maintaining-your-environment">Apple</a>). If your certificate renewal ever fails, the Apple Pay button can quietly disappear.</p>
+<h2>Step 3: Verify your domain with Apple</h2>
+<p>Apple requires every domain that shows the Apple Pay button to be verified. Your gateway gives you a <strong>domain verification file</strong>, and it has to be reachable at exactly this address (<a rel="noopener" target="_blank" href="https://developer.apple.com/documentation/applepaywebmerchantregistrationapi/preparing-merchant-domains-for-verification">Apple</a>):</p>
+<p><code>https://yourdomain.com/.well-known/apple-developer-merchantid-domain-association</code></p>
+<p>If you use a subdomain for checkout (for example <code>shop.yourdomain.com</code>), that subdomain needs verifying too.</p>
+<h2>Step 4: The /.well-known/ problem</h2>
+<p>This is the most common reason the Apple Pay button never shows up, even when everything else is right. Many servers, security plugins and caching layers <strong>block or rewrite the <code>/.well-known/</code> folder</strong> (<a rel="noopener" target="_blank" href="https://nexus.pk/blog/apple-pay-in-pakistan/">Nexus</a>). Before you ask your gateway to verify the domain, open the file's URL in a browser yourself. You should see the file's contents, not a 403, a 404 or your home page.</p>
+<p>Where it usually breaks:</p>
+<ul>
+<li><strong>Nginx:</strong> many configs include a rule that denies every path starting with a dot. Add an exception for <code>/.well-known/</code> above it.</li>
+<li><strong>Laravel:</strong> put the file in <code>public/.well-known/</code> so the web server serves it directly, and make sure no route or middleware catches that path first.</li>
+<li><strong>WordPress:</strong> security plugins and "hide sensitive files" settings sometimes block dot-folders. Whitelist the path.</li>
+<li><strong>Cloudflare or another CDN:</strong> check that a firewall rule or bot protection isn't challenging the request. Apple's servers can't solve a CAPTCHA.</li>
+</ul>
+<h2>What changes by platform</h2>
+<p><strong>WooCommerce.</strong> The Apple Pay button usually comes from your gateway's WordPress plugin. Once the gateway supports Apple Pay and your domain is verified, the button appears for visitors on Safari and on iPhone. Update the plugin first; Apple Pay support often arrives in a plugin update.</p>
+<p><strong>Shopify.</strong> Payment options depend on which payment provider your store uses in Pakistan. Check your provider's settings and its Apple Pay availability for Pakistani merchants before assuming it's switched on.</p>
+<p><strong>Custom checkout (Laravel, Node, React or Next.js).</strong> You'll use your gateway's hosted checkout or its JavaScript SDK. If the gateway hosts the payment page, the button appears on their page and their domain is the one verified. If the button sits on your own page, you host the verification file and the gateway's SDK handles the Apple Pay session. Either way:</p>
+<ul>
+<li><strong>Show the button only when it can work.</strong> Check availability in the browser first and fall back to your normal card form.</li>
+<li><strong>Treat it like any other payment.</strong> Confirm the result on your server through the gateway's webhook or verification API, not from the browser alone, and make your order update idempotent so a retried notification can't charge or ship twice.</li>
+<li><strong>Test on a real iPhone.</strong> Use Safari and an eligible card from a supported bank, and test a refund as well as a payment.</li>
+</ul>
+<p>If you integrate with Apple directly instead of through a gateway, you'll need your own Apple merchant ID, a payment processing certificate and a merchant identity certificate. Both certificates expire every 25 months (<a rel="noopener" target="_blank" href="https://developer.apple.com/documentation/applepayontheweb/maintaining-your-environment">Apple</a>). For most Pakistani stores, letting the gateway handle this is simpler and safer.</p>
+<h2>A quick checklist</h2>
+<ol>
+<li>Confirm your gateway supports Apple Pay for Pakistani merchants, and its fee.</li>
+<li>Make sure every checkout page is HTTPS with no mixed content.</li>
+<li>Upload the verification file and open its URL yourself.</li>
+<li>Fix any server, plugin or CDN rule that blocks <code>/.well-known/</code>.</li>
+<li>Verify the domain (and any checkout subdomain) through your gateway.</li>
+<li>Test on a real iPhone with an eligible card, then test a refund.</li>
+<li>Keep cards, wallets, bank transfer and cash on delivery as options.</li>
+<li>Put your SSL renewal date in a calendar, because the verification depends on it.</li>
+</ol>
+<h2>Need help adding Apple Pay?</h2>
+<p>I build payment integrations for SaaS and online stores: Stripe, Authorize.Net, CardConnect and PayPal, on Laravel, React and Next.js, including webhooks, refunds and the edge cases that only show up in production. If you run a store in Pakistan and want Apple Pay on your checkout, or the button isn't showing up and you can't tell why, <a href="/#contact">get in touch</a>.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="/#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>Solutions</span></h2>
+    <p class="sub"><a href="/blog" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="/blog-stripe-billing-for-saas-plan-limits-seats-webhooks" data-cat="SaaS"><span class="cat">SaaS</span><h3>Stripe billing for SaaS: plans, limits, seats and webhooks</h3><p>Lessons from adding self-serve Stripe subscriptions, plan limits and seat-based teams to a live SaaS: who owns what, and how to keep them in sync.</p><small>2 min read</small></a><a class="card post-card" href="/blog-safe-database-migrations-on-a-live-saas" data-cat="SaaS"><span class="cat">SaaS</span><h3>Safe database migrations on a live SaaS</h3><p>How to change the schema of a production SaaS that customers use every day, without downtime or lost data.</p><small>2 min read</small></a><a class="card post-card" href="/blog-laravel-rust-go-agent-kit-is-php-still-best-for-ai" data-cat="AI"><span class="cat">AI</span><h3>Laravel Rust, Laravel Go and Agent Kit: is Laravel PHP still the best choice for AI products?</h3><p>Laravel launched Rust and Go betas, Agent Kit and Converse in one week, and the &quot;is PHP dead?&quot; debate is back. What actually shipped, what it means for your app, and why Laravel PHP is now the most complete stack for AI agents.</p><small>5 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
+<script src="site.js?v=12" defer></script>
+</body>
+</html>

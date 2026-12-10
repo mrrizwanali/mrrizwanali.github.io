@@ -30,7 +30,7 @@
     {k:['timezone','time zone','hours','when','schedule','overlap','est','eastern'],a:'He works US Eastern (New York) business hours, so there is real-time overlap with US teams.'},
     {k:['stack','tech','technology','technologies','tools','skills'],a:'AI: OpenAI, Claude, Gemini, MCP, LangChain, LangGraph, Pinecone, Weaviate. Backend: Laravel, PHP, Node.js, Express, Rails. Frontend: React, Next.js, TypeScript, React Native. Data and cloud: MySQL, PostgreSQL, Redis, AWS, Google Cloud, Docker, Terraform. <a href="/#tech">Full list →</a>'},
     {k:['who','about','rizwan','background','experience','education','degree','studio98','years'],a:'Rizwan Ali is a SaaS &amp; AI agent developer with 10+ years on production platforms, at Studio98 and freelance. He holds an MS in Software Engineering from GCU Faisalabad. <a href="/#experience">See experience →</a>'},
-    {k:['blog','article','articles','read','posts'],a:'There are 32 practical articles on AI agents, SaaS, Claude Code and tech comparisons. <a href="/blog">Open the blog →</a>'},
+    {k:['blog','article','articles','read','posts'],a:'There are 33 practical articles on AI agents, SaaS, Claude Code and tech comparisons. <a href="/blog">Open the blog →</a>'},
     {k:['thanks','thank you','thx','great','awesome'],a:'You are welcome! When you are ready, message Rizwan on '+hire+'.'}
   ];
   var CHIPS=['What do you build?','AI agents','Stripe billing','Case studies','Reviews','How do I hire you?'];
