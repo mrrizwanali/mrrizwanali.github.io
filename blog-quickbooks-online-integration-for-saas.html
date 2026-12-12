@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickBooks Online integration for SaaS: a sync that doesn't break · Rizwan Ali</title>
+<meta name="description" content="How to build a QuickBooks Online integration for your SaaS: token handling, webhooks plus CDC, duplicate-safe writes, rate limits and Intuit&#x27;s 2026 API pricing.">
+<link rel="canonical" href="https://rizwanali.dev/blog-quickbooks-online-integration-for-saas">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="QuickBooks Online integration for SaaS: a sync that doesn't break · Rizwan Ali">
+<meta property="og:description" content="How to build a QuickBooks Online integration for your SaaS: token handling, webhooks plus CDC, duplicate-safe writes, rate limits and Intuit&#x27;s 2026 API pricing.">
+<meta property="og:url" content="https://rizwanali.dev/blog-quickbooks-online-integration-for-saas">
+<meta property="og:image" content="https://rizwanali.dev/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "QuickBooks Online integration for SaaS: a sync that doesn't break", "description": "How to build a QuickBooks Online integration for your SaaS: token handling, webhooks plus CDC, duplicate-safe writes, rate limits and Intuit's 2026 API pricing.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "url": "https://rizwanali.dev/blog-quickbooks-online-integration-for-saas", "mainEntityOfPage": "https://rizwanali.dev/blog-quickbooks-online-integration-for-saas", "articleSection": "Solutions", "wordCount": 1581, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long do QuickBooks Online access tokens last?", "acceptedAnswer": {"@type": "Answer", "text": "One hour. Refresh tokens are used to get new access tokens; each refresh can return a new refresh token, which you must save. A refresh token that isn't used for 100 days expires, and every refresh token now has a maximum life of five years."}}, {"@type": "Question", "name": "Should I use webhooks or polling for QuickBooks sync?", "acceptedAnswer": {"@type": "Answer", "text": "Use both, in a specific way. Webhooks tell you quickly when something changes, and a scheduled Change Data Capture (CDC) job catches anything a webhook missed. CDC only looks back 30 days, so the backstop has to run regularly."}}, {"@type": "Question", "name": "How do I stop duplicate invoices in QuickBooks?", "acceptedAnswer": {"@type": "Answer", "text": "Send a unique requestid with every create request and reuse the same value when you retry. QuickBooks then returns the original result instead of creating a second invoice. Also keep a mapping table between your record IDs and QuickBooks IDs."}}, {"@type": "Question", "name": "Is the QuickBooks Online API free?", "acceptedAnswer": {"@type": "Answer", "text": "Writing data (Core calls) is free and not metered. Reading data (CorePlus calls) is metered: the free Builder tier includes 500,000 CorePlus calls a month, and calls above that are blocked until the next month unless you move to a paid tier."}}]}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Case Studies</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+    <a class="pill" href="/#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">Solutions</span>
+    <h1 class="g">QuickBooks Online integration for SaaS: a sync that doesn't break</h1>
+    <p class="meta2">By <a href="/">Rizwan Ali</a> · <time datetime="2026-12-13">Dec 13, 2026</time> · 7 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>"Can it sync with QuickBooks?" is one of the first questions small-business customers ask a SaaS product. If you sell invoicing, field service, a CRM or anything that touches money, a QuickBooks Online integration often decides whether you win the account.</p>
+<p>The first version is easy to build. You connect with OAuth, push an invoice, and it shows up in QuickBooks. The trouble starts a few weeks later: a customer gets disconnected for no clear reason, an invoice appears twice, a payment recorded in QuickBooks never reaches your app, or the sync stops halfway through the month.</p>
+<p>I built the QuickBooks Online integration for GrandCentral, a multi-tenant SaaS platform with a separate database for each customer, from scratch. This guide covers the five parts that decide whether a QuickBooks integration keeps working after launch, plus the API pricing change that many teams still haven't planned for.</p>
+<h2>1. Treat token handling as its own feature</h2>
+<p>QuickBooks uses OAuth 2.0, and the tokens behave differently from most APIs:</p>
+<ul>
+<li><strong>Access tokens last one hour.</strong> Every API call needs a fresh one, so refresh before it expires, not after a 401.</li>
+<li><strong>The refresh token changes.</strong> Each refresh can return a new refresh token, and Intuit says the previous value then expires (<a rel="noopener" target="_blank" href="https://developer.intuit.com/app/developer/qbo/docs/develop/authentication-and-authorization/faq">Intuit authorization FAQ</a>). If you don't save the new one, the next refresh fails and the customer has to reconnect.</li>
+<li><strong>Idle connections expire.</strong> If a refresh token isn't used for 100 days, the connection ends and the user has to authorize your app again.</li>
+<li><strong>There's now a hard ceiling.</strong> All refresh tokens have a maximum life of five years, and for apps using the accounting scope, the first ones start expiring in October 2028 (<a rel="noopener" target="_blank" href="https://medium.com/intuitdev/important-changes-to-refresh-token-policy-8443779d40db">Intuit Developer</a>).</li>
+</ul>
+<p>In practice this means three things. Store the tokens per customer (per QuickBooks company, which Intuit calls a realm), encrypted, and overwrite the refresh token every time you get a new one. Put a lock around the refresh, so two background jobs for the same customer never refresh at the same moment and overwrite each other. And show the connection status in your app, with a clear "Reconnect QuickBooks" button and an email to the account owner when a connection drops. A silent disconnect is how a customer finds out a month later that nothing has synced.</p>
+<h2>2. Decide which system owns which data</h2>
+<p>Before writing any sync code, write down which system is the source of truth for each record. A common split for a SaaS product:</p>
+<ul>
+<li><strong>Your app owns</strong> customers, quotes, jobs and the invoices it creates.</li>
+<li><strong>QuickBooks owns</strong> the chart of accounts, tax settings, items used for accounting, and payments recorded by the bookkeeper.</li>
+</ul>
+<p>Then sync in the direction of ownership. Your app pushes invoices to QuickBooks; QuickBooks sends payments back. Two-way editing of the same field in both systems is where most "the numbers don't match" support tickets come from.</p>
+<p>Keep a mapping table with your record ID, the QuickBooks ID, the realm ID and the last sync time. Never match records by name. Two customers called "John Smith" will eventually exist, and a name match will put one person's invoice on the other's account.</p>
+<h2>3. Make every write safe to retry</h2>
+<p>Networks fail, queue jobs retry, and a request can succeed in QuickBooks even when your app never sees the response. Without protection, that retry creates a second invoice.</p>
+<p>QuickBooks has a built-in fix: the <code>requestid</code> query parameter. If you send the same request ID again, QuickBooks returns the result of the original request instead of creating a duplicate; without it, the server creates a duplicate invoice with a new ID (<a rel="noopener" target="_blank" href="https://developer.intuit.com/app/developer/qbo/docs/learn/learn-basic-field-definitions">Intuit field definitions</a>). Generate the ID from your own record, for example your invoice ID plus the action, so a retry of the same job always sends the same value.</p>
+<p>Updates have a second rule. Every QuickBooks record carries a <code>SyncToken</code>, a version number that must match the latest version when you update it. If someone edited the invoice in QuickBooks in the meantime, your update is rejected. The safe pattern is to fetch the record again, decide whether your change still applies, and retry (<a rel="noopener" target="_blank" href="https://unified.to/blog/quickbooks_api_integration_a_complete_guide">Unified.to</a>). Don't simply overwrite the bookkeeper's edit. The same retry-safe thinking applies to payment webhooks, which I covered in <a href="/blog-stripe-billing-for-saas-plan-limits-seats-webhooks">Stripe billing for SaaS</a>.</p>
+<h2>4. Use webhooks, and back them up with CDC</h2>
+<p>To hear about changes in QuickBooks, such as a payment the bookkeeper recorded, use webhooks. QuickBooks sends a notification to your endpoint when data changes in a connected company file (<a rel="noopener" target="_blank" href="https://developer.intuit.com/app/developer/qbo/docs/develop/webhooks">Intuit webhooks</a>). Verify the signature, save the event, and process it in a queue job rather than inside the request.</p>
+<p>Webhooks alone aren't enough. Intuit's own guidance is to compensate for missed events with a Change Data Capture (CDC) call for each entity, going back to the last webhook event you processed successfully (<a rel="noopener" target="_blank" href="https://developer.intuit.com/app/developer/qbo/docs/develop/webhooks">Intuit webhooks</a>). CDC returns the records that changed since a date, but it only looks back 30 days (<a rel="noopener" target="_blank" href="https://developer.intuit.com/app/developer/qbo/docs/learn/explore-the-quickbooks-online-api/change-data-capture">Intuit CDC</a>). So run a scheduled CDC job, for example every few hours, and alert someone if a customer's last successful sync is getting close to that 30-day limit.</p>
+<p>Webhooks have also changed format. Intuit moved to a new notification payload structure from May 15, 2026 (<a rel="noopener" target="_blank" href="https://blogs.a.intuit.com/page/2">Intuit Developer blog</a>). If your integration is older than that, check that your webhook handler reads the current format.</p>
+<h2>5. Respect the rate limits per customer</h2>
+<p>QuickBooks limits requests per company, not just per app. In production you get 500 requests per minute per realm and 10 requests per second per realm and app, and the batch endpoint has its own lower limit (<a rel="noopener" target="_blank" href="https://developer.intuit.com/app/developer/qbo/docs/learn/limits-and-throttles">Intuit limits</a>). Above that, you get HTTP 429 errors.</p>
+<p>This matters most during the first sync, when a new customer connects and you import a year of invoices. Run that import as a queue job per realm, with a limit on how many requests go out at once, and back off when a 429 arrives. In a multi-tenant SaaS, also make sure one large customer's import can't hold up the sync for everyone else. If you're still choosing a tenant model, see <a href="/blog-multi-tenancy-database-per-tenant-vs-shared">database per tenant vs shared database</a>.</p>
+<h2>Plan for QuickBooks API pricing</h2>
+<p>This is the part many teams miss. Under the Intuit App Partner Program, API calls are split into Core and CorePlus. CorePlus covers most calls that read data, such as reading accounts, querying company information and fetching reports, and those are metered (<a rel="noopener" target="_blank" href="https://blogs.a.intuit.com/?p=35224">Intuit Developer blog</a>).</p>
+<p>Every app starts in the free Builder tier with 500,000 CorePlus calls a month. Calls above that allowance are blocked entirely, not billed (<a rel="noopener" target="_blank" href="https://developer.intuit.com/app/developer/qbo/docs/get-started/partner-faq">Intuit App Partner FAQ</a>). Paid tiers remove the block but charge a monthly fee plus fees for calls above their included credits.</p>
+<p>That changes how you design the sync. An integration that polls every customer's invoices every few minutes can use up the free allowance as you grow, and then the sync stops for every customer at once. Webhooks plus CDC read only what changed, which keeps read calls low. Count your CorePlus calls per customer from day one, so you know which tier you'll need before you hit the cap.</p>
+<h2>A short checklist before launch</h2>
+<ul>
+<li>Tokens stored per realm, encrypted, with the newest refresh token always saved</li>
+<li>A lock around token refresh, and a visible "Reconnect" flow with an email alert</li>
+<li>A written list of which system owns each type of record</li>
+<li>A mapping table of your IDs to QuickBooks IDs, never matching by name</li>
+<li>A <code>requestid</code> on every create, and <code>SyncToken</code> conflicts handled with a re-fetch</li>
+<li>Webhooks verified and queued, plus a scheduled CDC job as a backstop</li>
+<li>Per-realm rate limiting and back-off on 429 errors</li>
+<li>A count of CorePlus read calls per customer</li>
+</ul>
+<h2>FAQ</h2>
+<p><strong>How long do QuickBooks Online access tokens last?</strong></p>
+<p>One hour. Refresh tokens are used to get new access tokens; each refresh can return a new refresh token, which you must save. A refresh token that isn't used for 100 days expires, and every refresh token now has a maximum life of five years.</p>
+<p><strong>Should I use webhooks or polling for QuickBooks sync?</strong></p>
+<p>Use both, in a specific way. Webhooks tell you quickly when something changes, and a scheduled Change Data Capture (CDC) job catches anything a webhook missed. CDC only looks back 30 days, so the backstop has to run regularly.</p>
+<p><strong>How do I stop duplicate invoices in QuickBooks?</strong></p>
+<p>Send a unique <code>requestid</code> with every create request and reuse the same value when you retry. QuickBooks then returns the original result instead of creating a second invoice. Also keep a mapping table between your record IDs and QuickBooks IDs.</p>
+<p><strong>Is the QuickBooks Online API free?</strong></p>
+<p>Writing data (Core calls) is free and not metered. Reading data (CorePlus calls) is metered: the free Builder tier includes 500,000 CorePlus calls a month, and calls above that are blocked until the next month unless you move to a paid tier.</p>
+<h2>The short version</h2>
+<p>A QuickBooks Online integration is quick to demo and slow to get right. The parts that keep it working are token handling, clear data ownership, duplicate-safe writes, webhooks with a CDC backstop, per-customer rate limits, and a plan for read-call pricing. Build those in from the start and the sync becomes something customers stop thinking about, which is the goal.</p>
+<h2>Need a QuickBooks integration built or fixed?</h2>
+<p>I build SaaS platforms on Laravel, React and Next.js, including accounting and payment integrations: QuickBooks Online, Stripe and other payment gateways, and HubSpot. If you need a QuickBooks sync built, or yours keeps disconnecting or creating duplicates, <a href="/#contact">get in touch</a>.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="/#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>Solutions</span></h2>
+    <p class="sub"><a href="/blog" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="/blog-stripe-billing-for-saas-plan-limits-seats-webhooks" data-cat="SaaS"><span class="cat">SaaS</span><h3>Stripe billing for SaaS: plans, limits, seats and webhooks</h3><p>Lessons from adding self-serve Stripe subscriptions, plan limits and seat-based teams to a live SaaS: who owns what, and how to keep them in sync.</p><small>2 min read</small></a><a class="card post-card" href="/blog-multi-tenancy-database-per-tenant-vs-shared" data-cat="SaaS"><span class="cat">SaaS</span><h3>Multi-tenant SaaS: database per tenant vs shared schema</h3><p>I have built both database-per-tenant and shared-schema SaaS products. Here is when each model makes sense, and what it costs you later.</p><small>2 min read</small></a><a class="card post-card" href="/blog-ai-prototype-to-production" data-cat="SaaS"><span class="cat">SaaS</span><h3>From Lovable, Bolt or Replit prototype to a production SaaS</h3><p>AI app builders produce impressive prototypes fast. Here is what usually needs fixing before real customers and real payments arrive.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
+<script src="site.js?v=12" defer></script>
+</body>
+</html>
