@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why AI agents cost so much to run in a SaaS, and how to budget for them · Rizwan Ali</title>
+<meta name="description" content="AI agents now use most LLM tokens, with requests about 24x bigger than chat. Why agent costs grow so fast, and six ways to budget and price AI agents in your SaaS.">
+<link rel="canonical" href="https://rizwanali.dev/blog-ai-agent-costs-in-saas">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Why AI agents cost so much to run in a SaaS, and how to budget for them · Rizwan Ali">
+<meta property="og:description" content="AI agents now use most LLM tokens, with requests about 24x bigger than chat. Why agent costs grow so fast, and six ways to budget and price AI agents in your SaaS.">
+<meta property="og:url" content="https://rizwanali.dev/blog-ai-agent-costs-in-saas">
+<meta property="og:image" content="https://rizwanali.dev/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why AI agents cost so much to run in a SaaS, and how to budget for them", "description": "AI agents now use most LLM tokens, with requests about 24x bigger than chat. Why agent costs grow so fast, and six ways to budget and price AI agents in your SaaS.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "url": "https://rizwanali.dev/blog-ai-agent-costs-in-saas", "mainEntityOfPage": "https://rizwanali.dev/blog-ai-agent-costs-in-saas", "articleSection": "AI", "wordCount": 1472, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do AI agents use more tokens than chatbots?", "acceptedAnswer": {"@type": "Answer", "text": "An agent works in a loop of steps, and each step resends the instructions, tool definitions, conversation and earlier tool results. On OpenRouter in October 2026, an average agent request carried about 86,200 tokens, around 24 times a typical human request."}}, {"@type": "Question", "name": "How do I reduce AI agent costs?", "acceptedAnswer": {"@type": "Answer", "text": "Cache the stable part of the prompt, limit steps and tokens per task, keep tool results short, use cheaper models for simple steps, and track cost per task and per customer so you can see where the money goes."}}, {"@type": "Question", "name": "How much does prompt caching save?", "acceptedAnswer": {"@type": "Answer", "text": "On Anthropic's API, cached input costs 10% of the normal input price on most models. OpenAI gives discounts of up to 90% on cached input tokens. Caching only applies to an unchanged prefix, so put stable content at the start of the prompt."}}, {"@type": "Question", "name": "How should I price an AI agent feature in my SaaS?", "acceptedAnswer": {"@type": "Answer", "text": "Price by the work the agent does, such as per task or per resolved ticket, with an allowance in each plan. Measure your cost per task first, and set the price at a multiple of it so heavy users stay profitable."}}]}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Case Studies</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+    <a class="pill" href="/#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">AI</span>
+    <h1 class="g">Why AI agents cost so much to run in a SaaS, and how to budget for them</h1>
+    <p class="meta2">By <a href="/">Rizwan Ali</a> · <time datetime="2026-12-13">Dec 13, 2026</time> · 7 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>AI agents now use more tokens than people do, by a wide margin. OpenRouter's 2026 data shows that API keys behaving like agents accounted for <strong>79% of all tokens</strong> on the platform in November, up from 19% in December 2025, while sending only 21% of requests (<a rel="noopener" target="_blank" href="https://decrypt.co/384910/ai-agents-now-drive-nearly-80-token-usage-openrouter">Decrypt</a>). In October, the average agent request carried <strong>86,200 tokens, about 24 times</strong> the 3,500 of a typical human request.</p>
+<p>If you're adding an AI agent to your SaaS, that gap is the number to plan around. A chat feature and an agent feature can use the same model and still have completely different bills.</p>
+<p>At Studio98 we built a multi-tenant "AI employees" platform whose agents work across chat, SMS, voice and email, so I've seen how agent costs behave once real customers use them. This guide covers why agents use so many tokens, six ways to keep the cost under control, and how to price an agent feature so it doesn't lose money.</p>
+<h2>Why AI agents use so many tokens</h2>
+<p>A chat reply is one request: a question in, an answer out. An agent works in a loop. It reads the task, calls a tool, reads the result, decides the next step, calls another tool, and keeps going until the task is done.</p>
+<p>The expensive part is that <strong>every step sends the whole context again</strong>: the instructions, the list of tools the agent can use, the conversation so far, and the results of every earlier tool call. A ten-step task can mean ten large requests, each one bigger than the last. That's why agents send fewer requests than people but far more tokens per request.</p>
+<p>There's good news in the same data. Agent tokens are cheaper on average: in the week of November 9, agent traffic on OpenRouter paid an effective <strong>$0.12 per million tokens</strong>, against $0.41 for human traffic (<a rel="noopener" target="_blank" href="https://decrypt.co/384910/ai-agents-now-drive-nearly-80-token-usage-openrouter">Decrypt</a>). Teams running agents at scale have learned to make the repeated context cheap. That's the first thing to copy.</p>
+<h2>1. Cache the part of the prompt that doesn't change</h2>
+<p>Because each agent step repeats the same instructions and tool definitions, prompt caching is the biggest single saving. On Anthropic's API, a cache hit costs 10% of the standard input price on most models, and 5% on Claude Opus 5.5 (<a rel="noopener" target="_blank" href="https://platform.claude.com/docs/about-claude/pricing">Anthropic pricing</a>). OpenAI caches automatically on supported models, with discounts of up to 90% on cached input tokens (<a rel="noopener" target="_blank" href="https://openai.com/index/better-prompt-caching-for-gpt-6/">OpenAI</a>).</p>
+<p>Caching only works on a matching <strong>prefix</strong>, the unchanged tokens at the start of the prompt. So order matters:</p>
+<ul>
+<li>Put the stable parts first: system instructions, tool definitions, the customer's settings.</li>
+<li>Put the parts that change last: the new tool result and the next question.</li>
+<li>Don't insert anything at the top that changes on every call, such as the current time or a random ID. One changed token at the start can turn every cache hit into a miss.</li>
+</ul>
+<p>Then check the <code>cached_tokens</code> or <code>cache_read_input_tokens</code> field in each response, so you know caching is actually working.</p>
+<h2>2. Give every task a step limit and a token budget</h2>
+<p>An agent that gets confused can loop: call the same tool again, retry, rephrase, try again. Without a limit, one stuck task can cost more than a hundred normal ones.</p>
+<p>Set two hard limits on every agent run:</p>
+<ul>
+<li><strong>A maximum number of steps.</strong> Most tasks in a SaaS product should finish in a handful of tool calls. If a run passes your limit, stop it and hand it to a person.</li>
+<li><strong>A token budget per task.</strong> Track tokens as the run goes, and stop or ask for approval when it crosses the budget.</li>
+</ul>
+<p>Log every run that hits a limit. Those runs are usually a prompt or tool problem you can fix, and fixing them saves money on every later run.</p>
+<h2>3. Keep tool results short</h2>
+<p>Tool results are often the biggest thing an agent carries forward. A CRM search that returns 50 full records, or an email thread with every reply and signature, gets resent on every following step.</p>
+<p>Return only what the agent needs for the next decision: the ten most relevant records with five fields each, not 50 records with every field. Summarise long documents before they go back into the context. Drop results from earlier steps once they're no longer needed. This is ordinary API design, and it's the same work that makes your API safe for agents in the first place, which I covered in <a href="/blog-mcp-for-saas-teams">MCP for SaaS teams</a>.</p>
+<h2>4. Use a cheaper model for the simple steps</h2>
+<p>Not every step needs your most capable model. Picking which tool to call, pulling a date out of an email, or classifying a ticket can usually run on a small, fast model. Save the expensive model for the steps that need real reasoning, such as planning the task or writing the final reply to a customer.</p>
+<p>Route by step, not by feature. One agent run can use two or three models, and a small model usually costs a fraction of the largest one. I covered the general version of this, along with batching and output limits, in <a href="/blog-cutting-llm-costs-in-saas">how to cut LLM costs in a SaaS</a>.</p>
+<h2>5. Measure cost per task and per customer</h2>
+<p>Your model provider's dashboard shows total spend. It doesn't show which customer, which agent or which task caused it. You need that view yourself.</p>
+<p>Log every model call with the customer ID, the agent, the task ID, the model, and the input, cached and output tokens. Then you can answer the questions that matter: what does one completed task cost on average, which customers use the most, and which agent or tool is the expensive one. Without this, you find out about a cost problem from the invoice.</p>
+<h2>6. Price the agent by the task, not the seat</h2>
+<p>A seat price assumes each user costs roughly the same to serve. Agents break that assumption: one customer might run ten tasks a month and another ten thousand. On a flat seat price, your heaviest users can cost more than they pay.</p>
+<p>Price the agent by what it does: per task completed, per ticket resolved, per record processed, with a monthly allowance included in each plan. Customers understand that, and it keeps your margin roughly the same at any usage level. Once you know your cost per task from step 5, set the price at a multiple of it. I went through the options in <a href="/blog-usage-based-pricing-for-ai-features">usage-based pricing for AI features</a>.</p>
+<h2>A quick checklist before you launch an agent</h2>
+<ul>
+<li>Stable instructions and tool definitions at the start of the prompt, and caching confirmed in the response</li>
+<li>A step limit and a token budget on every run, with a handoff to a person when it's hit</li>
+<li>Tool results trimmed to what the next step needs</li>
+<li>A cheaper model for simple steps</li>
+<li>Every call logged with customer, agent, task and token counts</li>
+<li>A price per task or outcome, set from your measured cost per task</li>
+</ul>
+<h2>FAQ</h2>
+<p><strong>Why do AI agents use more tokens than chatbots?</strong></p>
+<p>An agent works in a loop of steps, and each step resends the instructions, tool definitions, conversation and earlier tool results. On OpenRouter in October 2026, an average agent request carried about 86,200 tokens, around 24 times a typical human request.</p>
+<p><strong>How do I reduce AI agent costs?</strong></p>
+<p>Cache the stable part of the prompt, limit steps and tokens per task, keep tool results short, use cheaper models for simple steps, and track cost per task and per customer so you can see where the money goes.</p>
+<p><strong>How much does prompt caching save?</strong></p>
+<p>On Anthropic's API, cached input costs 10% of the normal input price on most models. OpenAI gives discounts of up to 90% on cached input tokens. Caching only applies to an unchanged prefix, so put stable content at the start of the prompt.</p>
+<p><strong>How should I price an AI agent feature in my SaaS?</strong></p>
+<p>Price by the work the agent does, such as per task or per resolved ticket, with an allowance in each plan. Measure your cost per task first, and set the price at a multiple of it so heavy users stay profitable.</p>
+<h2>The short version</h2>
+<p>Agents are now the biggest users of AI, and each agent request is many times bigger than a chat message. That doesn't make agent features too expensive. It means the cost has to be designed in from the start: cache the repeated context, cap every run, keep tool results lean, route simple steps to cheaper models, measure cost per task, and price by the work done.</p>
+<h2>Need help building or budgeting an AI agent?</h2>
+<p>I build AI agents and SaaS platforms on Laravel, React and Next.js, including the parts that decide whether an agent pays for itself: tool APIs, permissions, step limits, cost tracking and usage billing. If you're planning an agent feature, or yours costs more than expected, <a href="/#contact">get in touch</a>.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="/#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>AI</span></h2>
+    <p class="sub"><a href="/blog" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="/blog-cutting-llm-costs-in-saas" data-cat="AI"><span class="cat">AI</span><h3>How to cut LLM costs in a SaaS product without hurting quality</h3><p>Prompt caching, model routing, batching and smaller outputs: practical ways to keep AI feature costs under control as usage grows.</p><small>2 min read</small></a><a class="card post-card" href="/blog-usage-based-pricing-for-ai-features" data-cat="SaaS"><span class="cat">SaaS</span><h3>Usage-based pricing for AI features in a SaaS</h3><p>AI features have real per-use costs. How to package them: included credits, metered overage and limits, built on Stripe.</p><small>2 min read</small></a><a class="card post-card" href="/blog-guardrails-for-ai-agents" data-cat="AI"><span class="cat">AI</span><h3>Guardrails for AI agents that touch customer data</h3><p>Practical guardrails for AI agents in SaaS products: scoped credentials, tool-level checks, approval steps, rate limits and audit logs.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
+<script src="site.js?v=12" defer></script>
+</body>
+</html>
