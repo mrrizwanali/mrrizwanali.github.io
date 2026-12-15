@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letting an AI agent take payments: approvals, limits and duplicate charges · Rizwan Ali</title>
+<meta name="description" content="AWS and Stripe now let AI agents complete a sale in chat. What to build so an agent can take payments safely: exact-cart approval, spending limits, and no duplicate charges after a timeout.">
+<link rel="canonical" href="https://rizwanali.dev/blog-ai-agents-that-take-payments">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Letting an AI agent take payments: approvals, limits and duplicate charges · Rizwan Ali">
+<meta property="og:description" content="AWS and Stripe now let AI agents complete a sale in chat. What to build so an agent can take payments safely: exact-cart approval, spending limits, and no duplicate charges after a timeout.">
+<meta property="og:url" content="https://rizwanali.dev/blog-ai-agents-that-take-payments">
+<meta property="og:image" content="https://rizwanali.dev/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Letting an AI agent take payments: approvals, limits and duplicate charges", "description": "AWS and Stripe now let AI agents complete a sale in chat. What to build so an agent can take payments safely: exact-cart approval, spending limits, and no duplicate charges after a timeout.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "url": "https://rizwanali.dev/blog-ai-agents-that-take-payments", "mainEntityOfPage": "https://rizwanali.dev/blog-ai-agents-that-take-payments", "articleSection": "AI", "wordCount": 1352, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can an AI agent take payments safely?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the agent never handles credentials, a person approves the exact cart, limits are enforced in code, and retries can't charge twice. AWS AgentCore payments and Stripe's Shared Payment Tokens are both designed around keeping credentials away from the agent."}}, {"@type": "Question", "name": "What is agentic commerce?", "acceptedAnswer": {"@type": "Answer", "text": "It's when an AI agent completes a purchase for a buyer, for example inside a chat, instead of sending them to a checkout page. AWS added this to AgentCore payments in December 2026 with Stripe, PayPal and Amazon Pay, and Stripe supports it through the Agentic Commerce Protocol."}}, {"@type": "Question", "name": "How do I stop an AI agent from charging a customer twice?", "acceptedAnswer": {"@type": "Answer", "text": "Send an idempotency key with every payment request and derive it from the approval, not from each attempt. Stripe returns the original result for a repeated key. Because Stripe removes keys after about 24 hours, check for an existing payment before any late retry."}}, {"@type": "Question", "name": "Should spending limits go in the prompt?", "acceptedAnswer": {"@type": "Answer", "text": "No. A prompt can be ignored or overridden. Put per-transaction and daily caps in the payment service and check them right before every charge."}}]}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Case Studies</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+    <a class="pill" href="/#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">AI</span>
+    <h1 class="g">Letting an AI agent take payments: approvals, limits and duplicate charges</h1>
+    <p class="meta2">By <a href="/">Rizwan Ali</a> · <time datetime="2026-12-16">Dec 16, 2026</time> · 6 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>AI agents can now finish a sale, not just recommend a product. On December 9, AWS extended AgentCore payments to agentic commerce, so merchants can build shopping agents that complete a purchase inside a chat window, with Stripe, PayPal and Amazon Pay at launch (<a rel="noopener" target="_blank" href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay">AWS</a>). Stripe has its own route: the Agentic Commerce Protocol, co-developed with OpenAI, and Shared Payment Tokens that let an agent start a payment without seeing the buyer's card (<a rel="noopener" target="_blank" href="https://stripe.com/en-us/newsroom/news/stripe-openai-instant-checkout">Stripe</a>).</p>
+<p>If you run a SaaS product or an online store, the question is no longer whether an agent can take a payment. It's what has to be true before you let one.</p>
+<p>I build payment integrations and AI agents. At Studio98 we built a multi-tenant "AI employees" platform, and my part included the OAuth credential linking that lets an agent act on a customer's own accounts. The rules below are the ones I'd insist on before an agent touches money, whichever platform you use.</p>
+<h2>1. Keep every credential out of the model</h2>
+<p>An agent can be prompt-injected. Anything the model can read, a malicious product description or email can try to make it repeat or misuse. So the model should never see an API key or a card number.</p>
+<p>Both new platforms are built this way. In AgentCore, merchant credentials are stored in AgentCore Identity, backed by AWS Secrets Manager, and the payment service calls the provider directly, so keys never pass through the agent. Buyers enter card details in the provider's hosted form (<a rel="noopener" target="_blank" href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay">AWS</a>). Stripe's Shared Payment Tokens are scoped to a specific merchant and cart total, so even the token can't be reused for a different purchase (<a rel="noopener" target="_blank" href="https://stripe.com/en-us/newsroom/news/stripe-openai-instant-checkout">Stripe</a>).</p>
+<p>If you build your own payment tool, follow the same rule. The agent calls a tool like <code>create_checkout(cart_id)</code>. Your server holds the keys, looks up the cart and talks to Stripe. The model only ever sees an ID and a status.</p>
+<h2>2. Approve the exact cart, not "a purchase"</h2>
+<p>The most important control is that a person approves the specific items and total, and the charge can't drift from it.</p>
+<p>AgentCore's flow is a good template. The agent builds the cart, the shopper reviews that exact cart in a hosted approval step, and if the cart changes, the shopper has to approve again. On approval, AgentCore signs a record of the merchant, item count and total, and no payment can start without a matching record (<a rel="noopener" target="_blank" href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay">AWS</a>).</p>
+<p>You can build the same thing in your own app:</p>
+<ul>
+<li>Save an approval record with the cart ID, a hash of the line items, the total, the currency and who approved it.</li>
+<li>Before charging, recompute the hash from the current cart. If it doesn't match, stop and ask again.</li>
+<li>Show the approval in your own UI, not as text the agent writes. A message the model generates can be wrong; a screen your app renders from the cart can't.</li>
+</ul>
+<h2>3. Put spending limits in code, not in the prompt</h2>
+<p>"Never spend more than $200" in a system prompt is a suggestion. A limit in your payment service is a rule.</p>
+<p>AgentCore lets merchants set caps, such as a maximum per purchase, and checks them before every payment. Merchants can also write policy rules, such as blocking carts above a set amount (<a rel="noopener" target="_blank" href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay">AWS</a>). In your own build, check at least a per-transaction cap and a daily cap per customer on the server, right before the charge, and refuse with a clear message the agent can pass back to the user.</p>
+<h2>4. Make sure a retry can never charge twice</h2>
+<p>This is the failure that worries me most, because it looks like success. The agent calls the payment tool, the request times out, and the agent doesn't know whether the charge went through. If it retries blindly, the customer may pay twice. If it assumes success, the order may never have been paid.</p>
+<p>Stripe's answer is the idempotency key. Send the same key with a retry and Stripe returns the saved result of the first request instead of charging again. Stripe compares the parameters with the original and returns an error if they differ, and it removes keys once they are at least 24 hours old (<a rel="noopener" target="_blank" href="https://docs.stripe.com/api/idempotent_requests">Stripe API docs</a>).</p>
+<p>Two details decide whether this actually protects you:</p>
+<ul>
+<li><strong>Derive the key from the approval, not the attempt.</strong> Use something like <code>approval_&lt;id&gt;</code>, so every retry of the same approved purchase sends the same key. A new random key per attempt gives you no protection at all.</li>
+<li><strong>Look up before retrying after a long gap.</strong> Because keys expire after about a day, a retry that runs later should first check whether a payment already exists for that approval, then decide.</li>
+</ul>
+<p>The AWS announcement doesn't describe its duplicate-charge protection in detail, so I wouldn't assume a platform handles this for you. It's the same retry-safe write rule I used for QuickBooks invoices with <code>requestid</code>, covered in <a href="/blog-quickbooks-online-integration-for-saas">QuickBooks Online integration for SaaS</a>.</p>
+<h2>5. Choose when to capture the money</h2>
+<p>Not every sale should be charged the moment the buyer says yes. AgentCore supports charging at checkout, at fulfillment after a single approval (useful for split shipments, pre-orders and tickets), or later within a pre-approved amount, with the last option Stripe-only at launch (<a rel="noopener" target="_blank" href="https://aws.amazon.com/blogs/machine-learning/agentcore-payments-now-supports-agentic-commerce-with-stripe-paypal-and-amazon-pay">AWS</a>).</p>
+<p>For a SaaS product, the same choice applies to upgrades and add-ons an agent sells: charge now for instant access, or authorize now and capture when the work is delivered. Decide this per product, not per conversation, so the agent can't choose differently each time.</p>
+<h2>6. Keep a record a person can read</h2>
+<p>When a customer disputes a charge, you need to answer in minutes: who approved what, when, for how much, and which agent run started it. Log the approval record, the idempotency key, the payment ID and the agent run ID together. The same IDs connect your support tools, your Stripe dashboard and your webhook handler. I covered the webhook side in <a href="/blog-stripe-billing-for-saas-plan-limits-seats-webhooks">Stripe billing for SaaS</a>.</p>
+<h2>A short checklist before an agent takes payments</h2>
+<ul>
+<li>No API key or card number ever reaches the model; tools take IDs only</li>
+<li>A person approves the exact cart, and any change needs a new approval</li>
+<li>Per-transaction and daily limits checked on the server before every charge</li>
+<li>An idempotency key derived from the approval, plus a lookup before late retries</li>
+<li>A capture rule decided per product</li>
+<li>Approval, payment and agent-run IDs logged together</li>
+</ul>
+<h2>FAQ</h2>
+<p><strong>Can an AI agent take payments safely?</strong></p>
+<p>Yes, if the agent never handles credentials, a person approves the exact cart, limits are enforced in code, and retries can't charge twice. AWS AgentCore payments and Stripe's Shared Payment Tokens are both designed around keeping credentials away from the agent.</p>
+<p><strong>What is agentic commerce?</strong></p>
+<p>It's when an AI agent completes a purchase for a buyer, for example inside a chat, instead of sending them to a checkout page. AWS added this to AgentCore payments in December 2026 with Stripe, PayPal and Amazon Pay, and Stripe supports it through the Agentic Commerce Protocol.</p>
+<p><strong>How do I stop an AI agent from charging a customer twice?</strong></p>
+<p>Send an idempotency key with every payment request and derive it from the approval, not from each attempt. Stripe returns the original result for a repeated key. Because Stripe removes keys after about 24 hours, check for an existing payment before any late retry.</p>
+<p><strong>Should spending limits go in the prompt?</strong></p>
+<p>No. A prompt can be ignored or overridden. Put per-transaction and daily caps in the payment service and check them right before every charge.</p>
+<h2>The short version</h2>
+<p>Agents can now take real payments, and the platforms are getting the basics right: credentials stay out of the model, buyers approve the exact cart, and limits are checked outside the agent. The part you still have to design yourself is the retry. Tie every payment to one approval, send an idempotency key derived from it, and log everything together.</p>
+<h2>Need an agent that can take payments?</h2>
+<p>I build AI agents and payment integrations for SaaS products and online stores, including Stripe billing, checkout flows and the approval and audit trail around them. If you're planning an agent that sells or upgrades, <a href="/#contact">get in touch</a>.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="/#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>AI</span></h2>
+    <p class="sub"><a href="/blog" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="/blog-stripe-billing-for-saas-plan-limits-seats-webhooks" data-cat="SaaS"><span class="cat">SaaS</span><h3>Stripe billing for SaaS: plans, limits, seats and webhooks</h3><p>Lessons from adding self-serve Stripe subscriptions, plan limits and seat-based teams to a live SaaS: who owns what, and how to keep them in sync.</p><small>2 min read</small></a><a class="card post-card" href="/blog-quickbooks-online-integration-for-saas" data-cat="Solutions"><span class="cat">Solutions</span><h3>QuickBooks Online integration for SaaS: a sync that doesn't break</h3><p>How to build a QuickBooks Online integration for your SaaS: token handling, webhooks plus CDC, duplicate-safe writes, rate limits and Intuit's 2026 API pricing.</p><small>7 min read</small></a><a class="card post-card" href="/blog-ai-agent-costs-in-saas" data-cat="AI"><span class="cat">AI</span><h3>Why AI agents cost so much to run in a SaaS, and how to budget for them</h3><p>AI agents now use most LLM tokens, with requests about 24x bigger than chat. Why agent costs grow so fast, and six ways to budget and price AI agents in your SaaS.</p><small>7 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
+<script src="site.js?v=12" defer></script>
+</body>
+</html>
