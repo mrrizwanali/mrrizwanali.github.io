@@ -9,7 +9,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  #net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  #net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
   body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 500px at 50% -10%,rgba(59,130,246,.18),transparent 60%),radial-gradient(700px 500px at 100% 60%,rgba(139,92,246,.10),transparent 60%)}
   nav,header,section,footer{position:relative;z-index:1}
   a{color:inherit}
@@ -134,7 +134,7 @@
   .links a:hover{border-color:var(--c1);color:var(--c1)}
   footer{color:var(--muted);font-size:.85rem;padding:30px 0 40px;border-top:1px solid var(--line);text-align:center}
 
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal{opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.badge i{animation:none}}
 
@@ -239,3 +239,11 @@
   .qa-form button{border:none;border-radius:12px;width:42px;cursor:pointer;background:var(--grad);color:#fff;font-size:1rem}
   .qa-foot{font-size:.68rem;color:var(--muted);text-align:center;padding:0 12px 10px}
   @media (max-width:480px){.qa-box{right:12px;bottom:88px;height:70vh}.qa-btn{right:14px;bottom:14px}}
+
+  /* Homepage spacing (Dec 2026) */
+  .home section{padding:56px 0}
+  .home .sub{margin-bottom:32px}
+  .home .mission{padding:24px 0 16px}
+  .home h3.minor{text-align:center;font-size:1.05rem;font-weight:600;color:var(--ink-2);margin:48px 0 18px}
+  .home h3.minor a{color:var(--c1)}
+  @media (max-width:760px){.home section{padding:44px 0}}

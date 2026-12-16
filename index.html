@@ -82,24 +82,20 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
-<body>
+<body class="home">
 <canvas id="net" aria-hidden="true"></canvas>
 
 <nav aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
     <ul>
-      <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#ai">AI Systems</a></li>
-      <li><a href="#tech">Technologies</a></li>
-      <li><a href="#work">Case Studies</a></li>
+      <li><a href="#work">Work</a></li>
       <li><a href="#reviews">Reviews</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#writing">Articles</a></li>
-      <li><a href="/blog">Blog</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="/blog">Articles</a></li>
     </ul>
     <a class="pill" href="#contact">Let's Talk</a>
   </div>
@@ -133,28 +129,6 @@
   </div>
 </section>
 
-<section id="about" class="reveal">
-  <div class="wrap">
-    <h2>About <span>Me</span></h2>
-    <p class="sub">Developer at Studio98 since 2017, and freelance on Upwork.</p>
-    <div class="about">
-      <img src="rizwan-ali-portrait.jpg" alt="Portrait of Rizwan Ali" width="300" height="340" loading="lazy">
-      <div class="card">
-        <p><span class="hl">Rizwan Ali</span> is a SaaS and AI agent developer with <span class="hl">10+ years</span> of experience on production platforms: multi-tenant SaaS, payment and accounting integrations, and AI features that do real work.</p>
-        <p>At <span class="hl">Studio98</span> he has built and maintained multi-tenant CRM, commerce and business-management products since 2017, and worked on the <span class="hl">Studio98 AI</span> agents platform, where his part was secure OAuth credential linking and a Microsoft 365 agent tool.</p>
-        <p>His focus is <span class="hl">agentic AI</span> (MCP, LangChain, LangGraph), <span class="hl">RAG assistants</span>, <span class="hl">AI voice agents</span> and <span class="hl">workflow automation</span> (n8n, Make.com, Zapier), built on Laravel, React, Next.js and Node.js.</p>
-        <p style="margin:0">He has led Scrum teams and done architecture reviews and AI strategy consulting, so he can own a project from the first conversation to production.</p>
-      </div>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>10+</b><span>years on live production platforms</span></div>
-      <div class="stat"><b>7,500+</b><span>commits on GrandCentral since 2021</span></div>
-      <div class="stat"><b>15</b><span>Stripe webhook event types in one billing rollout</span></div>
-      <div class="stat"><b>52</b><span>Infor web-components tickets, 30 in release notes</span></div>
-    </div>
-  </div>
-</section>
-
 <section id="services" class="reveal">
   <div class="wrap">
     <h2>What I <span>Build</span></h2>
@@ -168,44 +142,6 @@
       <div class="card"><div class="ico">🔗</div><h3>CRM &amp; integrations</h3><ul><li>QuickBooks Online and HubSpot sync</li><li>Secure OAuth multi-credential linking for agents</li><li>AI-ready REST APIs with OpenAPI specs</li></ul></div>
       <div class="card"><div class="ico">🏢</div><h3>Multi-tenant SaaS &amp; apps</h3><ul><li>A database or organisation per customer</li><li>Laravel, Node.js, React and Next.js</li><li>React Native mobile apps</li><li>Safe migrations on live codebases</li></ul></div>
       <div class="card"><div class="ico">🧭</div><h3>AI strategy &amp; leadership</h3><ul><li>AI strategy and architecture consulting</li><li>Architecture design and reviews</li><li>Scrum leadership: sprints and stand-ups</li><li>From concept to deployed product</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="ai" class="reveal">
-  <div class="wrap">
-    <h2>AI <span>Workflow Architecture</span></h2>
-    <p class="sub">The agent does the thinking; your existing systems stay the source of truth.</p>
-    <div class="flow" role="img" aria-label="Customer request flows to an AI agent, which uses a knowledge base and an automation layer to act on your business systems">
-      <div class="step"><b>Request</b><span>chat, SMS, voice or email</span></div>
-      <div class="arrow">→</div>
-      <div class="step hl2"><b>AI agent</b><span>OpenAI · Claude · Gemini, with tools and guardrails</span></div>
-      <div class="arrow">→</div>
-      <div class="step"><b>Knowledge</b><span>RAG over your docs and data</span></div>
-      <div class="arrow">→</div>
-      <div class="step"><b>Automation</b><span>MCP tools, n8n, webhooks, queues</span></div>
-      <div class="arrow">→</div>
-      <div class="step"><b>Your systems</b><span>CRM, billing, calendar, email</span></div>
-    </div>
-    <div class="flow-notes">
-      <div class="card"><h3>1. Understand</h3><p>The agent reads the request and pulls the right context from your knowledge base.</p></div>
-      <div class="card"><h3>2. Act safely</h3><p>It calls scoped tools with the customer's own linked credentials, never more access than the task needs.</p></div>
-      <div class="card"><h3>3. Record</h3><p>Results land in the systems you already use, with a log your team can check.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="tech" class="reveal">
-  <div class="wrap">
-    <h2><span>Technologies</span></h2>
-    <p class="sub">The stack I use on real projects.</p>
-    <div class="techgrid">
-      <div class="card"><h3>AI &amp; ML</h3><div class="stack"><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>MCP</span><span>LangChain</span><span>LangGraph</span><span>Pinecone</span><span>Weaviate</span><span>TensorFlow</span><span>PyTorch</span><span>Python</span></div></div>
-      <div class="card"><h3>Voice &amp; automation</h3><div class="stack"><span>VAPI</span><span>Retell</span><span>ElevenLabs</span><span>OpenAI Whisper</span><span>n8n</span><span>Make.com</span><span>Zapier</span></div></div>
-      <div class="card"><h3>Backend</h3><div class="stack"><span>Laravel</span><span>PHP</span><span>Node.js</span><span>Express</span><span>Ruby on Rails</span><span>REST APIs</span><span>OpenAPI</span></div></div>
-      <div class="card"><h3>Frontend &amp; mobile</h3><div class="stack"><span>React</span><span>Next.js</span><span>TypeScript</span><span>JavaScript</span><span>React Native</span><span>Redux</span></div></div>
-      <div class="card"><h3>Data</h3><div class="stack"><span>MySQL</span><span>PostgreSQL</span><span>Redis</span><span>ElasticSearch</span><span>Firebase</span><span>Supabase</span></div></div>
-      <div class="card"><h3>Cloud &amp; DevOps</h3><div class="stack"><span>AWS</span><span>Google Cloud</span><span>Docker</span><span>Terraform</span><span>GitHub Actions</span><span>Scrum</span></div></div>
     </div>
   </div>
 </section>
@@ -265,6 +201,29 @@
   </div>
 </section>
 
+<section id="ai" class="reveal">
+  <div class="wrap">
+    <h2>AI <span>Workflow Architecture</span></h2>
+    <p class="sub">The agent does the thinking; your existing systems stay the source of truth.</p>
+    <div class="flow" role="img" aria-label="Customer request flows to an AI agent, which uses a knowledge base and an automation layer to act on your business systems">
+      <div class="step"><b>Request</b><span>chat, SMS, voice or email</span></div>
+      <div class="arrow">→</div>
+      <div class="step hl2"><b>AI agent</b><span>OpenAI · Claude · Gemini, with tools and guardrails</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Knowledge</b><span>RAG over your docs and data</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Automation</b><span>MCP tools, n8n, webhooks, queues</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>Your systems</b><span>CRM, billing, calendar, email</span></div>
+    </div>
+    <div class="flow-notes">
+      <div class="card"><h3>1. Understand</h3><p>The agent reads the request and pulls the right context from your knowledge base.</p></div>
+      <div class="card"><h3>2. Act safely</h3><p>It calls scoped tools with the customer's own linked credentials, never more access than the task needs.</p></div>
+      <div class="card"><h3>3. Record</h3><p>Results land in the systems you already use, with a log your team can check.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="reviews" class="reveal">
   <div class="wrap">
     <h2>Trusted by the <span>People I Build For</span></h2>
@@ -276,6 +235,49 @@
     <div class="reviews"><figure class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“I had an excellent experience working with Rizwan on multiple Laravel, React, and Ruby on Rails projects. He consistently delivered high-quality code, demonstrated strong technical expertise across all three technologies, and always met deadlines without compromising on quality. … I highly recommend him to anyone looking for a skilled and dependable full-stack developer.”</blockquote><figcaption><div class="who">Full-stack developer: React, Laravel, Angular &amp; Ruby on Rails</div><div class="src">Upwork · 2025 · 541 hours · verified review</div></figcaption></figure><figure class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Working with Rizwan Ali was an exceptional experience! He delivered high-quality code, fixed the stripe payment issue on my website efficiently, and even explained the root cause of the problems. His expertise in Laravel, React, and PHP truly stands out.”</blockquote><figcaption><div class="who">Stripe payment fix</div><div class="src">Fiverr · Canada · verified review</div></figcaption></figure><figure class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Outstanding full stack developer! Delivered a complex SaaS platform with Laravel, React, and React Native on time and beyond expectations. Handled both legacy code and new app development with expert precision. Communication was top-notch, code was clean and secure.”</blockquote><figcaption><div class="who">SaaS platform: Laravel, React &amp; React Native</div><div class="src">Upwork · 2025 · verified review</div></figcaption></figure><figure class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Outstanding experience! Rizwan Ali quickly understood the requirements and delivered a clean, secure, and efficient Laravel API solution for my web application. From bug fixes to third-party API integration, everything was done professionally. Highly recommended!”</blockquote><figcaption><div class="who">Laravel API &amp; integrations</div><div class="src">Fiverr · Switzerland · verified review</div></figcaption></figure><figure class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Rizwan Ali once again proves he's a powerhouse in software development! His work was bug-free and went above and beyond what was expected. … He also helped out with proxy routes via Cloudflare so we could integrate Framer pages to work with our React site!”</blockquote><figcaption><div class="who">React site &amp; Cloudflare routing</div><div class="src">Fiverr · United States · verified review</div></figcaption></figure><figure class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“It was great working with Rizwan! He was very diligent, knowledgeable and responsive. Would recommend him to anyone and look forward to working on future projects with him.”</blockquote><figcaption><div class="who">Full-stack: Laravel, GraphQL &amp; React</div><div class="src">Upwork · 2025 · verified review</div></figcaption></figure><figure class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“It has been a pleasure working with this person. He is truly professional and dedicated to his work. He delivered the project with high efficiency and even ahead of the deadline!”</blockquote><figcaption><div class="who">Web application project</div><div class="src">Fiverr · Qatar · verified review</div></figcaption></figure><figure class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“A lot of developers create bugs while working on your project. Rizwan always stands behind his work, fixing bugs and creating awesome features. Excellent guy to have around.”</blockquote><figcaption><div class="who">Ongoing development</div><div class="src">Fiverr · United States · verified review</div></figcaption></figure><figure class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“Rizwan is absolutely stunning Laravel developer. Very kind and fast. Understand all of our problems and solve them professionally. Will choose him definitely again.”</blockquote><figcaption><div class="who">Laravel development</div><div class="src">Upwork · 2021 · verified review</div></figcaption></figure></div>
   </div>
 </section>
+
+<section id="about" class="reveal">
+  <div class="wrap">
+    <h2>About <span>Me</span></h2>
+    <p class="sub">Developer at Studio98 since 2017, and freelance on Upwork.</p>
+    <div class="about">
+      <img src="rizwan-ali-portrait.jpg" alt="Portrait of Rizwan Ali" width="300" height="340" loading="lazy">
+      <div class="card">
+        <p><span class="hl">Rizwan Ali</span> is a SaaS and AI agent developer with <span class="hl">10+ years</span> of experience on production platforms: multi-tenant SaaS, payment and accounting integrations, and AI features that do real work.</p>
+        <p>At <span class="hl">Studio98</span> he has built and maintained multi-tenant CRM, commerce and business-management products since 2017, and worked on the <span class="hl">Studio98 AI</span> agents platform, where his part was secure OAuth credential linking and a Microsoft 365 agent tool.</p>
+        <p>His focus is <span class="hl">agentic AI</span> (MCP, LangChain, LangGraph), <span class="hl">RAG assistants</span>, <span class="hl">AI voice agents</span> and <span class="hl">workflow automation</span> (n8n, Make.com, Zapier), built on Laravel, React, Next.js and Node.js.</p>
+        <p style="margin:0">He has led Scrum teams and done architecture reviews and AI strategy consulting, so he can own a project from the first conversation to production.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>10+</b><span>years on live production platforms</span></div>
+      <div class="stat"><b>7,500+</b><span>commits on GrandCentral since 2021</span></div>
+      <div class="stat"><b>107</b><span>five-star reviews on Fiverr (5.0 average)</span></div>
+      <div class="stat"><b>100%</b><span>Job Success on Upwork, 976 hours</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="tech" class="reveal">
+  <div class="wrap">
+    <h2><span>Technologies</span></h2>
+    <p class="sub">The stack I use on real projects.</p>
+    <div class="techgrid">
+      <div class="card"><h3>AI &amp; ML</h3><div class="stack"><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>MCP</span><span>LangChain</span><span>LangGraph</span><span>Pinecone</span><span>Weaviate</span><span>TensorFlow</span><span>PyTorch</span><span>Python</span></div></div>
+      <div class="card"><h3>Voice &amp; automation</h3><div class="stack"><span>VAPI</span><span>Retell</span><span>ElevenLabs</span><span>OpenAI Whisper</span><span>n8n</span><span>Make.com</span><span>Zapier</span></div></div>
+      <div class="card"><h3>Backend</h3><div class="stack"><span>Laravel</span><span>PHP</span><span>Node.js</span><span>Express</span><span>Ruby on Rails</span><span>REST APIs</span><span>OpenAPI</span></div></div>
+      <div class="card"><h3>Frontend &amp; mobile</h3><div class="stack"><span>React</span><span>Next.js</span><span>TypeScript</span><span>JavaScript</span><span>React Native</span><span>Redux</span></div></div>
+      <div class="card"><h3>Data</h3><div class="stack"><span>MySQL</span><span>PostgreSQL</span><span>Redis</span><span>ElasticSearch</span><span>Firebase</span><span>Supabase</span></div></div>
+      <div class="card"><h3>Cloud &amp; DevOps</h3><div class="stack"><span>AWS</span><span>Google Cloud</span><span>Docker</span><span>Terraform</span><span>GitHub Actions</span><span>Scrum</span></div></div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
 
 <section id="experience" class="reveal">
   <div class="wrap">
@@ -310,14 +312,7 @@
     <h2>From the <span>Blog</span></h2>
     <p class="sub">38 practical articles on AI agents, SaaS, Claude Code and tech comparisons.</p>
     <div class="posts"><a class="card post-card" href="/blog-headless-saas-ai-agents" data-cat="AI"><span class="cat">AI</span><h3>Headless SaaS: how to make your product work for AI agents, not just people</h3><p>"SaaS is dead" is the wrong takeaway. SaaS is going headless, with AI agents as the users. Six changes to make your product work for agents, from MCP and OAuth to approvals and pricing.</p><small>6 min read</small></a><a class="card post-card" href="/blog-ai-agents-that-take-payments" data-cat="AI"><span class="cat">AI</span><h3>Letting an AI agent take payments: approvals, limits and duplicate charges</h3><p>AWS and Stripe now let AI agents complete a sale in chat. What to build so an agent can take payments safely: exact-cart approval, spending limits, and no duplicate charges after a timeout.</p><small>6 min read</small></a><a class="card post-card" href="/blog-ai-agent-costs-in-saas" data-cat="AI"><span class="cat">AI</span><h3>Why AI agents cost so much to run in a SaaS, and how to budget for them</h3><p>AI agents now use most LLM tokens, with requests about 24x bigger than chat. Why agent costs grow so fast, and six ways to budget and price AI agents in your SaaS.</p><small>7 min read</small></a><a class="card post-card" href="/blog-quickbooks-online-integration-for-saas" data-cat="Solutions"><span class="cat">Solutions</span><h3>QuickBooks Online integration for SaaS: a sync that doesn't break</h3><p>How to build a QuickBooks Online integration for your SaaS: token handling, webhooks plus CDC, duplicate-safe writes, rate limits and Intuit's 2026 API pricing.</p><small>7 min read</small></a><a class="card post-card" href="/blog-ai-features-in-saas-customers-pay-for" data-cat="SaaS"><span class="cat">SaaS</span><h3>AI features in SaaS that customers actually pay for</h3><p>Half of software makers say customers ignore their AI features. What makes AI features in SaaS worth paying for, and how to price them by output or outcome.</p><small>6 min read</small></a><a class="card post-card" href="/blog-add-apple-pay-to-your-online-store-in-pakistan" data-cat="Solutions"><span class="cat">Solutions</span><h3>Apple Pay is live in Pakistan: how to add it to your online store</h3><p>Apple Pay launched in Pakistan on December 8, 2026. What online stores need to accept it: gateway support, HTTPS, Apple domain verification, the /.well-known/ fix, and what changes for WooCommerce, Shopify and custom Laravel checkouts.</p><small>5 min read</small></a></div>
-    <div class="cta" style="margin-top:30px"><a class="pill" href="/blog">Read all 30 articles</a></div>
-  </div>
-</section>
-
-<section id="writing" class="reveal">
-  <div class="wrap">
-    <h2>Also on <span>dev.to</span></h2>
-    <p class="sub">Practical notes from real projects. Also on <a href="https://medium.com/@mrrizwanali" rel="me noopener">Medium</a> and <a href="https://mrrizwanali.hashnode.dev" rel="me noopener">Hashnode</a>.</p>
+    <h3 class="minor">More on <a href="https://dev.to/mrrizwanali" rel="me noopener">dev.to</a>, <a href="https://medium.com/@mrrizwanali" rel="me noopener">Medium</a> and <a href="https://mrrizwanali.hashnode.dev" rel="me noopener">Hashnode</a></h3>
     <ul class="writing">
       <li><a class="card" href="https://dev.to/mrrizwanali/adding-stripe-subscriptions-and-team-accounts-to-a-live-laravel-saas-without-breaking-existing-1a1e"><b>Adding Stripe subscriptions and team accounts to a live Laravel SaaS</b><span>Billing, plan limits and organisations without breaking existing customers</span></a></li>
       <li><a class="card" href="https://dev.to/mrrizwanali/how-i-made-a-14-year-old-rails-crm-safe-for-ai-agents-32jd"><b>How I made a 14-year-old Rails CRM safe for AI agents</b><span>A read-only, versioned API and an OpenAPI spec agents can rely on</span></a></li>
@@ -326,10 +321,13 @@
       <li><a class="card" href="https://dev.to/mrrizwanali/laravel-go-is-here-too-how-it-compares-with-laravel-rust-and-which-one-a-laravel-team-should-try-4521"><b>Laravel Go vs Laravel Rust: which one a Laravel team should try</b><span>A side-by-side for PHP teams</span></a></li>
       <li><a class="card" href="https://dev.to/mrrizwanali/laravel-rust-and-laravel-go-are-here-heres-why-laravel-php-still-belongs-in-your-stack-4co4"><b>Why Laravel PHP still belongs in your stack</b><span>Where PHP still wins next to Rust and Go</span></a></li>
     </ul>
+    <div class="cta" style="margin-top:30px"><a class="pill" href="/blog">Read all 38 articles</a></div>
   </div>
 </section>
 
-<section class="reveal">
+
+
+<section class="contact reveal" id="contact">
   <div class="wrap">
     <h2>How I <span>Work</span></h2>
     <p class="sub">Small, reviewable changes on systems people depend on.</p>
@@ -339,11 +337,7 @@
       <div class="card"><h3>Runbook before risk</h3><p>Billing changes and data migrations get a written plan, checks and a way back.</p></div>
       <div class="card"><h3>Stripe owns money, the app owns access</h3><p>Webhooks are the only bridge between them, and every handler is idempotent.</p></div>
     </div>
-  </div>
-</section>
-
-<section class="contact reveal" id="contact">
-  <div class="wrap">
+    <div style="height:48px"></div>
     <div class="box">
       <h2>Let's Work <span>Together</span></h2>
       <p class="sub" style="margin-bottom:10px">Building an AI agent, a SaaS, or stuck on billing or an integration? Send me your stack and your goal.</p>
@@ -372,6 +366,6 @@
   <div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · AI agents, Laravel, React</div>
 </footer>
 
-<script src="site.js?v=12" defer></script>
+<script src="site.js?v=13" defer></script>
 </body>
 </html>
