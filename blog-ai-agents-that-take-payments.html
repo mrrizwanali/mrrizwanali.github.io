@@ -65,10 +65,11 @@
 <h2>4. Make sure a retry can never charge twice</h2>
 <p>This is the failure that worries me most, because it looks like success. The agent calls the payment tool, the request times out, and the agent doesn't know whether the charge went through. If it retries blindly, the customer may pay twice. If it assumes success, the order may never have been paid.</p>
 <p>Stripe's answer is the idempotency key. Send the same key with a retry and Stripe returns the saved result of the first request instead of charging again. Stripe compares the parameters with the original and returns an error if they differ, and it removes keys once they are at least 24 hours old (<a rel="noopener" target="_blank" href="https://docs.stripe.com/api/idempotent_requests">Stripe API docs</a>).</p>
-<p>Two details decide whether this actually protects you:</p>
+<p>Three details decide whether this actually protects you:</p>
 <ul>
 <li><strong>Derive the key from the approval, not the attempt.</strong> Use something like <code>approval_&lt;id&gt;</code>, so every retry of the same approved purchase sends the same key. A new random key per attempt gives you no protection at all.</li>
 <li><strong>Look up before retrying after a long gap.</strong> Because keys expire after about a day, a retry that runs later should first check whether a payment already exists for that approval, then decide.</li>
+<li><strong>Let the webhook decide what ships.</strong> The tool's answer to the agent is only a hint. Release the order when your server receives Stripe's signed <code>payment_intent.succeeded</code> event, so a confused agent can never ship something that wasn't paid for. (Thanks to Arthur from Keyharbor for this one in the dev.to comments.)</li>
 </ul>
 <p>The AWS announcement doesn't describe its duplicate-charge protection in detail, so I wouldn't assume a platform handles this for you. It's the same retry-safe write rule I used for QuickBooks invoices with <code>requestid</code>, covered in <a href="/blog-quickbooks-online-integration-for-saas">QuickBooks Online integration for SaaS</a>.</p>
 <h2>5. Choose when to capture the money</h2>
@@ -82,6 +83,7 @@
 <li>A person approves the exact cart, and any change needs a new approval</li>
 <li>Per-transaction and daily limits checked on the server before every charge</li>
 <li>An idempotency key derived from the approval, plus a lookup before late retries</li>
+<li>Orders released by the signed payment webhook, not by the agent's report</li>
 <li>A capture rule decided per product</li>
 <li>Approval, payment and agent-run IDs logged together</li>
 </ul>
