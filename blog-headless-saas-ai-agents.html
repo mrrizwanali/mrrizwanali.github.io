@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headless SaaS: how to make your product work for AI agents, not just people · Rizwan Ali</title>
+<meta name="description" content="&quot;SaaS is dead&quot; is the wrong takeaway. SaaS is going headless, with AI agents as the users. Six changes to make your product work for agents, from MCP and OAuth to approvals and pricing.">
+<link rel="canonical" href="https://rizwanali.dev/blog-headless-saas-ai-agents">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Headless SaaS: how to make your product work for AI agents, not just people · Rizwan Ali">
+<meta property="og:description" content="&quot;SaaS is dead&quot; is the wrong takeaway. SaaS is going headless, with AI agents as the users. Six changes to make your product work for agents, from MCP and OAuth to approvals and pricing.">
+<meta property="og:url" content="https://rizwanali.dev/blog-headless-saas-ai-agents">
+<meta property="og:image" content="https://rizwanali.dev/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Headless SaaS: how to make your product work for AI agents, not just people", "description": "\"SaaS is dead\" is the wrong takeaway. SaaS is going headless, with AI agents as the users. Six changes to make your product work for agents, from MCP and OAuth to approvals and pricing.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "url": "https://rizwanali.dev/blog-headless-saas-ai-agents", "mainEntityOfPage": "https://rizwanali.dev/blog-headless-saas-ai-agents", "articleSection": "AI", "wordCount": 1300, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is headless SaaS?", "acceptedAnswer": {"@type": "Answer", "text": "It's software that can be fully used without its interface, through APIs, an MCP server or a command line, so AI agents can do the work for the user. Salesforce's Headless 360, announced in April 2026, is the best-known example."}}, {"@type": "Question", "name": "Is SaaS dead because of AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "No. The interface matters less, but the data, rules and workflows behind it still have to live somewhere. Gartner expects core systems like ERP and CRM to survive, while simple point products are more at risk of being replaced."}}, {"@type": "Question", "name": "How do I make my SaaS work with AI agents?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the jobs customers repeat, expose them as tools through a remote MCP server, let the agent act with the user's own permissions via OAuth, make every write safe to retry, and keep approvals and audit logs in your product."}}, {"@type": "Question", "name": "Do AI agents need an MCP server, or is an API enough?", "acceptedAnswer": {"@type": "Answer", "text": "A good API is the foundation, and an MCP server is the front door that lets common agents find and use it without custom code. Most teams add the MCP server as a thin layer over the API they already have."}}]}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Case Studies</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+    <a class="pill" href="/#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">AI</span>
+    <h1 class="g">Headless SaaS: how to make your product work for AI agents, not just people</h1>
+    <p class="meta2">By <a href="/">Rizwan Ali</a> · <time datetime="2026-12-16">Dec 16, 2026</time> · 6 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>"SaaS is dead" is all over LinkedIn this week. The more accurate version is that SaaS is going headless: the product keeps running, but more and more of the work arrives from an AI agent instead of a person clicking through screens.</p>
+<p>The biggest vendors are already moving. In April 2026, Salesforce announced Headless 360, putting every capability of its platform behind an API, an MCP server or a command-line interface, so agents can use the whole system without the interface (<a rel="noopener" target="_blank" href="https://www.infoblox.com/blog/?p=13698">Infoblox</a>). Gartner puts a number on the pressure: up to $234 billion of enterprise application spending, about 20% of SaaS spend, is exposed to what it calls "agentic arbitrage" by 2030, and it tells vendors to move from interface-based value to outcome-based value (<a rel="noopener" target="_blank" href="https://www.cio.com/article/4192242/agentic-ai-puts-234b-in-enterprise-saas-spending-at-risk-gartner-says.html">CIO</a>).</p>
+<p>That doesn't mean every product disappears. Gartner's own research says the death of core business applications by 2030 is greatly exaggerated: only 22% of organizations are reconsidering major systems like ERP and CRM, against 51% reassessing point solutions (<a rel="noopener" target="_blank" href="https://www.gartner.com/en/articles/enterprise-applications-ai">Gartner</a>). The products at risk are the ones an agent can't use, or can easily replace.</p>
+<p>I build SaaS platforms and AI agents. At <a rel="noopener" target="_blank" href="https://studio98.ai">Studio98</a> we built a multi-tenant "AI employees" platform, and my part included the OAuth credential linking and the Microsoft 365 / Outlook tool that let an agent act on a customer's own accounts. Here are the six changes I'd make so a product works for agents, not just people.</p>
+<h2>1. Start with the jobs, not the endpoints</h2>
+<p>An agent doesn't want your 200 API endpoints. It wants to finish a job: send this invoice, book this appointment, refund this order, pull last month's numbers.</p>
+<p>List the five to ten tasks your customers repeat every week and design those first. Name each one by its outcome, like <code>create_invoice</code> or <code>reschedule_appointment</code>, not by its URL. Return results in plain language plus the IDs the agent needs for the next step. A tool that finishes a whole job in one call is easier for an agent to use correctly than five low-level calls it has to chain.</p>
+<h2>2. Give agents a front door: an MCP server</h2>
+<p>The Model Context Protocol (MCP) is how agents like Claude and ChatGPT connect to outside products. A remote MCP server sits on top of your existing API and exposes those jobs as tools any compatible agent can discover and call.</p>
+<p>You don't need to rebuild anything for this. If your API already exists, the MCP server is a thin layer that maps tools to it. I covered the build itself in <a href="/blog-mcp-for-saas-teams">MCP for SaaS teams</a>.</p>
+<h2>3. Let the agent act as the user, never as an admin</h2>
+<p>The safest headless product lets an agent do exactly what the signed-in user could do, and nothing more.</p>
+<p>The current MCP specification is built for this. A protected MCP server acts as an OAuth 2.1 resource server: it accepts access tokens issued by your authorization server and checks them on every request (<a rel="noopener" target="_blank" href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">MCP specification</a>). Tokens are bound to one specific server, which stops a token minted for one MCP server from working at another (<a rel="noopener" target="_blank" href="https://mojoauth.com/blog/how-mcp-authorization-actually-works-oauth-2-1-resource-servers-and-resource-indicators.md">MojoAuth</a>).</p>
+<p>Get the details right, because this is where real servers fail. A May 2026 preprint that tested 119 OAuth-enabled remote MCP servers found client registration flaws in 96.6% of them (<a rel="noopener" target="_blank" href="https://arxiv.org/abs/2605.22333">arXiv</a>). In practice:</p>
+<ul>
+<li>Use your existing login and permission system. Don't create a separate "agent" account with broad access.</li>
+<li>Scope tokens per customer and per user, and check the tenant on every tool call.</li>
+<li>Never forward the agent's token to other services; get a separate token for each downstream call.</li>
+</ul>
+<h2>4. Make every write safe for a machine caller</h2>
+<p>People click once. Agents retry, run in parallel and sometimes act on stale data. Every write your product accepts should assume that.</p>
+<ul>
+<li><strong>Idempotency keys</strong> on every create, so a retry returns the first result instead of a duplicate. I explained why this matters for money in <a href="/blog-ai-agents-that-take-payments">letting an AI agent take payments</a>.</li>
+<li><strong>A preview or dry-run mode</strong> for changes, so the agent can show the user what will happen before it happens.</li>
+<li><strong>Errors the agent can act on</strong>: "Customer has no email address, ask the user for one" is useful; "400 Bad Request" is not.</li>
+<li><strong>Rate limits per customer</strong>, so one runaway agent can't slow the product down for everyone else.</li>
+</ul>
+<h2>5. Keep approvals and audit inside your product</h2>
+<p>When nobody is looking at your interface, your product has to carry the controls that the interface used to provide.</p>
+<p>Mark the risky tools (sending messages, moving money, deleting records) so they return "needs approval" instead of acting, and show that approval in your own app, where the customer can trust what they see. Log agent actions separately from human ones, with the agent run, the user it acted for and the exact input. When a customer asks "who did this?", the answer should take seconds. I went deeper on this in <a href="/blog-guardrails-for-ai-agents">guardrails for AI agents</a>.</p>
+<h2>6. Price the work, not the seat</h2>
+<p>If an agent does the work of three people, seat pricing quietly shrinks your revenue. That's the core of Gartner's warning: as agents use software directly, the link between seat licenses and software usage weakens (<a rel="noopener" target="_blank" href="https://www.cio.com/article/4192242/agentic-ai-puts-234b-in-enterprise-saas-spending-at-risk-gartner-says.html">CIO</a>).</p>
+<p>The practical move is to count what your product completes, like invoices sent, tickets resolved or reports generated, and price at least part of the plan on that. I covered the mechanics in <a href="/blog-usage-based-pricing-for-ai-features">usage-based pricing for AI features</a>.</p>
+<h2>A short checklist for going headless</h2>
+<ul>
+<li>The 5 to 10 jobs customers repeat, designed as outcome-named tools</li>
+<li>A remote MCP server on top of your existing API</li>
+<li>OAuth 2.1 with tokens scoped per customer and user; no admin-level agent accounts</li>
+<li>Idempotency keys, preview mode and actionable errors on every write</li>
+<li>Approval for risky actions, shown in your own UI, and a separate agent audit log</li>
+<li>At least part of the pricing tied to work completed</li>
+</ul>
+<h2>FAQ</h2>
+<p><strong>What is headless SaaS?</strong></p>
+<p>It's software that can be fully used without its interface, through APIs, an MCP server or a command line, so AI agents can do the work for the user. Salesforce's Headless 360, announced in April 2026, is the best-known example.</p>
+<p><strong>Is SaaS dead because of AI agents?</strong></p>
+<p>No. The interface matters less, but the data, rules and workflows behind it still have to live somewhere. Gartner expects core systems like ERP and CRM to survive, while simple point products are more at risk of being replaced.</p>
+<p><strong>How do I make my SaaS work with AI agents?</strong></p>
+<p>Start with the jobs customers repeat, expose them as tools through a remote MCP server, let the agent act with the user's own permissions via OAuth, make every write safe to retry, and keep approvals and audit logs in your product.</p>
+<p><strong>Do AI agents need an MCP server, or is an API enough?</strong></p>
+<p>A good API is the foundation, and an MCP server is the front door that lets common agents find and use it without custom code. Most teams add the MCP server as a thin layer over the API they already have.</p>
+<h2>The short version</h2>
+<p>Agents are becoming a second kind of user. The products that do well will be easy for an agent to use correctly: clear jobs instead of raw endpoints, an MCP front door, the user's own permissions, writes that are safe to retry, approvals and audit built in, and pricing tied to the work done.</p>
+<h2>Need help making your product agent-ready?</h2>
+<p>I build SaaS platforms and AI agents on Laravel, React and Next.js, including MCP servers, OAuth, approval flows and usage billing. If you want your product to work for AI agents as well as people, <a href="/#contact">get in touch</a>.</p>
+<p>If you'd rather have AI agents working in your business without building them yourself, that's what we do at Studio98: custom agents for sales, customer service and operations. <a rel="noopener" target="_blank" href="https://studio98.ai/get-started/">Get started with Studio98</a>.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="/#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>AI</span></h2>
+    <p class="sub"><a href="/blog" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="/blog-mcp-for-saas-teams" data-cat="AI"><span class="cat">AI</span><h3>MCP for SaaS teams: let AI agents use your product safely</h3><p>The Model Context Protocol lets AI assistants call your product&#x27;s features. Here is what the 2026-07-28 spec changed and how to plan an MCP server for a SaaS.</p><small>3 min read</small></a><a class="card post-card" href="/blog-guardrails-for-ai-agents" data-cat="AI"><span class="cat">AI</span><h3>Guardrails for AI agents that touch customer data</h3><p>Practical guardrails for AI agents in SaaS products: scoped credentials, tool-level checks, approval steps, rate limits and audit logs.</p><small>2 min read</small></a><a class="card post-card" href="/blog-ai-agents-that-take-payments" data-cat="AI"><span class="cat">AI</span><h3>Letting an AI agent take payments: approvals, limits and duplicate charges</h3><p>AWS and Stripe now let AI agents complete a sale in chat. What to build so an agent can take payments safely: exact-cart approval, spending limits, and no duplicate charges after a timeout.</p><small>6 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
+<script src="site.js?v=12" defer></script>
+</body>
+</html>

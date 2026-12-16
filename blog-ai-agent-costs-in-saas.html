@@ -45,7 +45,7 @@
   <div class="prose card" style="padding:34px 38px">
 <p>AI agents now use more tokens than people do, by a wide margin. OpenRouter's 2026 data shows that API keys behaving like agents accounted for <strong>79% of all tokens</strong> on the platform in November, up from 19% in December 2025, while sending only 21% of requests (<a rel="noopener" target="_blank" href="https://decrypt.co/384910/ai-agents-now-drive-nearly-80-token-usage-openrouter">Decrypt</a>). In October, the average agent request carried <strong>86,200 tokens, about 24 times</strong> the 3,500 of a typical human request.</p>
 <p>If you're adding an AI agent to your SaaS, that gap is the number to plan around. A chat feature and an agent feature can use the same model and still have completely different bills.</p>
-<p>At Studio98 we built a multi-tenant "AI employees" platform whose agents work across chat, SMS, voice and email, so I've seen how agent costs behave once real customers use them. This guide covers why agents use so many tokens, six ways to keep the cost under control, and how to price an agent feature so it doesn't lose money.</p>
+<p>At <a href="https://studio98.ai">Studio98</a> we built a multi-tenant "AI employees" platform whose agents work across chat, SMS, voice and email, so I've seen how agent costs behave once real customers use them. This guide covers why agents use so many tokens, six ways to keep the cost under control, and how to price an agent feature so it doesn't lose money.</p>
 <h2>Why AI agents use so many tokens</h2>
 <p>A chat reply is one request: a question in, an answer out. An agent works in a loop. It reads the task, calls a tool, reads the result, decides the next step, calls another tool, and keeps going until the task is done.</p>
 <p>The expensive part is that <strong>every step sends the whole context again</strong>: the instructions, the list of tools the agent can use, the conversation so far, and the results of every earlier tool call. A ten-step task can mean ten large requests, each one bigger than the last. That's why agents send fewer requests than people but far more tokens per request.</p>
@@ -101,6 +101,7 @@
 <p>Agents are now the biggest users of AI, and each agent request is many times bigger than a chat message. That doesn't make agent features too expensive. It means the cost has to be designed in from the start: cache the repeated context, cap every run, keep tool results lean, route simple steps to cheaper models, measure cost per task, and price by the work done.</p>
 <h2>Need help building or budgeting an AI agent?</h2>
 <p>I build AI agents and SaaS platforms on Laravel, React and Next.js, including the parts that decide whether an agent pays for itself: tool APIs, permissions, step limits, cost tracking and usage billing. If you're planning an agent feature, or yours costs more than expected, <a href="/#contact">get in touch</a>.</p>
+<p>If you'd rather have AI agents working in your business without building them yourself, that's what we do at Studio98: custom agents for sales, customer service and operations. <a href="https://studio98.ai/get-started/">Get started with Studio98</a>.</p>
   </div>
   <div class="author card">
     <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
