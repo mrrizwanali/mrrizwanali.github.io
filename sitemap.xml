@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rizwanali.dev/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://rizwanali.dev/blog</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://rizwanali.dev/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://rizwanali.dev/blog</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://rizwanali.dev/blog-ai-agents-in-production-what-works</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://rizwanali.dev/blog-mcp-for-saas-teams</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://rizwanali.dev/blog-rag-vs-fine-tuning-vs-long-context</loc><lastmod>2026-12-04</lastmod></url>
@@ -40,4 +40,5 @@
   <url><loc>https://rizwanali.dev/blog-ai-agent-costs-in-saas</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://rizwanali.dev/blog-ai-agents-that-take-payments</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://rizwanali.dev/blog-headless-saas-ai-agents</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://rizwanali.dev/blog-php-december-2026-security-release-laravel</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

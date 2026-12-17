@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP's December 17 security release: what Laravel teams should check today · Rizwan Ali</title>
+<meta name="description" content="PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 fix 15 security issues, including a critical SQL injection with the gb18030 charset. What applies to a typical Laravel app, what doesn&#x27;t, and a short patch checklist.">
+<link rel="canonical" href="https://rizwanali.dev/blog-php-december-2026-security-release-laravel">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="PHP's December 17 security release: what Laravel teams should check today · Rizwan Ali">
+<meta property="og:description" content="PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 fix 15 security issues, including a critical SQL injection with the gb18030 charset. What applies to a typical Laravel app, what doesn&#x27;t, and a short patch checklist.">
+<meta property="og:url" content="https://rizwanali.dev/blog-php-december-2026-security-release-laravel">
+<meta property="og:image" content="https://rizwanali.dev/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "PHP's December 17 security release: what Laravel teams should check today", "description": "PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 and 8.2.37 fix 15 security issues, including a critical SQL injection with the gb18030 charset. What applies to a typical Laravel app, what doesn't, and a short patch checklist.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "url": "https://rizwanali.dev/blog-php-december-2026-security-release-laravel", "mainEntityOfPage": "https://rizwanali.dev/blog-php-december-2026-security-release-laravel", "articleSection": "Solutions", "wordCount": 1145, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my Laravel app affected by the PHP December 2026 security release?", "acceptedAnswer": {"@type": "Answer", "text": "Every app should upgrade, because some fixes apply widely. The two critical bugs need specific settings: a gb18030 database connection charset, or a legacy multibyte locale used with shell commands or mail(). A standard Laravel app on PHP-FPM with utf8mb4 isn't exposed to the critical ones."}}, {"@type": "Question", "name": "Which PHP versions fix the December 17, 2026 vulnerabilities?", "acceptedAnswer": {"@type": "Answer", "text": "PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1."}}, {"@type": "Question", "name": "Does the gb18030 SQL injection affect utf8mb4?", "acceptedAnswer": {"@type": "Answer", "text": "No. The advisory says connections using utf8mb4 or other charsets are not affected. It also doesn't affect real server-side prepared statements."}}, {"@type": "Question", "name": "When does PHP 8.2 reach end of life?", "acceptedAnswer": {"@type": "Answer", "text": "Security support for PHP 8.2 ends on December 31, 2026, according to PHP's supported versions page."}}]}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Case Studies</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+    <a class="pill" href="/#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">Solutions</span>
+    <h1 class="g">PHP's December 17 security release: what Laravel teams should check today</h1>
+    <p class="meta2">By <a href="/">Rizwan Ali</a> · <time datetime="2026-12-18">Dec 18, 2026</time> · 5 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>PHP shipped a security release on December 17, 2026 for every supported branch: 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 (<a rel="noopener" target="_blank" href="https://www.php.net/">PHP.net</a>). The day before, the PHP team warned that the most severe issues were rated critical but need non-default configurations or uncommon setups.</p>
+<p>That last part matters. Most Laravel apps aren't exposed to the worst bugs in this release, but some are, and you can't tell which group you're in without checking two or three settings. Here's what I'd check on a Laravel app today, in order.</p>
+<h2>What's in the release</h2>
+<p>The 8.5.14 changelog lists 15 security fixes (<a rel="noopener" target="_blank" href="https://www.php.net/ChangeLog-8.php">PHP ChangeLog</a>). The ones worth knowing about:</p>
+<ul>
+<li><strong>MySQL (mysqlnd):</strong> a string escaping bypass with the <code>gb18030</code> charset that can lead to SQL injection. Rated critical, CVSS 9.3.</li>
+<li><strong>Shell escaping:</strong> a bypass with legacy multibyte charsets that can lead to command injection through <code>mail()</code>, <code>escapeshellcmd()</code> and, in a narrower case, <code>escapeshellarg()</code>. Rated critical, CVSS 9.2.</li>
+<li><strong>Apache module (mod_php):</strong> a use-after-free during internal redirects, and memory corruption after an included script is aborted.</li>
+<li><strong>Smaller fixes:</strong> crashes in SOAP and OPcache, a denial of service in <code>DateTimeZone::getTransitions()</code>, temporary files from aborted requests filling the disk, an XSS in the sample PHP-FPM status page, and a few memory over-reads.</li>
+</ul>
+<h2>1. Check your database charset</h2>
+<p>The SQL injection bug only affects connections that use the <code>gb18030</code> charset. According to the advisory, that happens when you set it explicitly, or when you set no charset at all and <code>gb18030</code> is the MySQL server's default (<a rel="noopener" target="_blank" href="https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph">GitHub advisory</a>). Connections using <code>utf8mb4</code> are not affected.</p>
+<p>Laravel's default MySQL config sets <code>charset</code> to <code>utf8mb4</code>, so a standard Laravel app is fine. Check anyway:</p>
+<ul>
+<li><code>config/database.php</code> and your <code>.env</code>: is <code>DB_CHARSET</code> set to anything other than <code>utf8mb4</code>?</li>
+<li>Any code that opens its own PDO or mysqli connection outside Laravel's database layer, such as an old import script or a legacy module.</li>
+<li>Any app that serves Chinese-language data and was set up with <code>gb18030</code> on purpose.</li>
+</ul>
+<p>If you do use <code>gb18030</code>, the advisory lists two fixes besides upgrading: switch the connection charset to <code>utf8mb4</code> (MySQL converts to the table charset, so your data still works), or turn off emulated prepares with <code>PDO::ATTR_EMULATE_PREPARES =&gt; false</code> so queries use real server-side prepared statements.</p>
+<h2>2. Check how PHP runs</h2>
+<p>The two Apache bugs only affect PHP running as an Apache module (mod_php). If your app runs on PHP-FPM behind Nginx or Apache (Laravel Forge servers, for example, use Nginx with PHP-FPM), those two don't apply to you.</p>
+<p>You can check on the server:</p>
+<p>The command line always reports its own SAPI, so check a web request instead: add a temporary route that returns <code>php_sapi_name()</code>, open it once, then remove it. <code>fpm-fcgi</code> means PHP-FPM. <code>apache2handler</code> means mod_php, and that server should be patched first.</p>
+<h2>3. Check anything that builds shell commands</h2>
+<p>The command injection bug needs a mismatch between PHP's character set and the shell's: for example, the app calls <code>setlocale()</code> with GBK, Big5 or Shift_JIS, or the server's <code>/bin/sh</code> inherits a legacy multibyte locale (<a rel="noopener" target="_blank" href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">GitHub advisory</a>). If both use C or UTF-8, the demonstrated attack doesn't apply.</p>
+<p>On a Laravel app, search for:</p>
+<ul>
+<li><code>mail(</code> with a fifth argument built from request data. Laravel's own mailer doesn't do this, but older code sometimes does.</li>
+<li><code>exec(</code>, <code>shell_exec(</code>, <code>system(</code>, <code>passthru(</code> and backticks that build a command string from user input.</li>
+</ul>
+<p>The safer pattern, which the advisory also recommends, is to pass arguments as an array instead of building a shell string. Laravel's <code>Process</code> facade supports that: <code>Process::run(['convert', $input, $output])</code> never goes through a shell.</p>
+<h2>4. Patch, then confirm</h2>
+<p>Whatever the checks show, upgrade. Patching is the only complete fix for any of these bugs, and the smaller ones (crashes, disk filling, memory over-reads) apply to far more setups.</p>
+<ul>
+<li><strong>Forge, Ploi or your own Ubuntu server:</strong> update PHP through your package source (for example <code>apt update &amp;&amp; apt upgrade</code> with the ondrej/php PPA), then restart PHP-FPM.</li>
+<li><strong>Docker:</strong> rebuild on the new official image tag, such as <code>php:8.4.29-fpm</code>, and redeploy. An old image keeps the old PHP no matter how often you restart it.</li>
+<li><strong>Managed hosting:</strong> check your host's status page or changelog to see when the new versions are available.</li>
+</ul>
+<p>Then confirm with <code>php -v</code> on the server and from a web request. CLI and FPM are separate packages, and it's common to patch one and forget the other.</p>
+<h2>5. Plan the next upgrade</h2>
+<p>Two dates from PHP's support schedule are worth putting in your calendar (<a rel="noopener" target="_blank" href="https://www.php.net/supported-versions.php">PHP supported versions</a>):</p>
+<ul>
+<li><strong>PHP 8.2:</strong> security support ends December 31, 2026. After that, 8.2 gets no more fixes at all, so 8.2.37 may well be the last 8.2 release.</li>
+<li><strong>PHP 8.4:</strong> active support ends December 31, 2026. It keeps getting security fixes until December 31, 2028, but no more bug fixes.</li>
+</ul>
+<p>If you're still on 8.2, the next critical release won't be patched for you. Moving to 8.4 or 8.5 is the real fix, and it's a good time to check which Laravel version you're on too. The same habits that make <a href="/blog-safe-database-migrations-on-a-live-saas">database migrations safe on a live SaaS</a> apply to a PHP upgrade: a staging copy first, a written plan and a way back.</p>
+<h2>A short checklist</h2>
+<ul>
+<li>PHP upgraded to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1, on both CLI and FPM</li>
+<li>PHP-FPM restarted, or Docker images rebuilt on the new tag</li>
+<li>Database connection charset confirmed as <code>utf8mb4</code>, including any scripts outside Laravel</li>
+<li>Servers running mod_php identified and patched first</li>
+<li>No <code>mail()</code> fifth argument or shell string built from user input; <code>Process</code> with argument arrays instead</li>
+<li>A date set to move off PHP 8.2 before December 31</li>
+</ul>
+<h2>FAQ</h2>
+<p><strong>Is my Laravel app affected by the PHP December 2026 security release?</strong></p>
+<p>Every app should upgrade, because some fixes apply widely. The two critical bugs need specific settings: a <code>gb18030</code> database connection charset, or a legacy multibyte locale used with shell commands or <code>mail()</code>. A standard Laravel app on PHP-FPM with <code>utf8mb4</code> isn't exposed to the critical ones.</p>
+<p><strong>Which PHP versions fix the December 17, 2026 vulnerabilities?</strong></p>
+<p>PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1.</p>
+<p><strong>Does the gb18030 SQL injection affect utf8mb4?</strong></p>
+<p>No. The advisory says connections using <code>utf8mb4</code> or other charsets are not affected. It also doesn't affect real server-side prepared statements.</p>
+<p><strong>When does PHP 8.2 reach end of life?</strong></p>
+<p>Security support for PHP 8.2 ends on December 31, 2026, according to PHP's supported versions page.</p>
+<h2>The short version</h2>
+<p>Upgrade PHP today on both CLI and FPM. Then spend ten minutes on three checks: your database charset, whether anything runs as mod_php, and whether any code builds shell commands from user input. If you're on PHP 8.2, plan the move off it now, because its security support ends on December 31.</p>
+<h2>Need help patching or upgrading a Laravel app?</h2>
+<p>I build and maintain Laravel and React SaaS apps, including PHP and Laravel upgrades on live codebases. If you want a second pair of eyes on your servers or an upgrade plan, <a href="/#contact">get in touch</a>.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="/#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>Solutions</span></h2>
+    <p class="sub"><a href="/blog" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="/blog-laravel-rust-go-agent-kit-is-php-still-best-for-ai" data-cat="AI"><span class="cat">AI</span><h3>Laravel Rust, Laravel Go and Agent Kit: is Laravel PHP still the best choice for AI products?</h3><p>Laravel launched Rust and Go betas, Agent Kit and Converse in one week, and the &quot;is PHP dead?&quot; debate is back. What actually shipped, what it means for your app, and why Laravel PHP is now the most complete stack for AI agents.</p><small>5 min read</small></a><a class="card post-card" href="/blog-safe-database-migrations-on-a-live-saas" data-cat="SaaS"><span class="cat">SaaS</span><h3>Safe database migrations on a live SaaS</h3><p>How to change the schema of a production SaaS that customers use every day, without downtime or lost data.</p><small>2 min read</small></a><a class="card post-card" href="/blog-laravel-vs-nodejs-for-saas-backends" data-cat="Comparisons"><span class="cat">Comparisons</span><h3>Laravel vs Node.js for a SaaS backend in 2026</h3><p>I build SaaS backends in both Laravel and Node.js. An honest comparison of productivity, ecosystem, performance and hiring.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
+<script src="site.js?v=12" defer></script>
+</body>
+</html>
