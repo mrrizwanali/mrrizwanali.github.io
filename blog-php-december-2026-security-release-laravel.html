@@ -64,7 +64,6 @@
 <p>If you do use <code>gb18030</code>, the advisory lists two fixes besides upgrading: switch the connection charset to <code>utf8mb4</code> (MySQL converts to the table charset, so your data still works), or turn off emulated prepares with <code>PDO::ATTR_EMULATE_PREPARES =&gt; false</code> so queries use real server-side prepared statements.</p>
 <h2>2. Check how PHP runs</h2>
 <p>The two Apache bugs only affect PHP running as an Apache module (mod_php). If your app runs on PHP-FPM behind Nginx or Apache (Laravel Forge servers, for example, use Nginx with PHP-FPM), those two don't apply to you.</p>
-<p>You can check on the server:</p>
 <p>The command line always reports its own SAPI, so check a web request instead: add a temporary route that returns <code>php_sapi_name()</code>, open it once, then remove it. <code>fpm-fcgi</code> means PHP-FPM. <code>apache2handler</code> means mod_php, and that server should be patched first.</p>
 <h2>3. Check anything that builds shell commands</h2>
 <p>The command injection bug needs a mismatch between PHP's character set and the shell's: for example, the app calls <code>setlocale()</code> with GBK, Big5 or Shift_JIS, or the server's <code>/bin/sh</code> inherits a legacy multibyte locale (<a rel="noopener" target="_blank" href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">GitHub advisory</a>). If both use C or UTF-8, the demonstrated attack doesn't apply.</p>
