@@ -396,7 +396,7 @@
 (function(){var f=document.getElementById('cform'),s=document.getElementById('cstatus');if(!f||!window.fetch)return;
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;s.className='cstatus';s.textContent='Sending...';
 fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){
-if(d.success){f.reset();s.className='cstatus ok';s.textContent='Thanks, your message is on its way. I'll reply by email.';}
+if(d.success){f.reset();s.className='cstatus ok';s.textContent='Thanks, your message is on its way. I will reply by email.';}
 else{s.className='cstatus err';s.textContent='Something went wrong. Please email contact@rizwanali.dev instead.';}
 }).catch(function(){s.className='cstatus err';s.textContent='Something went wrong. Please email contact@rizwanali.dev instead.';}).finally(function(){b.disabled=false;});});})();
 </script>
