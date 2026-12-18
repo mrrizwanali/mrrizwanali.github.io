@@ -248,15 +248,33 @@
   .home h3.minor a{color:var(--c1)}
   @media (max-width:760px){.home section{padding:44px 0}}
 
-  .cform{max-width:620px;margin:26px auto 0;text-align:left;display:grid;gap:14px}
-  .cform .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .cform label{display:grid;gap:6px;font-size:.88rem;font-weight:600;color:var(--ink)}
-  .cform input,.cform select,.cform textarea{width:100%;box-sizing:border-box;font:inherit;font-weight:400;font-size:.95rem;color:var(--ink);background:rgba(8,12,28,.55);border:1px solid rgba(148,163,184,.3);border-radius:12px;padding:11px 14px;outline:none;transition:border-color .2s}
-  .cform textarea{resize:vertical;min-height:120px}
-  .cform input:focus,.cform select:focus,.cform textarea:focus{border-color:var(--c1)}
+  .contact .box:has(.cgrid){max-width:1000px;padding:48px 40px}
+  .contact .box .cgrid{display:grid;grid-template-columns:5fr 7fr;gap:40px;margin-top:30px;text-align:left}
+  .clabel{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .ccopy{font:inherit;letter-spacing:.14em;text-transform:uppercase;color:var(--c1);background:none;border:1px solid rgba(34,211,238,.35);border-radius:999px;padding:3px 10px;cursor:pointer}
+  .ccopy:hover{background:rgba(34,211,238,.1)}
+  .cmail{display:block;margin:8px 0 22px;font-size:1.35rem;font-weight:600;color:var(--ink);text-decoration:none;word-break:break-all;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .crows a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:15px 2px;border-top:1px solid rgba(148,163,184,.2);color:var(--ink);text-decoration:none;transition:color .2s,padding .2s}
+  .crows a:last-child{border-bottom:1px solid rgba(148,163,184,.2)}
+  .crows strong{font-weight:600;font-size:1rem}
+  .crows small{justify-self:end;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .crows i{font-style:normal;color:var(--muted);transition:transform .2s,color .2s}
+  .crows a:hover{color:var(--c1);padding-left:8px}
+  .crows a:hover i{color:var(--c1);transform:translateX(4px)}
+  .cform{display:grid;gap:22px;margin:0}
+  .cform .row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .cform label{display:grid;gap:4px}
+  .cform label span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  .cform input,.cform select,.cform textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(148,163,184,.35);border-radius:0;padding:10px 0;outline:none;transition:border-color .2s}
+  .cform select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 7px) 55%;background-size:5px 5px;background-repeat:no-repeat}
   .cform select option{background:#0b1022;color:#e5e7eb}
+  .cform textarea{resize:vertical;min-height:96px}
+  .cform input:focus,.cform select:focus,.cform textarea:focus{border-bottom-color:var(--c1)}
+  .cform textarea::placeholder{color:rgba(148,163,184,.55)}
   .cform button{justify-self:start;border:0;cursor:pointer;font:inherit;font-weight:600}
+  .cform button i{font-style:normal}
   .cform button:disabled{opacity:.6;cursor:wait}
-  .cstatus{margin:0;font-size:.92rem;min-height:1.2em}
+  .cstatus{margin:-8px 0 0;font-size:.92rem;min-height:1.2em}
   .cstatus.ok{color:#34d399}.cstatus.err{color:#f87171}
-  @media (max-width:640px){.cform .row{grid-template-columns:1fr}.cform button{justify-self:stretch;justify-content:center}}
+  .contact .box .links{margin-top:34px}
+  @media (max-width:760px){.contact .box .cgrid{grid-template-columns:1fr;gap:34px}.cform .row{grid-template-columns:1fr}.cform button{justify-self:stretch;justify-content:center}}

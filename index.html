@@ -82,7 +82,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body class="home">
 <canvas id="net" aria-hidden="true"></canvas>
@@ -341,39 +341,43 @@
     <div class="box">
       <h2>Let's Work <span>Together</span></h2>
       <p class="sub" style="margin-bottom:10px">Building an AI agent, a SaaS, or stuck on billing or an integration? Send me your stack and your goal.</p>
-      <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="a09ab894-47cd-469f-a2fe-6c18c136fb5a">
-        <input type="hidden" name="subject" value="New enquiry from rizwanali.dev">
-        <input type="hidden" name="from_name" value="rizwanali.dev contact form">
-        <input type="hidden" name="redirect" value="https://rizwanali.dev/#contact">
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" style="display:none">
-        <div class="row">
-          <label>Name<input type="text" name="name" required autocomplete="name"></label>
-          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <div class="cgrid">
+        <div class="cside">
+          <div class="clabel"><span>Email</span><button type="button" class="ccopy" id="ccopy" data-email="contact@rizwanali.dev">Copy</button></div>
+          <a class="cmail" href="mailto:contact@rizwanali.dev">contact@rizwanali.dev</a>
+          <div class="crows">
+            <a href="https://www.upwork.com/freelancers/~017e7a6874fda18a09" rel="me noopener"><strong>Upwork</strong><small>100% Job Success</small><i>&rarr;</i></a>
+            <a href="https://www.fiverr.com/rizwan_ali" rel="me noopener"><strong>Fiverr</strong><small>5.0 from 107 reviews</small><i>&rarr;</i></a>
+            <a href="https://www.linkedin.com/in/mrrizwanali" rel="me noopener"><strong>LinkedIn</strong><small>Message me</small><i>&rarr;</i></a>
+            <a href="https://github.com/mrrizwanali" rel="me noopener"><strong>GitHub</strong><small>Code and projects</small><i>&rarr;</i></a>
+          </div>
         </div>
-        <label>What do you need?
-          <select name="project_type">
-            <option>AI agent or chatbot</option>
-            <option>New SaaS or MVP</option>
-            <option>Billing, Stripe or payments</option>
-            <option>Integration or API work</option>
-            <option>Help with an existing Laravel or React app</option>
-            <option>Something else</option>
-          </select>
-        </label>
-        <label>Your stack and your goal<textarea name="message" rows="5" required placeholder="What you're building, what's in place today, and what you need done."></textarea></label>
-        <button class="pill" type="submit">Send message</button>
-        <p class="cstatus" id="cstatus" role="status" aria-live="polite"></p>
-      </form>
-      <p class="sub" style="margin-top:22px;margin-bottom:0">Prefer another way?</p>
-      <div class="cta" style="margin-top:12px">
-        <a class="pill" href="https://www.upwork.com/freelancers/~017e7a6874fda18a09" rel="me noopener">Hire me on Upwork</a>
-        <a class="btn" href="https://www.linkedin.com/in/mrrizwanali" rel="me noopener">Message on LinkedIn</a>
+        <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="a09ab894-47cd-469f-a2fe-6c18c136fb5a">
+          <input type="hidden" name="subject" value="New enquiry from rizwanali.dev">
+          <input type="hidden" name="from_name" value="rizwanali.dev contact form">
+          <input type="hidden" name="redirect" value="https://rizwanali.dev/#contact">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" style="display:none">
+          <div class="row">
+            <label><span>Your name</span><input type="text" name="name" required autocomplete="name"></label>
+            <label><span>Email address</span><input type="email" name="email" required autocomplete="email"></label>
+          </div>
+          <label><span>What do you need?</span>
+            <select name="project_type">
+              <option>AI agent or chatbot</option>
+              <option>New SaaS or MVP</option>
+              <option>Billing, Stripe or payments</option>
+              <option>Integration or API work</option>
+              <option>Help with an existing Laravel or React app</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label><span>Your project, timeline and budget</span><textarea name="message" rows="4" required placeholder="What you're building, what's in place today, and what you need done."></textarea></label>
+          <button class="pill" type="submit">Send message <i>&rarr;</i></button>
+          <p class="cstatus" id="cstatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
-      <p class="sub" style="margin-top:16px">Or email <a href="mailto:contact@rizwanali.dev">contact@rizwanali.dev</a></p>
       <div class="links">
-        <a href="https://github.com/mrrizwanali" rel="me noopener">GitHub</a>
-        <a href="https://www.fiverr.com/rizwan_ali" rel="me noopener">Fiverr</a>
         <a href="https://contra.com/mrrizwanali" rel="me noopener">Contra</a>
         <a href="https://peerlist.io/mrrizwanali" rel="me noopener">Peerlist</a>
         <a href="https://dev.to/mrrizwanali" rel="me noopener">dev.to</a>
@@ -393,6 +397,7 @@
 
 <script src="site.js?v=12" defer></script>
 <script>
+(function(){var c=document.getElementById('ccopy');if(c&&navigator.clipboard){c.addEventListener('click',function(){navigator.clipboard.writeText(c.dataset.email).then(function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1600)})})}})();
 (function(){var f=document.getElementById('cform'),s=document.getElementById('cstatus');if(!f||!window.fetch)return;
 f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;s.className='cstatus';s.textContent='Sending...';
 fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){
