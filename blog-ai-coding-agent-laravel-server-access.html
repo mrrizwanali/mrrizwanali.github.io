@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giving an AI coding agent access to your Laravel servers, safely · Rizwan Ali</title>
+<meta name="description" content="Coding agents can now reach remote servers and keep working after you close the laptop. A practical setup for Laravel teams: a separate user, an SSH key that expires, staging first, destructive commands blocked, and approval for anything that changes production.">
+<link rel="canonical" href="https://rizwanali.dev/blog-ai-coding-agent-laravel-server-access">
+<meta name="author" content="Rizwan Ali">
+<meta property="og:title" content="Giving an AI coding agent access to your Laravel servers, safely · Rizwan Ali">
+<meta property="og:description" content="Coding agents can now reach remote servers and keep working after you close the laptop. A practical setup for Laravel teams: a separate user, an SSH key that expires, staging first, destructive commands blocked, and approval for anything that changes production.">
+<meta property="og:url" content="https://rizwanali.dev/blog-ai-coding-agent-laravel-server-access">
+<meta property="og:image" content="https://rizwanali.dev/rizwan-ali-dark.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mrrizwanalidev">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23060b1a'/><text x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'>RA</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Giving an AI coding agent access to your Laravel servers, safely", "description": "Coding agents can now reach remote servers and keep working after you close the laptop. A practical setup for Laravel teams: a separate user, an SSH key that expires, staging first, destructive commands blocked, and approval for anything that changes production.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "url": "https://rizwanali.dev/blog-ai-coding-agent-laravel-server-access", "mainEntityOfPage": "https://rizwanali.dev/blog-ai-coding-agent-laravel-server-access", "articleSection": "Solutions", "wordCount": 1326, "image": "https://rizwanali.dev/rizwan-ali-dark.jpg", "author": {"@type": "Person", "@id": "https://rizwanali.dev/#person", "name": "Rizwan Ali", "url": "https://rizwanali.dev/"}, "publisher": {"@id": "https://rizwanali.dev/#person"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it safe to let an AI coding agent SSH into a production server?", "acceptedAnswer": {"@type": "Answer", "text": "It can be, if the server limits what the agent can do. Use a separate user without sudo, a key that expires, no access to .env, destructive commands blocked in Laravel, and approval for deploys and database changes. Start on staging."}}, {"@type": "Question", "name": "How do I make an SSH key expire?", "acceptedAnswer": {"@type": "Answer", "text": "Add expiry-time=\"YYYYMMDDHHMMZ\" before the key in authorized_keys. OpenSSH 7.7 and later support it. Add Z for UTC; without it the server's time zone is used."}}, {"@type": "Question", "name": "How do I stop migrate:fresh from running in production?", "acceptedAnswer": {"@type": "Answer", "text": "Call DB::prohibitDestructiveCommands($this->app->isProduction()) in the boot method of AppServiceProvider. Available since Laravel 11.9, it blocks db:wipe, migrate:fresh, migrate:refresh and migrate:reset in production."}}, {"@type": "Question", "name": "What is Perplexity for Engineering?", "acceptedAnswer": {"@type": "Answer", "text": "A coding agent Perplexity launched on December 17, 2026, in its Mac app and a command line tool for macOS and Linux. It can switch AI models during a task, run on remote servers through Connected Devices, and keep working through persistent agents called Teammates."}}]}</script>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="rizwan-ali-dark.jpg" alt="" width="36" height="36"><span class="g">Rizwan Ali</span></a>
+    <ul>
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#work">Case Studies</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/blog">Blog</a></li>
+    </ul>
+    <a class="pill" href="/#contact">Let's Talk</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="article">
+  <header>
+    <span class="badge">Solutions</span>
+    <h1 class="g">Giving an AI coding agent access to your Laravel servers, safely</h1>
+    <p class="meta2">By <a href="/">Rizwan Ali</a> · <time datetime="2026-12-18">Dec 18, 2026</time> · 6 min read</p>
+  </header>
+  <div class="prose card" style="padding:34px 38px">
+<p>On December 17, Perplexity launched Perplexity for Engineering, a coding agent in its Mac app and a new command line tool for macOS and Linux, available on Pro and Max plans (<a rel="noopener" target="_blank" href="https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering">Perplexity</a>). Two features matter for anyone running Laravel in production. Connected Devices links a laptop, a workstation or a remote Linux server to the agent, and existing SSH configs can be imported. Teammates are persistent agents that take standing assignments and keep working on long tasks after the laptop closes.</p>
+<p>It's a useful tool, and it isn't the only one heading this way. But it changes the question. An agent that imports your SSH config can reach every server your config can reach, with the keys you use yourself. If it keeps running overnight, the setup on the server decides what it can do while nobody is watching.</p>
+<p>Here's how I'd set up a Laravel server before connecting any coding agent to it, whichever agent it is.</p>
+<h2>1. Give the agent its own user and its own key</h2>
+<p>Don't let the agent connect as you, and don't import an SSH config that points at your personal key or at a user with <code>sudo</code>. Create a separate Linux user for the agent, with its own key pair, and give it only what the task needs.</p>
+<p>On a typical Laravel server the site files belong to the deploy user (on Laravel Forge servers that's <code>forge</code>). The agent user doesn't need to own them. If it only has to read logs or run tests, read access to the project directory is enough. It shouldn't be able to read <code>.env</code>, because that file holds your database password, mail credentials and API keys. Check the file's permissions before you connect anything: <code>chmod 640 .env</code> with the deploy user as owner keeps other users out.</p>
+<p>A separate user also gives you a clean answer to "what did the agent do?", because its logins and files show up under its own name.</p>
+<h2>2. Make the key expire</h2>
+<p>OpenSSH can put an expiry date on a single key in <code>authorized_keys</code>. The <code>expiry-time</code> option was added in OpenSSH 7.7 (<a rel="noopener" target="_blank" href="https://www.openssh.com/txt/release-7.7">release notes</a>), so any current Ubuntu or Debian server supports it. Combine it with <code>restrict</code>, which turns off port forwarding, agent forwarding and similar extras, and <code>from</code>, which limits where the key can connect from (<a rel="noopener" target="_blank" href="https://man.openbsd.org/sshd">sshd manual</a>):</p>
+<pre style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.6;margin:0 0 20px"><code>restrict,from="203.0.113.10",expiry-time="202612190600Z" ssh-ed25519 AAAA... agent-overnight</code></pre>
+<p>That key works from one address, and stops working at 06:00 UTC the next morning. The <code>Z</code> means UTC; without it the server's own time zone is used. <code>restrict</code> also turns off the interactive terminal, which agents running single commands don't need. If yours does, add <code>pty</code> after <code>restrict</code>.</p>
+<p>An expiring key solves a quiet problem. A standing agent that nobody remembers setting up still has access weeks later. With an expiry date, access ends on its own and has to be granted again on purpose.</p>
+<h2>3. Start on staging, not production</h2>
+<p>Point the agent at a staging server first. Perplexity's own example fits here: an integration test that needs a staging database with no public address has to run on a machine that can reach it. That's the right shape. The agent works on a copy of the app with a copy of the data, and production stays out of reach until you've watched how it behaves.</p>
+<p>If the agent needs to look at real data to debug something, give it a read-only database user instead of the app's credentials:</p>
+<pre style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.6;margin:0 0 20px"><code>CREATE USER 'agent_ro'@'localhost' IDENTIFIED BY 'a-long-random-password';
+GRANT SELECT ON your_app.* TO 'agent_ro'@'localhost';</code></pre>
+<p>It can run queries. It can't update, delete or drop anything.</p>
+<h2>4. Block destructive commands inside Laravel</h2>
+<p>Laravel can refuse destructive database commands in production on its own. Since Laravel 11.9 you can add one line to the <code>boot</code> method of <code>AppServiceProvider</code> (<a rel="noopener" target="_blank" href="https://laravel-news.com/prevent-destructive-commands-from-running-in-laravel-11">Laravel News</a>):</p>
+<pre style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.6;margin:0 0 20px"><code>use Illuminate\Support\Facades\DB;
+
+public function boot(): void
+{
+    DB::prohibitDestructiveCommands($this-&gt;app-&gt;isProduction());
+}</code></pre>
+<p>With that line, <code>db:wipe</code>, <code>migrate:fresh</code>, <code>migrate:refresh</code> and <code>migrate:reset</code> are refused when the app runs in production. It's worth having for people too: running <code>migrate:fresh</code> in the wrong terminal is an old mistake.</p>
+<p>Laravel also asks for confirmation before running migrations in production, and <code>--force</code> skips that prompt. An agent that hits the prompt and adds <code>--force</code> to get past it has removed the one check left. Migrations on production should run through your deploy process (a Forge deploy script, a CI pipeline), not by hand from an agent's shell. If you need to plan one carefully, see <a href="/blog-safe-database-migrations-on-a-live-saas">safe database migrations on a live SaaS</a>.</p>
+<h2>5. Decide what needs your approval</h2>
+<p>Perplexity says Teammates don't take consequential actions without approval. That's a good default, but "consequential" means different things in different apps. Write your own list for each project and put it where the agent will read it, such as your <code>CLAUDE.md</code> or your agent's instructions file. For a Laravel app I'd start with:</p>
+<ul>
+<li>deploys and anything that restarts PHP-FPM, queues or Horizon</li>
+<li>migrations and anything that writes to the database</li>
+<li>deleting files, logs or backups</li>
+<li>changes to <code>.env</code>, cron or the web server config</li>
+<li>anything that sends email, charges a card or calls a paid API</li>
+</ul>
+<p>The instructions file is a request, not a lock. The user, the key and the Laravel settings above are what actually stop a mistake. The approval list makes sure the agent asks before it reaches those limits. I wrote about the same split for payments in <a href="/blog-ai-agents-that-take-payments">letting an AI agent take payments</a>.</p>
+<h2>6. Read the logs the next morning</h2>
+<p>If an agent worked overnight, check what it did before you start your own work:</p>
+<ul>
+<li><strong>SSH logins:</strong> on Ubuntu, <code>/var/log/auth.log</code> records each login with the fingerprint of the key that was used, so the agent's logins are easy to pick out.</li>
+<li><strong>Laravel:</strong> <code>storage/logs</code> shows errors and anything the app logged while the agent was testing.</li>
+<li><strong>Git:</strong> review the diff and the commits before anything is merged. Perplexity says Teammates keep a history of what they did and when; read it next to the server logs.</li>
+</ul>
+<h2>Checklist</h2>
+<ul>
+<li>Separate Linux user for the agent, no <code>sudo</code>, can't read <code>.env</code></li>
+<li>Its own SSH key with <code>restrict</code>, <code>from</code> and <code>expiry-time</code></li>
+<li>Staging first; a read-only database user if it needs real data</li>
+<li><code>DB::prohibitDestructiveCommands()</code> in production</li>
+<li>No migrations or <code>--force</code> from the agent's shell; deploys go through your pipeline</li>
+<li>A written list of actions that need approval, in the agent's instructions</li>
+<li>Logs and diffs reviewed the morning after an overnight run</li>
+</ul>
+<h2>FAQ</h2>
+<p><strong>Is it safe to let an AI coding agent SSH into a production server?</strong></p>
+<p>It can be, if the server limits what the agent can do. Use a separate user without sudo, a key that expires, no access to <code>.env</code>, destructive commands blocked in Laravel, and approval for deploys and database changes. Start on staging.</p>
+<p><strong>How do I make an SSH key expire?</strong></p>
+<p>Add <code>expiry-time="YYYYMMDDHHMMZ"</code> before the key in <code>authorized_keys</code>. OpenSSH 7.7 and later support it. Add <code>Z</code> for UTC; without it the server's time zone is used.</p>
+<p><strong>How do I stop migrate:fresh from running in production?</strong></p>
+<p>Call <code>DB::prohibitDestructiveCommands($this-&gt;app-&gt;isProduction())</code> in the <code>boot</code> method of <code>AppServiceProvider</code>. Available since Laravel 11.9, it blocks <code>db:wipe</code>, <code>migrate:fresh</code>, <code>migrate:refresh</code> and <code>migrate:reset</code> in production.</p>
+<p><strong>What is Perplexity for Engineering?</strong></p>
+<p>A coding agent Perplexity launched on December 17, 2026, in its Mac app and a command line tool for macOS and Linux. It can switch AI models during a task, run on remote servers through Connected Devices, and keep working through persistent agents called Teammates.</p>
+<h2>The short version</h2>
+<p>Coding agents that reach your servers and keep running overnight are here. Before you connect one, give it its own user and a key that expires, start on staging, block destructive commands in Laravel, and write down what needs your approval. Then check the logs in the morning.</p>
+<h2>Need help setting this up?</h2>
+<p>I build and maintain Laravel and React SaaS apps, and I set up AI agents that work inside real systems. If you want your servers ready for coding agents, or a second opinion on what an agent can reach today, <a href="/#contact">get in touch</a>.</p>
+  </div>
+  <div class="author card">
+    <img src="rizwan-ali-dark.jpg" alt="Rizwan Ali" width="72" height="72">
+    <div><b>Rizwan Ali</b><p>SaaS &amp; AI agent developer with 10+ years on live production platforms: AI agents, automation, Laravel, React and Stripe. <a href="/#contact" style="color:var(--c1)">Work with me →</a></p></div>
+  </div>
+</article>
+</main>
+<section style="padding-top:60px">
+  <div class="wrap">
+    <h2>More on <span>Solutions</span></h2>
+    <p class="sub"><a href="/blog" style="color:var(--c1)">See all articles →</a></p>
+    <div class="posts"><a class="card post-card" href="/blog-safe-database-migrations-on-a-live-saas" data-cat="SaaS"><span class="cat">SaaS</span><h3>Safe database migrations on a live SaaS</h3><p>How to change the schema of a production SaaS that customers use every day, without downtime or lost data.</p><small>2 min read</small></a><a class="card post-card" href="/blog-ai-agents-that-take-payments" data-cat="AI"><span class="cat">AI</span><h3>Letting an AI agent take payments: approvals, limits and duplicate charges</h3><p>AWS and Stripe now let AI agents complete a sale in chat. What to build so an agent can take payments safely: exact-cart approval, spending limits, and no duplicate charges after a timeout.</p><small>6 min read</small></a><a class="card post-card" href="/blog-claude-code-for-laravel-developers" data-cat="Claude Code"><span class="cat">Claude Code</span><h3>Claude Code for Laravel developers: a practical workflow</h3><p>How I use Claude Code on real Laravel projects: project instructions, plan mode, tests as the safety net, and small reviewable changes.</p><small>2 min read</small></a></div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Rizwan Ali · SaaS &amp; AI Agent Developer · <a href="/">Home</a> · <a href="/blog">Blog</a></div></footer>
+<script src="site.js?v=12" defer></script>
+</body>
+</html>
