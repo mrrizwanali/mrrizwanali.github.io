@@ -82,7 +82,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body class="home">
 <canvas id="net" aria-hidden="true"></canvas>
@@ -341,7 +341,32 @@
     <div class="box">
       <h2>Let's Work <span>Together</span></h2>
       <p class="sub" style="margin-bottom:10px">Building an AI agent, a SaaS, or stuck on billing or an integration? Send me your stack and your goal.</p>
-      <div class="cta" style="margin-top:22px">
+      <form class="cform" id="cform" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="a09ab894-47cd-469f-a2fe-6c18c136fb5a">
+        <input type="hidden" name="subject" value="New enquiry from rizwanali.dev">
+        <input type="hidden" name="from_name" value="rizwanali.dev contact form">
+        <input type="hidden" name="redirect" value="https://rizwanali.dev/#contact">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" style="display:none">
+        <div class="row">
+          <label>Name<input type="text" name="name" required autocomplete="name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <label>What do you need?
+          <select name="project_type">
+            <option>AI agent or chatbot</option>
+            <option>New SaaS or MVP</option>
+            <option>Billing, Stripe or payments</option>
+            <option>Integration or API work</option>
+            <option>Help with an existing Laravel or React app</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Your stack and your goal<textarea name="message" rows="5" required placeholder="What you're building, what's in place today, and what you need done."></textarea></label>
+        <button class="pill" type="submit">Send message</button>
+        <p class="cstatus" id="cstatus" role="status" aria-live="polite"></p>
+      </form>
+      <p class="sub" style="margin-top:22px;margin-bottom:0">Prefer another way?</p>
+      <div class="cta" style="margin-top:12px">
         <a class="pill" href="https://www.upwork.com/freelancers/~017e7a6874fda18a09" rel="me noopener">Hire me on Upwork</a>
         <a class="btn" href="https://www.linkedin.com/in/mrrizwanali" rel="me noopener">Message on LinkedIn</a>
       </div>
@@ -367,5 +392,14 @@
 </footer>
 
 <script src="site.js?v=12" defer></script>
+<script>
+(function(){var f=document.getElementById('cform'),s=document.getElementById('cstatus');if(!f||!window.fetch)return;
+f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;s.className='cstatus';s.textContent='Sending...';
+fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){return r.json()}).then(function(d){
+if(d.success){f.reset();s.className='cstatus ok';s.textContent='Thanks, your message is on its way. I'll reply by email.';}
+else{s.className='cstatus err';s.textContent='Something went wrong. Please email contact@rizwanali.dev instead.';}
+}).catch(function(){s.className='cstatus err';s.textContent='Something went wrong. Please email contact@rizwanali.dev instead.';}).finally(function(){b.disabled=false;});});})();
+</script>
+
 </body>
 </html>
